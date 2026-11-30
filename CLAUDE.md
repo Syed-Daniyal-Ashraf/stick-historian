@@ -70,13 +70,15 @@ Do not redeclare `world`, `capsEl` or `SUB_MAXW` in episode code; the template o
    `MOTION: PASS` (no 2 s+ still stretch outside `HOLD_OK_EP`). Look at every pop and still WARN it lists; add any hard cut it reports to `CUT_EP`.
 8. **Final:** `node engine/tools/export.js EP && bash engine/tools/mix.sh EP` writes `<file>.mp4` in the project root, -14 LUFS.
    JPEG capture with 2 parallel browsers: see ENGINE.md for the measured time.
-9. **Cover:** `node engine/tools/cover.js EP`.
+9. **Ears:** `python3 engine/tools/hear.py EP` must print `HEAR: PASS`, or every DIFF line it lists goes on Farrukh's listening list.
+10. **Cover:** `node engine/tools/cover.js EP`.
 
 ## Quality gates before delivering
 - **Facts:** an independent review pass (spawn a fresh agent with the frames + script, no conclusions) checks facts against sources and gives timestamps for text collisions, cropped characters and swipe risks. Fix what it finds.
 - **Text:** no text over faces, no two text layers colliding, nothing cut off at the frame edge, subtitles kept clear of the Reels UI (y < ~1650).
 - **Continuity:** costume and ageing stay consistent across shots (`cos:{grey:…}` only ever increases), and the same character always has the same silhouette.
-- **Ears:** you cannot hear audio. Measure loudness per section with ffmpeg `ebur128` and tell Farrukh to listen, especially to pronunciation and the music.
+- **Ears:** you cannot hear audio. Run `hear.py` (offline speech-to-text vs the script, voice track and final mix), measure loudness per section with ffmpeg `ebur128`,
+  and tell Farrukh exactly what to listen to: every line `hear.py` flags, stress on names, and the music. Speech-to-text cannot judge naturalness or stress.
 
 ## Known gotchas
 - Fonts load lazily: `engine/tools/common.js` waits for `window.__fontsReady` before any screenshot. Use it for new tools.

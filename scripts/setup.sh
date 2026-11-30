@@ -11,6 +11,11 @@ mkdir -p assets/tts
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do
   [ -s assets/tts/$f ] || curl -L -o assets/tts/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f
 done
+# Whisper small.en for the ears gate (engine/tools/hear.py): sherpa-onnx export, ~600 MB unpacked, from GitHub releases
+if [ ! -s assets/asr/sherpa-onnx-whisper-small.en/small.en-encoder.int8.onnx ]; then
+  mkdir -p assets/asr
+  curl -L https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.en.tar.bz2 | tar xj -C assets/asr
+fi
 # VSCO 2 Community Edition (CC0 orchestral samples) - only the folders the score uses (~1 GB)
 if [ ! -d assets/VSCO-2-CE ]; then
   git clone --filter=blob:none --no-checkout https://github.com/sgossner/VSCO-2-CE assets/VSCO-2-CE

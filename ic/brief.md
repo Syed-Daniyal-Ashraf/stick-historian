@@ -343,3 +343,9 @@ others -17 to -21. **Not heard by anyone yet.** Listen for: "tannery" (the one w
 
 **Open:** Farrukh's listening check on a phone; posting (his). Then the 72 h / 7-day numbers into CLAUDE.md "Results so far",
 compared with `tn` (section 0: two data points, not a verdict).
+
+
+**Ears gate (hear.py, 2026-11-30):** voice track 15/15 lines word-perfect ("tannery", "equator", "two-foot", "Calcutta", "thermometer" all
+recognised). Final mix: 14/15; an extra "In" before "Step one" at 10.87 s, caused by the bed (voice + ducked music), most likely the first
+pizz note 0.1 s before the word. Listen to 10.7-11.0 s; if it sounds like a syllable, start the pizz section on 'step' instead of 'step'-.1
+in vo/sound.py, then sound.py, bed.py, mix.sh (no re-render needed).

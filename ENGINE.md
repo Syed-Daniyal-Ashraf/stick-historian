@@ -13,6 +13,7 @@ Update this file in the same change as any engine change. Rules and history are 
 | Sound | `cd EP && python3 vo/sound.py && python3 vo/bed.py` | `vo/music_raw.wav`, `out/fx_real.wav`, `vo/bed.wav`, `vo/bed.mp3` |
 | Draft | `DRAFT=1 node engine/tools/export.js EP` | `EP/out/draft.mp4` (540 px, 15 fps), `EP/out/render_time_draft.json` |
 | Motion gate | `node engine/tools/motion.js EP [video]` | `MOTION: PASS` or `FAIL`: still stretches, pops, hard cuts missing from `film.CUTS` |
+| Ears gate | `python3 engine/tools/hear.py EP` (`--voice` = voice track only) | `HEAR: PASS` or `FAIL`: each line transcribed offline (Whisper small.en) from `vo/voice.wav` and the final `<file>.mp4`, compared with the script |
 | Final | `node engine/tools/export.js EP && bash engine/tools/mix.sh EP` | `<file>.mp4` in the root, 1080x1920, 30 fps, -14 LUFS; `EP/out/render_time.json` |
 | Cover | `node engine/tools/cover.js EP` | `<file>-Cover-4K.png` (frame at `COVER_T`) |
 | Regression | `node engine/compare.js old.html new.html` | pixel-compares 24 frames of two builds |
@@ -136,3 +137,13 @@ mo, lb, yo and tn render pixel-identical (compare.js, 24 frames each, 2026-11-23
 - `sound.py`: one beat grid from `timing.json`; `SECT` = (start, mode, level dB). Modes in `mo`: `rag soft pizz sad roll tense hush out`.
   Sections are levelled to their targets (printed). Stingers and foley are placed on word times with `W(shot,'word')`.
 - `bed.py`: music 6 LU under the voice, ducked 7 dB more under speech. `mix.sh`: adds foley, two-pass loudnorm to -14 LUFS, then a limiter (ceiling -2 dBFS).
+
+## Ears gate (hear.py, added 2026-11-30)
+Claude cannot hear audio. `hear.py` cuts each narrated line out of the audio (line times from `vo/timing.json`, each clip
+ends before the next line starts) and transcribes it with Whisper small.en (sherpa-onnx int8, offline, model in `assets/asr`
+from `scripts/setup.sh`). On `vo/voice.wav` it proves every word is intelligible; on the final mix it proves music and foley
+never mask a word or add a speech-like sound. Numbers compare as words (1833 = "eighteen thirty three"), its/it's are equal.
+A FAIL is a pointer for a human listen, not proof of a fault. It cannot judge naturalness, stress on names ("cal-CUT-ta"
+still transcribes as Calcutta) or the music. Run after `mix.sh`; `--voice` right after `align.py`. ~1 min for a 53 s episode on 2 CPUs.
+First result (ic, 2026-11-30): voice 15/15; the mix adds an "In" before "Step one" (10.87 s), from the bed (voice + ducked
+music), not foley alone; most likely the first pizz note of the new section 0.1 s before the word.
