@@ -10,8 +10,8 @@ PH=[]
 PHL={}
 SCRIPT=[
  # (shot, speaker, text, speed, gap). [TAG] = dry tag (skill rule 15): a joke reacting to a fact, never a claim.
- (1,'N',"Two brothers invented corn flakes. Then they *sued* each other over their own *last name.*",1.0,.0),
- (1,'N',"The loser got *three-quarters of an inch.*",.96,.1),
+ (1,'N',"Two brothers made corn flakes. Then they *sued* each other over their own *last name.*",1.0,.0),
+ (1,'N',"The loser was allowed *three-quarters of an inch.*",.96,.1),
  (2,'N',"Doctor John Harvey Kellogg ran a famous health *spa.*",1.0,.05),
  (2,'N',"His little brother *Will* ran everything else, sometimes *jogging* beside John's bicycle, taking notes.",1.02,.0),
  (2,'N',"Cardio *and* paperwork.",.98,.05),   # [TAG]
@@ -23,9 +23,9 @@ SCRIPT=[
  (5,'N',"Brother sued brother, all the way to Michigan's *Supreme Court.*",1.0,.05),
  (6,'N',"In nineteen-twenty, Will *won* the name.",1.0,.0),
  (6,'N',"John's company name was allowed at the *bottom* of the box. No taller than *three-quarters of an inch.*",1.0,.1),
- (7,'N',"In his nineties, John wrote his brother a letter, to make *peace.*",.98,.0),
- (7,'N',"His secretary thought it was too *humbling,* and held it back.",.98,.05),
- (8,'N',"Will read it only *after* John had died.",.92,.3),
+ (7,'N',"Near the end of his life, John wrote his brother a letter, to make *peace.*",.98,.0),
+ (7,'N',"His secretary reportedly thought it was too *humbling,* and held it back.",.98,.05),
+ (8,'N',"Will only heard it years *after* John had died.",.92,.3),
 ]
 def words(line):
   out=[]; hl=False

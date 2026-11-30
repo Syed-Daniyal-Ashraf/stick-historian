@@ -889,6 +889,7 @@ function paintGrocery(ctx,t){
       let X=10; let i=s*13; while(X<1080){ const k=rnd(i++), W=54+k*40, H=70+rnd(i+3)*90, c=cols[(i*3+s)%7], r=Math.floor(rnd(i+9)*3);
         x.fillStyle=c; if(r===0){ x.fillRect(X,y-H,W,H); x.fillStyle='rgba(255,255,255,.35)'; x.fillRect(X+6,y-H+14,W-12,H*.35); } else if(r===1){ x.beginPath(); x.roundRect(X,y-H,W,H,10); x.fill(); x.fillStyle='rgba(255,255,255,.3)'; x.fillRect(X+8,y-H+10,W*.3,H-30); } else { x.fillRect(X+W*.1,y-H*.7,W*.8,H*.7); x.fillStyle='#d9c8a0'; x.fillRect(X+W*.3,y-H,W*.4,H*.3); }
         x.strokeStyle='rgba(30,16,8,.85)'; x.lineWidth=4; x.strokeRect(X,y-H,W,H); X+=W+6+rnd(i+5)*14; } }
+    PNT.wood(x,[-20,1200,1120,800],{tone:'#5a3a22',light:.05,scale:.8}); x.fillStyle='rgba(0,0,0,.3)'; x.fillRect(-20,1200,1120,14);
     PNT.vignette(x,.5); })); PNT.glow(ctx,900,260,520,'#ffe2a0',.2); }
 /* the night kitchen at the Sanitarium: dark teal wall, window to the moon, table, stove. dawn 0..1 moves the window from night to first light */
 function paintKitchen(ctx,t,{dawn=0}={}){
@@ -958,7 +959,7 @@ function sh1(t){ const u=t-S(1), P=part(1,u); return [sh1a,sh1b,sh1c][P.i](P.pu,
 /* 1a FIRST FRAME: the tug of war. John (white) hugs K-E-L-L, Will (dark) hugs O-G-G, the gap between the halves stretches. */
 function sh1a(pu,u,t){ const c={x:540,y:960,z:1+.025*pu}; lit0();
   paint(ctx=>{ ctx.save(); camCtx(ctx,c); paintStreet(ctx,t); ctx.restore(); });
-  const gap=lerp(8,76,seg(pu,.1,2.7,E.io))+Math.sin(pu*9)*3, LW=88, LH=200, SP=90, x0=235;
+  const gap=lerp(8,76,seg(pu,.1,2.7,E.io))+Math.sin(pu*9)*3, LW=82, LH=190, SP=84, x0=250;
   const LX=i=>x0+LW/2+i*SP+(i<4?-gap/2:gap/2), word='KELLOGG';
   const sw=Math.sin(pu*8), Jx=x0-gap/2-42-2*sw, Wx=x0+7*SP+gap/2+42+2*sw;
   let g=shadowE(540,GY,430,.2);
@@ -966,33 +967,33 @@ function sh1a(pu,u,t){ const c={x:540,y:960,z:1+.025*pu}; lit0();
   const gx0=LX(3)+LW/2, gx1=LX(4)-LW/2; for(let i=0;i<4;i++){ const y=GY-30-i*46; g+=`<path d="M${N(gx0)} ${N(y)}L${N((gx0+gx1)/2+(i%2?5:-5))} ${N(y-8)}L${N(gx1)} ${N(y)}" stroke="#a06a34" stroke-width="${N(Math.max(2,9-gap*.09))}" fill="none" stroke-linecap="round"/>`; }
   let L=''; for(let i=0;i<7;i++) L+=bigLetter(word[i],LX(i),GY,LW,LH,{rot:(i<4?-1:1)*(Math.sin(pu*8+i)*1.2+gap*.02)});
   g+=polish(L,'prop');
-  const jh=reachW(Jx,GY,.95,1,[LX(0)-LW/2+10,GY-118]), jb=[jh[0]*.8,jh[1]-26];
-  const wh=reachW(Wx,GY,1.12,-1,[LX(6)+LW/2-10,GY-128]), wb=[wh[0]*.8,wh[1]-26];
+  const jh=reachW(Jx,GY,1.05,1,[LX(0)-LW/2+10,GY-118]), jb=[jh[0]*.8,jh[1]-26];
+  const wh=reachW(Wx,GY,1.18,-1,[LX(6)+LW/2-10,GY-128]), wb=[wh[0]*.8,wh[1]-26];
   const skid=Math.sin(pu*8)*10;
-  g+=toonC('jh',Jx,GY,.95,1,{...SKP.pull,lean:-15+3*sw,hF:jh,hB:jb,fF:[34+skid,0],fB:[-26-skid,0],handF:'fist',handB:'fist',expr:'angry'},t,1);
-  g+=toonC('will',Wx,GY,1.12,-1,{...SKP.pull,lean:-15-3*sw,hF:wh,hB:wb,fF:[34-skid,0],fB:[-26+skid,0],handF:'fist',handB:'fist',expr:'angry',look:[3,0]},t,2);
+  g+=toonC('jh',Jx,GY,1.05,1,{...SKP.pull,lean:-15+3*sw,hF:jh,hB:jb,fF:[34+skid,0],fB:[-26-skid,0],handF:'fist',handB:'fist',expr:'angry'},t,1);
+  g+=toonC('will',Wx,GY,1.18,-1,{...SKP.pull,lean:-15-3*sw,hF:wh,hB:wb,fF:[34-skid,0],fB:[-26+skid,0],handF:'fist',handB:'fist',expr:'angry',look:[3,0]},t,2);
   for(let i=0;i<6;i++){ const t0=.15+i*.42; g+=puff(Jx-50,GY,pu,t0,1,'#e8d8b4')+puff(Wx+50,GY,pu,t0+.2,1.1,'#e8d8b4'); }
   return fin(cam(c,g)+tag('BROTHER vs BROTHER',540,376,64,MARI,INK,{k:1,rot:-2}),t,{grade:['#ffd89a',.08]}); }
 /* 1b: medium push-in on the strain; the L next to the gap cracks (squash/wobble), both faces furious */
-function sh1b(pu,u,t){ const z=lerp(1,1.12,seg(pu,0,2.2,E.io)), c={x:540,y:830,z}; lit0({ly:-1});
+function sh1b(pu,u,t){ const z=lerp(1,1.04,seg(pu,0,2.2,E.io)), c={x:540,y:830,z}; lit0({ly:-1});
   paint(ctx=>{ ctx.save(); camCtx(ctx,{x:540,y:830,z:z*1.02},830); paintStreet(ctx,t); ctx.restore(); });
-  const gx=lerp(4,34,seg(pu,0,1.1,E.io))+seg(pu,1.15,1.6,E.o)*26, ck=seg(pu,1.15,1.6,E.o), LW=130, LH=250, Y=1030;
+  const gx=lerp(4,20,seg(pu,0,1.1,E.io))+seg(pu,1.15,1.6,E.o)*14, ck=seg(pu,1.15,1.6,E.o), LW=112, LH=225, Y=1030;
   const wob2=wobble(pu-1.15,.05,8,9);
-  const x1=330-gx, x2=466-gx, x3=648+gx, x4=784+gx;
+  const x1=300-gx, x2=416-gx, x3=664+gx, x4=780+gx;
   let L=bigLetter('L',x1,Y,LW,LH,{rot:-1+Math.sin(pu*9)*1.2})+bigLetter('L',x2,Y,LW,LH,{rot:-2+wob2*30,crack:ck,sq:wob2*.5})+bigLetter('O',x3,Y,LW,LH,{rot:2+Math.sin(pu*9)*1.2+ck*4})+bigLetter('G',x4,Y,LW,LH,{rot:1+Math.sin(pu*9+1)*1.2});
   let g=shadowE(560,Y,380,.22)+polish(L,'prop');
-  const Jx=170-gx*.9-ck*20, Wx=910+gx*.9+ck*20, s1=1.35, s2=1.42;
+  const Jx=x1-LW/2-30-ck*4, Wx=x4+LW/2+30+ck*4, s1=1.15, s2=1.22;
   const jT=reachW(Jx,Y,s1,1,[x1-LW/2+8,Y-150]), wT=reachW(Wx,Y,s2,-1,[x4+LW/2-8,Y-170]);
-  const sw=Math.sin(pu*9), JP=full({...SKP.pull,lean:-16+3*sw,hF:jT,hB:[jT[0]*.8,jT[1]-26],fF:[36,0],fB:[-28,0],expr:'angry',handF:'fist',handB:'fist'});
-  const WP=full({...SKP.pull,lean:-16-3*sw,hF:wT,hB:[wT[0]*.8,wT[1]-26],fF:[36,0],fB:[-28,0],expr:'angry',handF:'fist',handB:'fist',look:[2,0]});
-  const JS=full({...JP,lean:-28,tilt:-12,expr:'angry',fF:[50,0],fB:[-40,0]}), WS=full({...WP,lean:-28,tilt:-12,fF:[50,0],fB:[-40,0]});
+  const sw=Math.sin(pu*9), JP=full({...SKP.pull,lean:-7+2*sw,hF:jT,hB:[jT[0]*.8,jT[1]-26],fF:[36,0],fB:[-28,0],expr:'angry',handF:'fist',handB:'fist'});
+  const WP=full({...SKP.pull,lean:-7-2*sw,hF:wT,hB:[wT[0]*.8,wT[1]-26],fF:[36,0],fB:[-28,0],expr:'angry',handF:'fist',handB:'fist',look:[2,0]});
+  const JS=full({...JP,lean:-14,tilt:-8,expr:'angry',fF:[50,0],fB:[-40,0]}), WS=full({...WP,lean:-14,tilt:-8,fF:[50,0],fB:[-40,0]});
   g+=toonC('jh',Jx,Y,s1,1,act(u,1.15,JP,JS,{ant:.1,antAmt:.1}),t,1)+toonC('will',Wx,Y,s2,-1,act(u,1.17,WP,WS,{ant:.1,antAmt:.1}),t,2);
   g+=bits(x2+10,Y-LH*.5,pu,1.15,{n:12,col:'#c28a4a',sp:420,seed:3})+impact(x2,Y-LH*.5,seg(pu,1.15,1.4,E.lin),1.2);
   g+=sweatDrops(Jx+30,Y-s1*330,pu,3,1)+sweatDrops(Wx-30,Y-s2*345,pu+.4,3,1);
   return fin(jolt(shakeV(pu,1.15,14,.4),cam(c,g,830)),t,{grade:['#ffd89a',.08]}); }
 /* 1c: snap reveal. John is left holding a tiny strip; a ruler slides in under it. Will walks off with the big letters. */
-function sh1c(pu,u,t){ const c={x:420,y:830,z:lerp(1.12,1.2,seg(pu,0,2.5,E.io))}; lit0();
-  paint(ctx=>{ ctx.save(); camCtx(ctx,{x:420,y:830,z:c.z*1.02},830); paintStreet(ctx,t); ctx.restore(); });
+function sh1c(pu,u,t){ const c={x:540,y:830,z:lerp(1.12,1.2,seg(pu,0,2.5,E.io))}; lit0();
+  paint(ctx=>{ ctx.save(); camCtx(ctx,{x:540,y:830,z:c.z*1.02},830); paintStreet(ctx,t); ctx.restore(); });
   const Y=1030, Jx=300, s1=1.5;
   const strip={svg:polish(`<g><rect x="-6" y="-17" width="156" height="30" rx="3" ${st('#d8b27a',4)}/><text x="72" y="4" text-anchor="middle" font-family="Baloo, sans-serif" font-weight="700" font-size="17" fill="${INK}">Kellogg</text></g>`,'prop'),rot:0};
   const A=SKP.stagger, B=full({...SKP.sad,hF:[82,-178],holdF:strip,handF:'hold',lean:5,tilt:8,look:[7,6]});
@@ -1012,9 +1013,9 @@ function sh1c(pu,u,t){ const c={x:420,y:830,z:lerp(1.12,1.2,seg(pu,0,2.5,E.io))}
 function sh2(t){ const u=t-S(2), P=part(2,u); return [sh2a,sh2b,sh2c,sh2d,sh2e][P.i](P.pu,u,t); }
 function sh2a(pu,u,t){ const c={x:540+10*pu,y:960,z:1.02}; lit0({ly:-1.4,rim:'#fff1cc'});
   paint(ctx=>{ ctx.save(); camCtx(ctx,c); paintSan(ctx,t); ctx.restore(); });
-  const w=strut(pu,60,780,.15,2.9,1.12,86,.5);
+  const w=strut(pu,60,690,.15,2.9,1.12,86,.5);
   let g='';
-  [[200,830,.55,1],[900,850,.55,-1],[760,780,.45,-1]].forEach(([x,y,s,d],i)=>{ g+=toonC(['pat1','pat2','nurse'][i],x,y+60,s,d,full({lean:Math.sin(t*.8+i)*2,hF:[30,-120],hB:[-8,-116],expr:'happy',...(i===1?{hF:[44,-170+Math.sin(t*3)*10],handF:'open'}:{})}),t,10+i,{}); });
+  [[110,830,.55,1],[985,850,.55,-1],[900,790,.45,-1]].forEach(([x,y,s,d],i)=>{ g+=toonC(['pat1','pat2','nurse'][i],x,y+60,s,d,full({lean:Math.sin(t*.8+i)*2,hF:[30,-120],hB:[-8,-116],expr:'happy',...(i===1?{hF:[44,-170+Math.sin(t*3)*10],handF:'open'}:{})}),t,10+i,{}); });
   g+=toonC('jh',w.x,GY+30,1.12,1,full({...w.p,expr:'happy'}),t,1);
   return fin(cam(c,g)+tag('BATTLE CREEK, MICHIGAN',540,362,50,'#fff3c4',INK,{k:seg(pu,.1,.35,E.back),rot:-2}),t,{grade:['#fff0c0',.08]}); }
 /* 2b: Will runs the place: papers slide in from the right and he signs them without looking up */
@@ -1120,7 +1121,7 @@ function sh4b(pu,u,t){ const c={x:540,y:960,z:1+.06*pu}; lit0({lx:-1,ly:-1.2});
   const A=full({lean:0,hF:[40,-120],hB:[-8,-116],expr:'neutral'}), B=full({lean:-22,tilt:-10,hF:[70,-250],hB:[60,-240],handF:'open',handB:'open',expr:'shock',fF:[36,0],fB:[-24,0]});
   let g=polish(kTable(),'prop')+polish(bowl(540,880,1.2,{heap:1}),'prop');
   g+=toonC('jh',210,1010,1.15,1,act(u,.05,A,B,{ant:.08,antAmt:.14}),t,1);
-  g+=toonC('will',860,1010,1.12,-1,full({lean:4,hF:[60,-210],hB:[-8,-116],handF:'hold',holdF:{svg:sackSvg('SUGAR',1.1),rot:-70,over:true},expr:'shock',look:[-8,0]}),t,2);
+  g+=toonC('will',860,1010,1.12,-1,full({lean:4,hF:[60,-210],hB:[-8,-116],handF:'hold',holdF:{svg:`<g transform="scale(-1 1)">${sackSvg('SUGAR',1.1)}</g>`,rot:-70,over:true},expr:'shock',look:[-8,0]}),t,2);
   g+=sweatDrops(220,640,pu,3,1.2);
   return fin(cam(c,g),t,{grade:['#ffe6b0',.08]})+tag('NO SUGAR!',300,380,56,'#fff3c4',INK,{k:seg(pu,.3,.5,E.back),rot:-5}); }
 function sh4c(pu,u,t){ const c={x:540,y:960,z:1}; lit0({lx:1,ly:-1,rim:'#ffe2b0'});
@@ -1177,7 +1178,7 @@ function sh6b(pu,u,t){ const c={x:540,y:960,z:1+.03*pu}; lit0({lx:-1,ly:-1.2});
   const k=seg(pu,.05,.5,E.o);
   let g=polish(cerealBox(lerp(1300,540,k),1000,380,520,{name:false,maker:'KELLOGG FOOD CO.',tiny:15}),'prop');
   return fin(cam(c,g),t,{grade:['#ffe6b0',.08]}); }
-function sh6c(pu,u,t){ const z=lerp(1,1.8,seg(pu,0,1.8,E.io)), c={x:540,y:960,z}; lit0({lx:-1,ly:-1.2});
+function sh6c(pu,u,t){ const z=lerp(1,1.5,seg(pu,0,1.8,E.io)), c={x:540,y:960,z}; lit0({lx:-1,ly:-1.2});
   paint(ctx=>paintRoom(ctx,t,{key:'office',wall:'#c8b690',stripe:'#b8a47c',wains:'#5a3a24',floor:'#4a3220',lamp:[250,560,520],warm:.6}));
   let g=polish(cerealBox(540,1000,380,520,{name:false,maker:'KELLOGG FOOD CO.',tiny:15}),'prop');
   return fin(cam(c,g),t,{grade:['#ffe6b0',.08]}); }
@@ -1193,7 +1194,7 @@ function sh6d(pu,u,t){ const c={x:540,y:960,z:1}; lit0({lx:-1,ly:-1.2});
 function sh7(t){ const u=t-S(7), P=part(7,u); return [sh7a,sh7b,sh7c][P.i](P.pu,u,t); }
 function sh7a(pu,u,t){ const c={x:540,y:960,z:1+.12*pu}; lit0({lx:1,ly:-1,rim:'#ffd89a'});
   paint(ctx=>paintRoom(ctx,t,{key:'night',wall:'#7a6a50',stripe:'#6a5a42',wains:'#3a2a1e',floor:'#2a1e16',lamp:[270,640,600],warm:.8,dark:.35}));
-  let g=`<rect x="80" y="880" width="900" height="30" rx="6" ${st('#7a4a28',6)}/><rect x="110" y="910" width="840" height="290" ${st('#5a3a1e',6)}/>`+lampSvg(250,880,t,1.3)+letterPaper(560,860,-4,.9,{lines:5});
+  let g=`<rect x="80" y="880" width="900" height="30" rx="6" ${st('#7a4a28',6)}/><rect x="110" y="910" width="840" height="290" ${st('#5a3a1e',6)}/>`+lampSvg(250,880,t,1.3)+letterPaper(420,880,-4,.6,{lines:5});
   const sc=Math.sin(pu*9)*6;
   g+=toonC('jh',640,1010,1.15,-1,full({hy:46,fF:[88,0],fB:[64,0],lean:6,tilt:6,hF:[-70+sc,-110],hB:[-50,-100],handF:'hold',holdF:{svg:PENCIL,rot:110},expr:'tired',cos:{grey:1},look:[-6,6]}),t,1);
   return fin(cam(c,g),t,{grade:['#ffcf8a',.14]}); }

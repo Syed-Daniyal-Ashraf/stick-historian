@@ -148,6 +148,7 @@ function paintGrocery(ctx,t){
       let X=10; let i=s*13; while(X<1080){ const k=rnd(i++), W=54+k*40, H=70+rnd(i+3)*90, c=cols[(i*3+s)%7], r=Math.floor(rnd(i+9)*3);
         x.fillStyle=c; if(r===0){ x.fillRect(X,y-H,W,H); x.fillStyle='rgba(255,255,255,.35)'; x.fillRect(X+6,y-H+14,W-12,H*.35); } else if(r===1){ x.beginPath(); x.roundRect(X,y-H,W,H,10); x.fill(); x.fillStyle='rgba(255,255,255,.3)'; x.fillRect(X+8,y-H+10,W*.3,H-30); } else { x.fillRect(X+W*.1,y-H*.7,W*.8,H*.7); x.fillStyle='#d9c8a0'; x.fillRect(X+W*.3,y-H,W*.4,H*.3); }
         x.strokeStyle='rgba(30,16,8,.85)'; x.lineWidth=4; x.strokeRect(X,y-H,W,H); X+=W+6+rnd(i+5)*14; } }
+    PNT.wood(x,[-20,1200,1120,800],{tone:'#5a3a22',light:.05,scale:.8}); x.fillStyle='rgba(0,0,0,.3)'; x.fillRect(-20,1200,1120,14);
     PNT.vignette(x,.5); })); PNT.glow(ctx,900,260,520,'#ffe2a0',.2); }
 /* the night kitchen at the Sanitarium: dark teal wall, window to the moon, table, stove. dawn 0..1 moves the window from night to first light */
 function paintKitchen(ctx,t,{dawn=0}={}){

@@ -179,7 +179,7 @@ for j in range(4): mus(GLOCK.note(96),tb+1.0+j*.12,.25)
 for i in range(int((cut(3,'rollers',-.1)-S[3])/(Q/2))): fx(CLAVE,S[3]+i*Q/2,.1)
 room(cut(3,'rollers',-.1),cut(3,'patent',-.1),.09,60,500)
 for i in range(14): fx(chipH(i)[:int(.09*SR)],cut(3,'rollers',-.1)+.75+i*.06,.2,(i%3-1)*.3)
-tp=cut(3,'patent',-.1); thunk(tp+.3,.9); thunk(tp+.7,.6)
+tp=cut(3,'patent',-.1); thunk(tp+.3,.45); thunk(tp+.7,.4)
 # 4: cobs, sugar sack, recoil, conveyor, pen
 for i in range(5): fx(rpg('dropLeather')[:int(.2*SR)],S[4]+.3+i*.3,.25)
 ts=cut(4,'sugar',.3); fx(rpg('dropLeather'),ts+.5,.45); room(ts+.6,ts+1.2,.06,2000,6500)
