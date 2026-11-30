@@ -58,6 +58,7 @@ Do not change the niche or replace the established stick-figure identity without
 12. Preserve genuine uncertainty; distinguish allegations from established facts.
 13. Give viewers a reason to want another episode from this creator.
 14. Introduce historical names and dates only once the audience has a reason to care.
+15. Give the facts that can carry one a **dry tag**: a short line in the narrator's voice reacting to the fact just stated, e.g. "Congratulations, your emotions had a salary cap." Rules: it reacts to a fact and never adds one; it reads unmistakably as a joke, never as a claim (`CLAUDE.md` accuracy rule); at most one every 2–3 facts, 3–8 words, never on the share line or the payoff; it can be a visual gag instead of a spoken line. Mark each tag in the Stage A script so the Stage D fact review knows it is dramatisation. (Adopted 2026-11-30 as an experiment, from the demo script in a YouTube tutorial on code-animated Shorts; judge it by the results log, not by taste.)
 
 *The audience should feel something before being asked to remember names and dates.*
 
