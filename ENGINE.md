@@ -161,6 +161,8 @@ point; `reachW(x,y,s,dir,[wx,wy])` turns a world point into a hand target; `lit(
 Motion blur: `MBLUR=auto node engine/tools/export.js EP` after the draft + `motion.js` (which writes `out/motion_map.json`): 1/3/6 samples
 per frame by measured motion (`MB_LO`/`MB_HI`), none at cuts, captions always sharp (`renderAt(t,tCap)`). ~2 renders per frame on
 an action shot. `MBLUR=6` blurs every frame (~7x render time).
-Brush lines: `const BRUSH_EP=1, BRUSH_LIGHT_EP=[-1,-1.2];` in `meta.js` makes `hose()` draw limb ink as a weighted brush stroke
+**Polished look (one switch):** `const POLISH_EP=1, BRUSH_LIGHT_EP=[-1,-1.2];` in `meta.js`: brush limbs + every figure lit, line-weighted
+and wall-shadowed automatically; shots call `setLight({lx,ly,rim,wall})` first and wrap props in `polish(svg,'prop')`; `{flat:1}` in a
+pose opts a figure out. Brush lines alone: `const BRUSH_EP=1, BRUSH_LIGHT_EP=[-1,-1.2];` in `meta.js` makes `hose()` draw limb ink as a weighted brush stroke
 (`hoseBrush()`); `lit(svg,{...,ink:3.5})` weights the silhouette on the shadow side. Both opt-in; old episodes render unchanged.
 

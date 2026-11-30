@@ -39,3 +39,17 @@ silhouettes) and the sets are still flat boxes. Captions blur for a frame when t
 - Still to do for "polished": torso/clothes outlines are uniform inside the silhouette (only the outer edge is weighted); heads keep
   the 5.5 px ring; sets (blocks, hold) have no brush or light treatment yet.
 
+## Round 3 (2026-11-30): the world gets the same treatment, one switch
+- **`POLISH_EP=1`** (meta.js) replaces BRUSH_EP: every `toon()` figure automatically goes through `polish()` (22_acting.js): rim light,
+  core shadow, weighted silhouette, **weighted interior lines** (every dark line is copied 1.6 px x scale toward the shadow side, on
+  top, so seams, faces, caps and props thicken on one side like a brush) and a soft **wall shadow**. Props: `polish(svg,'prop')`.
+  The shot sets the light once with `setLight({lx,ly,rim,wall:[dist,blur,opacity]|null})`; `finish()` resets it each frame.
+  `toon(...,{flat:1})` opts a figure out (e.g. tiny crowd figures).
+- **Painted depth** (x4 `holdDepth`, `fgPost`): a light pool under the lantern, a visible lantern beam, a dark soft-focus post in
+  front of the camera at the frame edge. To move into the kit once a second set (deck, office) needs the same.
+- Gates: x4 verify PASS (reach 0, paint p95 31.7 ms) + motion PASS; ic VERIFY PASS with 0 frames changed; mo VERIFY PASS.
+- Cost: the filters add ~16% (158 s vs 136 s for shot 3 with adaptive blur). Shot 3 at final quality: ~1.65 s/frame/worker = ~4x a
+  plain export. Most of that is the blur pipeline sending repeated JPEGs to ffmpeg; averaging the samples before encoding would cut it.
+  Estimated full 53 s episode: ~20 min on 2 workers.
+- Deliverables (not in git): `TEST-polish2-before-after.mp4`, `TEST-polish2-shot3-full.mp4`.
+

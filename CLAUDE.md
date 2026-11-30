@@ -35,7 +35,8 @@ tn/   The Day of Two Noons (1883) - FORMAT TEST ep. 1, FINISHED (Stage D 2026-11
 ic/   Ice to Calcutta (1833) - FORMAT TEST ep. 2, rich painted look. FINISHED (Stage D 2026-11-23): final MP4 + cover + caption, waiting on
       Farrukh's listening check (ic/brief.md section 12). Line 9 replaced after the fact review (the "ten days" line misread the source)
 x3/   Stage B experiment (2026-11-30): ic's opening with a three.js 3D globe (engine/toon/16_globe3d.js, opt-in engine/vendor/). Not an episode. DECIDED 2026-11-30: use globe3d() for all future map/globe shots (x3/brief.md)
-x4/   Stage B benchmark (2026-11-30): ic shot 3 rebuilt with act()/springs/squash/rim light (engine/toon/22_acting.js) + MBLUR motion blur. Not an episode (x4/brief.md)
+x4/   Stage B benchmark (2026-11-30): ic shot 3 with the POLISHED LOOK: act() acting, POLISH_EP (brush ink, light, weighted lines, wall shadows),
+      painted depth, MBLUR=auto motion blur. Not an episode; the reference for new episodes' look (x4/brief.md)
 px/ r2/ rc/               older stick-rig episodes with their own tool copies. Leave as they are.
 ```
 An episode folder holds only what is its own: `episode.json` (title, `out` html name, `file` mp4 name), `src/meta.js`

@@ -86,12 +86,24 @@ function holdFloor(y=1000){ return `<rect x="-20" y="${y}" width="1120" height="
 function sh3(t){ const u=t-S(3), P=part(3,u); return [sh3a,sh3b,sh3c][P.i](P.pu,u,t); }
 /* x4 BENCHMARK (2026-11-30): shot 3 rebuilt with engine/toon/22_acting.js: act() overlapping action + springs, squash/wobble on impacts,
    world-space hands (reachW), rim light (lit), camera kick on impacts; exported with motion blur (MBLUR=6). Compare with ic shot 3. */
+/* x4 POLISH: painted depth for the hold - light pool under the lantern, haze in the lantern beam, a dark soft-focus post in the
+   foreground at the frame edge (drifts against the set for parallax). */
+function holdDepth(ctx,t,lx,ly,FY){
+  ctx.save(); let g=ctx.createRadialGradient(lx+40,FY+30,10,lx+40,FY+30,420); g.addColorStop(0,'rgba(255,200,120,.30)'); g.addColorStop(1,'rgba(255,200,120,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(lx+40,FY+30,460,120,0,0,7); ctx.fill();
+  g=ctx.createLinearGradient(lx,ly,lx+520,FY); g.addColorStop(0,'rgba(255,214,150,.16)'); g.addColorStop(1,'rgba(255,214,150,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(lx-20,ly+20); ctx.lineTo(lx+30,ly+20); ctx.lineTo(lx+560,FY+40); ctx.lineTo(lx-160,FY+40); ctx.closePath(); ctx.fill();
+  ctx.restore(); }
+/* a dark, out-of-focus post right in front of the camera at the left edge (SVG, drawn last so it is in FRONT of everything) */
+function fgPost(t,x=-70){ const id='fg'+(++UID), px=x+Math.sin(t*.7)*6;
+  return `<defs><filter id="${id}" x="-60%" y="-5%" width="220%" height="110%"><feGaussianBlur stdDeviation="11"/></filter></defs><g filter="url(#${id})"><rect x="${N(px)}" y="-60" width="130" height="2100" fill="#140c07"/><rect x="${N(px+86)}" y="-60" width="16" height="2100" fill="#5a3a20" opacity=".8"/></g>`; }
 const SH3A_BL=[{i:0,dx:230,drop:-9,land:-9,wind:-9,shove:-9,slam:-9}].concat([1,2].map((i,k)=>{ const d=.0+k*.6, DXk=760; return {i,dx:DXk,drop:d,land:d+.2,wind:d+.18,shove:d+.3,slam:d+.5}; }));   // block 0 already in place; 1 and 2 are lowered and shoved
 function sh3a(pu,u,t){ const bw=240, x0=110, FY=1000, DX=760, fin3=i=>x0+bw/2+i*bw;
   // camera: pulled back a touch so the worker fits; a small kick on every slam
   let kick=0; SH3A_BL.forEach(B=>{ kick+=wobble(pu-B.slam,9,7,9)+wobble(pu-B.land,4,8,12); });
   const c={x:540,y:960,z:1};
-  paint(ctx=>paintHold(ctx,t,{warm:.55,lx:170,ly:430}));
+  setLight({lx:-1,ly:-.9,rim:'#ffd9a0',wall:[46,9,.24]});
+  paint(ctx=>{ paintHold(ctx,t,{warm:.55,lx:170,ly:430}); holdDepth(ctx,t,170,330,1000); });
   let g=`<rect x="-500" y="${FY}" width="2200" height="1400" fill="${FLOORH}"/>`+holdFloor(FY)+lanternSvg(170,330,t,1.1);
   let act0=null;                                                   // the block the worker is working on
   SH3A_BL.forEach(B=>{ if(pu<B.drop) return;
@@ -100,7 +112,7 @@ function sh3a(pu,u,t){ const bw=240, x0=110, FY=1000, DX=760, fin3=i=>x0+bw/2+i*
     const sq=pu<B.shove? wobble(pu-B.land,.16,6,11) : wobble(pu-B.slam,-.1,7,11);   // squash on the landing, a sideways jolt on the slam
     let blk=iceCube(x,y,bw,bw,{d:0,sheen:B.i%2===0,a:.95});
     if(pu<B.land) blk+=`<path d="M${N(x)} ${N(y-bw)}V${N(y-bw-700)}" stroke="#6a4a2a" stroke-width="7"/>`;           // the rope it is lowered on
-    g+=squash(blk,x,y,sq)+impact(x-bw/2,FY-bw*.4,seg(pu,B.slam,B.slam+.16,E.lin),.4)+impact(x,FY-6,seg(pu,B.land,B.land+.12,E.lin),.25);
+    g+=squash(polish(blk,'prop'),x,y,sq)+impact(x-bw/2,FY-bw*.4,seg(pu,B.slam,B.slam+.16,E.lin),.4)+impact(x,FY-6,seg(pu,B.land,B.land+.12,E.lin),.25);
     if(pu>=B.land-.05) act0=B; });
   // worker: ready -> wind up (anticipation) -> shove with hands on the block's right face -> recoil, for each block
   const X=DX+bw/2+112, s=1.45, Y=FY+24;
@@ -112,34 +124,35 @@ function sh3a(pu,u,t){ const bw=240, x0=110, FY=1000, DX=760, fin3=i=>x0+bw/2+i*
     const WIND=full({...READY,lean:-8,tilt:4,hF:[40,-165],hB:[30,-150],fF:[10,0],fB:[-30,0],expr:'determined'});
     const big=B.i===1, SHOVE=full({...READY,lean:big?26:12,tilt:big?-6:-2,hF:big?[118,-178]:[100,-160],hB:big?[106,-152]:[88,-140],fF:[44,0],fB:[-34,0],expr:big?'shock':'smug'});
     const GRAB=full({...READY,lean:6,hF:hf,hB:[hf[0]-10,hf[1]+24]}); P=act(u,B.land-.04,P,GRAB,{ant:0}); P=act(u,B.wind,P,WIND,{ant:.06}); P=act(u,B.shove,P,SHOVE,{ant:0}); P=act(u,B.slam+.02,P,READY,{ant:0}); });
-  g+=lit(toon('sailor2',X,Y,s,-1,P,t,5),{lx:-1,ly:-1.2,w:5,a:.85,ink:3.5});
+  g+=(toon('sailor2',X,Y,s,-1,P,t,5))+fgPost(t);
   const cc={...c,y:c.y-kick};
   return fin(cam(cc,g),t,{grade:['#ffb060',.12]}); }
 function sh3b(pu,u,t){ const bw=290, bh=240, FY=930, close=spring(pu-.25,.32,2.2), gap=lerp(22,0,close), pulse=seg(pu,1.0,1.5,E.lin);
   const merge=wobble(pu-.55,.05,5,6), z=lerp(1,1.06,seg(pu,0,1.8,E.io));
-  paint(ctx=>paintHold(ctx,t,{warm:lerp(.55,.9,seg(pu,.9,1.6)),lx:150,ly:360}));
+  setLight({lx:-1,ly:-1,rim:'#ffd9a0',wall:[40,9,.22]});
+  paint(ctx=>{ paintHold(ctx,t,{warm:lerp(.55,.9,seg(pu,.9,1.6)),lx:150,ly:360}); holdDepth(ctx,t,150,300,930); });
   const W=3*bw+2*gap;
   let st=iceStack(540,FY,3,2,bw,bh,{gap});
-  let g=holdFloor(FY)+lanternSvg(150,300,t,1.2)+squash(st,540,FY,merge);
+  let g=holdFloor(FY)+lanternSvg(150,300,t,1.2)+squash(polish(st,'prop'),540,FY,merge);
   if(pulse>0){ const al=Math.sin(Math.PI*pulse)*.95, x0=540-W/2, y0=FY-2*bh-gap-6; g+=`<rect x="${N(x0-10)}" y="${N(y0-10)}" width="${N(W+20)}" height="${N(2*bh+gap+16)}" rx="14" fill="none" stroke="${MARI}" stroke-width="${N(10+8*pulse)}" opacity="${N(al*100)/100}"/>`; }
   const A=full({lean:-2,hF:[50,-150],hB:[-8,-118],expr:'neutral',look:[4,-2]}), B=full({lean:-7,tilt:-6,hF:[70,-252],hB:[44,-246],handF:'open',handB:'open',expr:'awe',look:[5,-5],fF:[8,0],fB:[-22,0]});
   const hop=Math.max(0,Math.sin(Math.PI*seg(pu,.95,1.2,E.lin)))*10;
-  g+=lit(toon('sailor2',130,FY+30-hop,1.1,1,act(u,.92,A,B),t,5),{lx:-.3,ly:-1,w:4,a:.8,ink:3.5});
+  g+=(toon('sailor2',130,FY+30-hop,1.1,1,act(u,.92,A,B),t,5))+fgPost(t,-90);
   return fin(`<g transform="translate(540 ${FY}) scale(${N(z*1000)/1000}) translate(-540 ${-FY})">${g}</g>`,t,{grade:['#ffb060',.1]}); }
-function sh3c(pu,u,t){ const c={x:540+10*pu,y:960,z:1+.035*pu}; decks(c,t,NOON,{mastX:1010});
+function sh3c(pu,u,t){ const c={x:540+10*pu,y:960,z:1+.035*pu}; setLight({lx:-1,ly:-1.4,rim:'#fff4d6',wall:null}); decks(c,t,NOON,{mastX:1010});
   const mA=seg(pu,.5,2.55,E.lin), gone=seg(pu,2.5,2.9,E.io), look=seg(pu,2.9,3.2,E.io);
   const cube={svg:iceCube(0,6,70,64,{melt:mA,pud:0,d:.2,a:.95})+(mA>.02&&mA<.97?`<path d="M${N(10)} ${N(10+((pu*3)%1)*60)}q-5 9 0 13q5 -4 0 -13z" fill="#bfe9f7" stroke="${INK}" stroke-width="2" opacity="${op(1.3-((pu*3)%1))}"/>`:''),rot:0};
   const A=full({lean:-1+Math.sin(pu*6)*2,hF:[84+Math.sin(pu*9)*3,-158+Math.sin(pu*7)*5],hB:[-8,-116],handF:'open',holdF:cube,expr:'worry',look:[2,3]}), B=full({...A,expr:'shock',hF:[90,-180],look:[6,-2],tilt:-5});
   let g=`<ellipse cx="260" cy="1134" rx="110" ry="15" fill="#000" opacity=".28"/>`;
   g+=`<ellipse cx="${N(340+60)}" cy="1128" rx="${N(10+120*mA)}" ry="${N(4+14*mA)}" fill="#8fd0ea" opacity="${N(.8*sat(mA*6)*100)/100}" stroke="${INK}" stroke-width="3"/>`;
   const B2=full({...B,lean:-15,tilt:-13,hF:[64,-296],hB:[-46,-286],handB:'open',fF:[34,0],fB:[-40,0]});
-  g+=lit(toon('sailor',250,GYD,1.55,1,act(u,2.6,A,B2,{antAmt:.2}),t,3),{lx:-1,ly:-1.3,w:5,a:.75,rim:'#fff4d6',ink:3.5});   // x4: shocked recoil with overlapping arms
+  g+=(toon('sailor',250,GYD,1.55,1,act(u,2.6,A,B2,{antAmt:.2}),t,3));   // x4: shocked recoil with overlapping arms
   g+=`<ellipse cx="760" cy="1136" rx="230" ry="22" fill="#000" opacity=".28"/>`;
   // Stage D: the smug sailor SITS on top of the big block (he used to stand inside it). Seat = middle of the block's top face, follows the slight melt.
   { const m=seg(pu,0,3.3,E.lin)*.08, f=1-.62*m, H=300*f, W=360*f, seatX=740+W*.26*.5, seatY=1128-H-H*.26*.55*.5, s=1.4;
     const SIT={hy:52,fF:[70,0],fB:[52,0],hF:[50,-124],hB:[40,-118],handF:'fist',handB:'fist',expr:'smug'};
-    g+=iceCube(740,1128,360,300,{melt:m,hot:.5,a:.9});
-    g+=lit(toon('sailor2',seatX,seatY+70*s,s,-1,act(u,2.75,full({...SIT,lean:-3+Math.sin(pu*3.2)*2.5,tilt:-4+Math.sin(pu*2.4)*3,look:[4,0]}),full({...SIT,lean:-12,tilt:-12,hF:[56,-134],look:[6,-2]})),t,6),{lx:-1,ly:-1.3,w:5,a:.75,rim:'#fff4d6',ink:3.5})+coldMist(740,830,340,t,5,.3); }
+    g+=polish(iceCube(740,1128,360,300,{melt:m,hot:.5,a:.9}),'prop');
+    g+=(toon('sailor2',seatX,seatY+70*s,s,-1,act(u,2.75,full({...SIT,lean:-3+Math.sin(pu*3.2)*2.5,tilt:-4+Math.sin(pu*2.4)*3,look:[4,0]}),full({...SIT,lean:-12,tilt:-12,hF:[56,-134],look:[6,-2]})),t,6))+coldMist(740,830,340,t,5,.3); }
   return fin(cam(c,g),t); }
 
 /* ---------- 4 STEP TWO: bury it in bark and hay ---------- */

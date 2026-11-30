@@ -33,7 +33,7 @@ const tw=(x,y,s,face,l)=>[x+l[0]*s*face,y+l[1]*s];          // local -> world
 const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
 function hose(a,j,e,w,col){ const c=[2*j[0]-(a[0]+e[0])/2,2*j[1]-(a[1]+e[1])/2];
   const d=`M${N(a[0])} ${N(a[1])}Q${N(c[0])} ${N(c[1])} ${N(e[0])} ${N(e[1])}`;
-  if(typeof BRUSH_EP!=='undefined'&&BRUSH_EP) return hoseBrush(a,c,e,w,col,d);
+  if((typeof BRUSH_EP!=='undefined'&&BRUSH_EP)||(typeof POLISH_EP!=='undefined'&&POLISH_EP)) return hoseBrush(a,c,e,w,col,d);
   return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+10}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; }
 /* BRUSH_EP (opt-in, meta.js): the limb's ink is a filled brush stroke instead of a uniform 5 px line: heavier on the side away from
    the light (BRUSH_LIGHT_EP, default upper left), lighter on the lit side, swelling a little mid-limb like a loaded brush. */
@@ -221,7 +221,8 @@ function toon(who,x,y,s,dir,p,t,seed=0){ const c={...TC[who],...(p.cos||{})}, ui
   if(p.holdF) g+=`<g transform="translate(${N(aF.e[0])} ${N(aF.e[1])}) rotate(${N(p.holdF.rot||0)})">${p.holdF.svg}</g>`;
   if(p.holdF&&p.holdF.over) g+=mitt(aF.e,ang(aF.j,aF.e),p.handF||'hold',c.skin,false);
   const sq=p.sq||0, sx=1+sq*.45, sy=1-sq;
-  return `<g transform="translate(${N(x)} ${N(y)}) scale(${N(s*dir*sx*1000)/1000} ${N(s*sy*1000)/1000})"${p.op!=null?` opacity="${N(p.op*100)/100}"`:''}>${g}</g>`;
+  const out=`<g transform="translate(${N(x)} ${N(y)}) scale(${N(s*dir*sx*1000)/1000} ${N(s*sy*1000)/1000})"${p.op!=null?` opacity="${N(p.op*100)/100}"`:''}>${g}</g>`;
+  return (typeof POLISH_EP!=='undefined'&&POLISH_EP&&!p.flat)?polish(out,'fig',s):out;   // POLISH_EP: light, weighted ink, wall shadow (22_acting.js)
 }
 /* poses (local coords). Hands: [x,y] targets; feet on ground. */
 const TP={
