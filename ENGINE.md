@@ -154,3 +154,9 @@ and `engine/vendor/ne110_land.js` (Natural Earth 1:110m land, public domain). `g
 the sphere (lon/lat = the point facing the viewer); `globe3dAt(o,lon,lat)` returns `[x,y,front]` for SVG labels and markers. Without the
 vendor files `globe3d()` returns null. Deterministic in headless Chromium (llvmpipe); ~60-90 ms per globe frame. Test: `x3/brief.md`.
 
+## Acting helpers and motion blur (Stage B benchmark 2026-11-30, x4/brief.md)
+`engine/toon/22_acting.js` (inert unless called): `act(u,t0,A,B)` = tween with overlapping action (body leads, head and arms follow on
+damped springs, anticipation first); `spring(tau,z,f)`, `wobble(tau,a,f,d)` for impacts and settles; `squash(svg,x,y,a)` around a foot
+point; `reachW(x,y,s,dir,[wx,wy])` turns a world point into a hand target; `lit(svg,{lx,ly,rim,w,a})` rim light + core shadow.
+Motion blur: `MBLUR=6 node engine/tools/export.js EP` (n renders per frame over a 180-degree shutter, never across a cut). ~7x render time.
+

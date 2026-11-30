@@ -1,16 +1,25 @@
 // usage: node engine/tools/export.js <episode>            final: 1080x1920, 30 fps -> <episode>/out/video.mp4
 //        DRAFT=1 node engine/tools/export.js <episode>    draft: 540x960, 15 fps  -> <episode>/out/draft.mp4
 // Frames are captured as JPEG (4x faster than PNG here) by WORKERS parallel browsers (default 2), then joined.
+// MBLUR=n (e.g. 6): motion blur. Each output frame is the average of n renders spread over a 180-degree shutter (half a frame) centred
+// on the frame time; sample times are clamped to the current shot so a blur never blends across a cut. Costs n x render time.
 const {episode,open}=require('./common'); const {spawn,spawnSync}=require('child_process'); const fs=require('fs'); const path=require('path');
 const ep=episode(process.argv[2]); const OUTDIR=path.join(ep.dir,'out'); fs.mkdirSync(OUTDIR,{recursive:true});
 const DRAFT=!!process.env.DRAFT, FPS=+(process.env.FPS||(DRAFT?15:30)), W=+(process.env.W||(DRAFT?540:1080)), WORKERS=+(process.env.WORKERS||2);
 const OUT=path.join(OUTDIR,process.env.OUT||(DRAFT?'draft.mp4':'video.mp4'));
 async function renderRange(a,b_,file){ const {b,p,errs}=await open(ep.html);
-  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-',...(W<1080?['-vf',`scale=${W}:-2`]:[]),'-c:v','libx264','-preset',DRAFT?'veryfast':'slow','-crf',DRAFT?'24':'14','-tune','animation','-profile:v','high','-pix_fmt','yuv420p','-r',String(FPS),'-an',file]);
+  const MB=Math.max(1,+(process.env.MBLUR||1)), SHUT=+(process.env.SHUTTER||.5);
+  const cuts=MB>1?await p.evaluate(()=>[0,...window.film.CUTS,window.film.TOTAL].sort((x,y)=>x-y)):null;
+  const vf=[...(MB>1?[`tmix=frames=${MB}`,`select=not(mod(n+1\\,${MB}))`,`setpts=N/(${FPS}*TB)`]:[]),...(W<1080?[`scale=${W}:-2`]:[])];
+  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',String(FPS*MB),'-c:v','mjpeg','-i','-',...(vf.length?['-vf',vf.join(',')]:[]),'-c:v','libx264','-preset',DRAFT?'veryfast':'slow','-crf',DRAFT?'24':'14','-tune','animation','-profile:v','high','-pix_fmt','yuv420p','-r',String(FPS),'-an',file]);
   ff.stderr.on('data',d=>process.stderr.write(d)); const t0=Date.now(), times=[];
-  for(let i=a;i<b_;i++){ const f0=Date.now(); await p.evaluate(t=>window.film.renderAt(t),i/FPS);
-    const buf=await p.screenshot({type:'jpeg',quality:96,clip:{x:0,y:0,width:1080,height:1920}}); times.push([i,Date.now()-f0]);
-    if(!ff.stdin.write(buf)) await new Promise(r=>ff.stdin.once('drain',r));
+  for(let i=a;i<b_;i++){ const f0=Date.now(), tc=i/FPS;
+    let lo=0, hi=Infinity; if(cuts){ for(const c of cuts){ if(c<=tc+1e-6) lo=c; else { hi=c; break; } } }
+    for(let j=0;j<MB;j++){ const t=MB>1?Math.min(hi-1e-3,Math.max(lo,tc+((j+.5)/MB-.5)*SHUT/FPS)):tc;
+      await p.evaluate(t=>window.film.renderAt(t),t);
+      const buf=await p.screenshot({type:'jpeg',quality:96,clip:{x:0,y:0,width:1080,height:1920}});
+      if(!ff.stdin.write(buf)) await new Promise(r=>ff.stdin.once('drain',r)); }
+    times.push([i,Date.now()-f0]);
     if((i-a)%300===0) console.log(`[${path.basename(file)}] frame ${i-a}/${b_-a} ${((Date.now()-t0)/1000).toFixed(0)}s`); }
   ff.stdin.end(); await new Promise(r=>ff.on('close',r)); await b.close(); fs.writeFileSync(file+'.times.json',JSON.stringify(times)); if(errs.length){ console.error('page errors',JSON.stringify(errs.slice(0,5))); process.exit(3); } }
 (async()=>{ const i=process.argv.indexOf('--range');
