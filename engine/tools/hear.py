@@ -28,8 +28,8 @@ MODEL = Path(os.environ.get('ASR_DIR', ROOT / 'assets' / 'asr')) / 'sherpa-onnx-
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
-SAME = {"it's": "its", "there": "their", "they're": "their", "your": "your", "you're": "your", "to": "to", "too": "to",
-        "two": "two", "ok": "okay", "mr": "mister"}
+SAME = {"it's": "its", "there": "their", "they're": "their", "you're": "your", "too": "to", "two": "to",
+        "ok": "okay", "mr": "mister", "dr": "doctor", "st": "saint"}
 
 def say(n):
     if n < 20: return ONES[n]
@@ -43,6 +43,7 @@ def norm(text):
     t = text.lower().replace('’', "'").replace('…', ' ')
     t = re.sub(r'\*', '', t)
     t = re.sub(r'(\d),(\d{3})', r'\1\2', t)
+    t = re.sub(r"(\d+)'?s\b", lambda m: ' ' + (lambda w: w[:-1] + 'ies' if w.endswith('y') else w + 's')(say(int(m.group(1)))) + ' ', t)   # 1890s, 90s -> nineties
     t = re.sub(r'\d+', lambda m: ' ' + say(int(m.group())) + ' ', t)
     t = re.sub(r"[^a-z' ]+", ' ', t.replace('-', ' '))
     out = []
@@ -87,6 +88,7 @@ def check(rec, lines, path, label):
         A, B = norm(text), norm(heard)
         diff = [(op, ' '.join(A[i1:i2]), ' '.join(B[j1:j2])) for op, i1, i2, j1, j2 in
                 difflib.SequenceMatcher(a=A, b=B, autojunk=False).get_opcodes() if op != 'equal']
+        diff = [d for d in diff if d[1].replace(' ', '') != d[2].replace(' ', '')]   # "corn flakes" = "cornflakes"
         mark = 'ok  ' if not diff else 'DIFF'
         bad += bool(diff)
         print(f'{mark} {v0:6.2f}s  SCRIPT: {text}')

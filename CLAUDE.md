@@ -34,6 +34,8 @@ yo/   Pedro Flores and the word "yo-yo" (2026-11) - FINISHED (Stage D): final MP
 tn/   The Day of Two Noons (1883) - FORMAT TEST ep. 1, FINISHED (Stage D 2026-11-13): final MP4 + cover + caption, waiting on Farrukh's listening check (tn/brief.md section 13)
 ic/   Ice to Calcutta (1833) - FORMAT TEST ep. 2, rich painted look. FINISHED (Stage D 2026-11-23): final MP4 + cover + caption, waiting on
       Farrukh's listening check (ic/brief.md section 12). Line 9 replaced after the fact review (the "ten days" line misread the source)
+kb/   The Kellogg Brothers (1894-1943) - first episode in the POLISHED LOOK. Stage A done 2026-11-30: narration locked (58.85 s, aligned,
+      hear.py PASS), storyboard and sources in kb/brief.md; next: Stage C build (kb/brief.md section 11)
 x3/   Stage B experiment (2026-11-30): ic's opening with a three.js 3D globe (engine/toon/16_globe3d.js, opt-in engine/vendor/). Not an episode. DECIDED 2026-11-30: use globe3d() for all future map/globe shots (x3/brief.md)
 x4/   Stage B benchmark (2026-11-30): ic shot 3 with the POLISHED LOOK: act() acting, POLISH_EP (brush ink, light, weighted lines, wall shadows),
       painted depth, MBLUR=auto motion blur. Not an episode; the reference for new episodes' look (x4/brief.md)
@@ -116,4 +118,4 @@ This is the single results log. Don't keep a second copy anywhere else (includin
   Confirmed (Farrukh, 2026-11-10): the 1904 Olympic Marathon was already made and already has these metrics. It is not a planned story.
 - `lb` (Lal Bihari) was the first video to generate shares, after the rig was rebuilt with expressive faces/poses and real CC0 audio replaced synthesized sound. Full metrics not yet recorded — add at the next 72h/7-day review instead of estimating.
 - Account-wide profile visits: 23 (not necessarily attributable to any one Reel).
-- Biggest audiences are the USA, India and the Philippines. Philippines: Pedro Flores and the yo-yo is in production (`yo/`). Backlog: the staged "mock" Battle of Manila (1898). USA: Kellogg brothers' fight over their own name was pitched and is the front-runner (the Olympic Marathon above is already done, not a candidate). India: Sake Dean Mahomed, "Shampooing Surgeon" to George IV, was pitched; note the word "shampoo" was in English from 1762, before him.
+- Biggest audiences are the USA, India and the Philippines. Philippines: Pedro Flores and the yo-yo is in production (`yo/`). Backlog: the staged "mock" Battle of Manila (1898). USA: Kellogg brothers' fight over their own name is in production (`kb/`) (the Olympic Marathon above is already done, not a candidate). India: Sake Dean Mahomed, "Shampooing Surgeon" to George IV, was pitched; note the word "shampoo" was in English from 1762, before him.
