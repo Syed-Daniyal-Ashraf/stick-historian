@@ -166,3 +166,6 @@ and wall-shadowed automatically; shots call `setLight({lx,ly,rim,wall})` first a
 pose opts a figure out. Brush lines alone: `const BRUSH_EP=1, BRUSH_LIGHT_EP=[-1,-1.2];` in `meta.js` makes `hose()` draw limb ink as a weighted brush stroke
 (`hoseBrush()`); `lit(svg,{...,ink:3.5})` weights the silhouette on the shadow side. Both opt-in; old episodes render unchanged.
 
+
+- Rig (2026-11-30): the beard line follows the ageing hair colour (`hc`), so a `beard` costume goes white with `cos:{grey:..}` like the hair. Regression-safe at grey 0.
+- `toonC()` (kb/src/shots.js) clamps hand and foot targets to the rig's real reach before `toon()`; use it when staging pulls and runs so verify.js reports no misses.

@@ -131,7 +131,7 @@ function toonHead(c,p,t,seed,uid){ const R=44;
   g+=`<g transform="translate(-14 6)"><ellipse rx="10" ry="13" fill="${c.skin}" stroke="${INK}" stroke-width="4.5"/><path d="M-2 -6Q4 0 -2 6" fill="none" stroke="${INK}" stroke-width="3"/></g>`;   // ear
   g+=face(c,p,t,seed);
   g+=`<path d="M41 2Q56 10 44 20" fill="${c.skin}" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>`;   // nose
-  if(c.beard) g+=`<path d="M-8 20Q-6 56 22 62Q50 62 54 30Q46 40 30 38Q14 36 6 18Z" fill="${c.hair}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M18 22Q32 14 50 22" fill="none" stroke="${c.hair}" stroke-width="7" stroke-linecap="round"/>`;
+  if(c.beard) g+=`<path d="M-8 20Q-6 56 22 62Q50 62 54 30Q46 40 30 38Q14 36 6 18Z" fill="${hc}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M18 22Q32 14 50 22" fill="none" stroke="${hc}" stroke-width="7" stroke-linecap="round"/>`;
   if(c.mus==='thick') g+=`<path d="M18 22Q30 12 50 20Q54 30 44 28Q34 24 22 30Q14 30 18 22Z" fill="${c.grey>.6?'#cfc9bf':c.hair}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
   if(c.mus==='thin') g+=`<path d="M20 22Q32 16 48 22" fill="none" stroke="${c.hair}" stroke-width="6" stroke-linecap="round"/>`;
   if(c.mus==='curl') g+=`<path d="M10 24Q-4 18 0 6Q6 16 18 20Q32 12 50 20Q64 12 66 0Q72 18 54 28Q38 26 28 28Q18 30 10 24Z" fill="${c.grey>.6?'#cfc9bf':c.hair}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;

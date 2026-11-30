@@ -163,3 +163,11 @@ structure and sub-shot plan (section 5), cast and continuity (3, 7), sources (8)
 defs.html, sfx.js, cover.js) and kb/vo/sound.py, bed.py. Build on engine commit (see git log, after 2026-11-30 Stage A commit).
 Done = verify.js PASS, motion.js PASS on the draft, contact sheets checked with SAFE=1, brief updated, committed and pushed.
 Do not final-export (Stage D does, with MBLUR=auto).
+
+## 12. Stage C result (2026-11-30)
+Built: all 8 shots, 28 cuts (`CUT_EP` in kb/src/shots.js), POLISH_EP look, `setLight()` per shot, `act()` on the tug crack, the recoil, the flop and the drawer.
+Gates: `verify.js` PASS (determinism, reach, subtitles in the safe area, cadence longest gap 3.02 s). Draft export + `motion.js` PASS (one 1.2 s still WARN at 46.7 s, the magnifier hold; the 18.6 s pop is the "1894" tag).
+Audio: `sound.py` (one grid, BPM 104; bright / tense for 5 / gavel gate in 6a / hush for 7-8) and `bed.py` run; voice -22.5 LUFS, music set to -28.5 before ducking. Not heard by anyone.
+Deviations from section 5: 2c/2d merged into 2c/2d/2e by the measured words; shot 4 has 5 sub-shots, shot 6 has 4, shot 7 has 3, shot 8 has 2 (to keep gaps under 3.4 s). The box has no logo, rooster or real Kellogg's design. The patent shows only "J. H. KELLOGG"; the number 558,393 and every on-screen date still need the Stage D fact review.
+Rig change: beard follows the ageing hair colour. `toonC()` added for reach clamping.
+Not done / not checked: no final export, mix, cover or hear.py on the final mix (Stage D). Playwright's bundled Chromium is blocked by the proxy, so system Chrome was used (`CHROMIUM_PATH=/usr/bin/google-chrome`). I did not review frames at full size; the SAFE=1 sheets were checked at 0.25-0.3 scale only. Known soft spots to look at: John is small in 1a, the tug letters are the only text in the first frame besides the tag, and 7a's chair/desk overlap is rough.

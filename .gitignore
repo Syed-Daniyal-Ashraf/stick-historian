@@ -25,3 +25,7 @@ ic/src/scenes.js
 x3/src/scenes.js
 engine/tools/__pycache__/
 x4/src/scenes.js
+kb/out/
+kb/vo/bed.mp3
+kb/vo/voice.wav
+kb/vo/music_raw.wav
