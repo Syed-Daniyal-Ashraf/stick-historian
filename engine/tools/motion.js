@@ -43,6 +43,8 @@ const POP_MIN=25, POP_RATIO=3, SCENE=20;
       for(let x=0;x<W;x++){ const d=Math.abs(buf[c+y*W+x]-buf[a+y*W+x]); g+=d; blk[rb*bx+Math.floor(x/BS)]+=d; } }
     glob[i]=g/(by*BS*W); const s=Array.from(blk,v=>v/(BS*BS)).sort((u,v)=>v-u); top[i]=s.slice(0,TOPN).reduce((u,v)=>u+v,0)/TOPN; }
 
+  // per-frame motion map for adaptive motion blur (export.js MBLUR=auto): top[i] = mean change of the busiest blocks from frame i-1 to i
+  try{ require('fs').writeFileSync(require('path').join(ep.dir,'out','motion_map.json'),JSON.stringify({fps:FPS,video:path.basename(vid),top:Array.from(top,v=>+v.toFixed(2)),glob:Array.from(glob,v=>+v.toFixed(2))})); }catch(e){ console.error('motion map not written:',e.message); }
   const nearCut=(t,tol)=>info.cuts.some(c=>Math.abs(c-t)<=tol);
   const okHold=(t0,t1)=>info.ok.some(o=>t0>=o[0]-.1&&t1<=o[1]+.1);
   const med=a=>{ if(!a.length) return 0; const s=[...a].sort((u,v)=>u-v); return s[Math.floor(s.length/2)]; };

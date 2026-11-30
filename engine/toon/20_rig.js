@@ -33,7 +33,23 @@ const tw=(x,y,s,face,l)=>[x+l[0]*s*face,y+l[1]*s];          // local -> world
 const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
 function hose(a,j,e,w,col){ const c=[2*j[0]-(a[0]+e[0])/2,2*j[1]-(a[1]+e[1])/2];
   const d=`M${N(a[0])} ${N(a[1])}Q${N(c[0])} ${N(c[1])} ${N(e[0])} ${N(e[1])}`;
+  if(typeof BRUSH_EP!=='undefined'&&BRUSH_EP) return hoseBrush(a,c,e,w,col,d);
   return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+10}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; }
+/* BRUSH_EP (opt-in, meta.js): the limb's ink is a filled brush stroke instead of a uniform 5 px line: heavier on the side away from
+   the light (BRUSH_LIGHT_EP, default upper left), lighter on the lit side, swelling a little mid-limb like a loaded brush. */
+function hoseBrush(a,c,e,w,col,d){ const L=(typeof BRUSH_LIGHT_EP!=='undefined'?BRUSH_LIGHT_EP:[-1,-1.2]), ll=Math.hypot(L[0],L[1]), lx=L[0]/ll, ly=L[1]/ll;
+  const n=14, Lp=[], Rp=[], q=s=>[(1-s)*(1-s)*a[0]+2*(1-s)*s*c[0]+s*s*e[0],(1-s)*(1-s)*a[1]+2*(1-s)*s*c[1]+s*s*e[1]];
+  let mL0=0,mR0=0,mL1=0,mR1=0;
+  for(let i=0;i<=n;i++){ const s=i/n, P=q(s), D=[2*(1-s)*(c[0]-a[0])+2*s*(e[0]-c[0]),2*(1-s)*(c[1]-a[1])+2*s*(e[1]-c[1])], dl=Math.hypot(D[0],D[1])||1;
+    const nx=-D[1]/dl, ny=D[0]/dl, prof=.82+.3*Math.sin(Math.PI*s);
+    const away=(nx*-lx+ny*-ly);                         // +1: this side faces away from the light
+    const mL=5*prof*(1+.75*away), mR=5*prof*(1-.75*away);
+    const hl=w/2+Math.max(1.6,mL), hr=w/2+Math.max(1.6,mR);
+    Lp.push([P[0]+nx*hl,P[1]+ny*hl]); Rp.push([P[0]-nx*hr,P[1]-ny*hr]);
+    if(i===0){ mL0=hl; mR0=hr; } if(i===n){ mL1=hl; mR1=hr; } }
+  const f=v=>N(v[0])+' '+N(v[1]), r1=N((mL1+mR1)/2), r0=N((mL0+mR0)/2);
+  const ink=`M${f(Lp[0])}`+Lp.slice(1).map(v=>'L'+f(v)).join('')+`A${r1} ${r1} 0 0 1 ${f(Rp[n])}`+Rp.slice(0,n).reverse().map(v=>'L'+f(v)).join('')+`A${r0} ${r0} 0 0 1 ${f(Lp[0])}Z`;
+  return `<path d="${ink}" fill="${INK}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; }
 /* mitten hands. dir = forearm angle (deg). kinds: open, fist, point, flat (palm out), hold */
 function mitt(e,dir,kind,skin,back){ const col=back?shade(skin,.86):skin;
   let g=''; const st=`fill="${col}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"`;

@@ -24,3 +24,18 @@ instead of stopping dead, blur sells speed), but not yet a "woah": the character
 silhouettes) and the sets are still flat boxes. Captions blur for a frame when they pop in.
 **Next, in order:** 1) adaptive blur (only frames whose draft motion is high; captions drawn unblurred), 2) brush-line limbs
 (tapered strokes) in the rig, 3) stronger staging (closer camera, depth layers) for hero shots, 4) a pose editor page.
+
+## Round 2 (2026-11-30): adaptive blur + brush lines
+- **Adaptive blur** (`MBLUR=auto`): `motion.js` now writes `out/motion_map.json` (per-frame motion from the draft); export.js gives a
+  frame 1, 3 or 6 samples (thresholds `MB_LO` 30 / `MB_HI` 70; frames at a cut get none). Captions and overlays are drawn at the frame
+  time (`renderAt(t,tCap)`), so text never smears. Shot 3: 376 renders for 192 frames = **1.96 per frame** (3a 2.88, 3c 1.04);
+  wall 136 s vs 273 s for uniform x6. Expect roughly 1.3-2x normal render time on a full episode, depending on how much moves.
+- **Brush lines** (`BRUSH_EP=1` in meta.js, opt-in): `hoseBrush()` in 20_rig.js draws every limb's ink as a filled stroke, heavier on the
+  side away from the light (`BRUSH_LIGHT_EP`), lighter on the lit side, swelling mid-limb. `lit(...,{ink:3.5})` adds a weighted
+  silhouette (ink offset to the shadow side). Together with the rim light the figures read as inked, not vector.
+- Gates: `verify.js x4` PASS (deterministic, 0 reach misses), `motion.js x4` PASS. `ic` and `mo` rebuilt: VERIFY PASS, ic 0 frames
+  changed (all new features are opt-in).
+- Deliverables (not in git): `TEST-polish-before-after.mp4`, `TEST-polish-shot3-full.mp4`.
+- Still to do for "polished": torso/clothes outlines are uniform inside the silhouette (only the outer edge is weighted); heads keep
+  the 5.5 px ring; sets (blocks, hold) have no brush or light treatment yet.
+

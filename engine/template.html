@@ -427,13 +427,14 @@ function paintRun(){
   PQ.length=0; }
 function flashAt(t){ return 0; }
 let lastFrameT=-1;
-function renderAt(t){
-  t=clamp(t,0,TOTAL-1e-4); DBG.now=t;
+/* renderAt(t, tCap): tCap (optional) draws captions/overlays at another time; export.js motion blur holds them at the frame time so text never smears */
+function renderAt(t,tCap){
+  t=clamp(t,0,TOTAL-1e-4); DBG.now=t; const tc=tCap==null?t:clamp(tCap,0,TOTAL-1e-4);
   PQ.length=0; PST={dx:0,alpha:1,blur:0};
   const c=composeAt(t); paintRun();
   whipBlur.setAttribute('stdDeviation',`${N(c.blur)} 0`);
   world.innerHTML=c.svg;
-  capsEl.innerHTML=overlays(t)+subSvg(t);
+  capsEl.innerHTML=overlays(tc)+subSvg(tc);
   flashEl.setAttribute('opacity',N(flashAt(t)*100)/100);
   lastFrameT=t; updateNow(t);
 }

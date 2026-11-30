@@ -158,5 +158,9 @@ vendor files `globe3d()` returns null. Deterministic in headless Chromium (llvmp
 `engine/toon/22_acting.js` (inert unless called): `act(u,t0,A,B)` = tween with overlapping action (body leads, head and arms follow on
 damped springs, anticipation first); `spring(tau,z,f)`, `wobble(tau,a,f,d)` for impacts and settles; `squash(svg,x,y,a)` around a foot
 point; `reachW(x,y,s,dir,[wx,wy])` turns a world point into a hand target; `lit(svg,{lx,ly,rim,w,a})` rim light + core shadow.
-Motion blur: `MBLUR=6 node engine/tools/export.js EP` (n renders per frame over a 180-degree shutter, never across a cut). ~7x render time.
+Motion blur: `MBLUR=auto node engine/tools/export.js EP` after the draft + `motion.js` (which writes `out/motion_map.json`): 1/3/6 samples
+per frame by measured motion (`MB_LO`/`MB_HI`), none at cuts, captions always sharp (`renderAt(t,tCap)`). ~2 renders per frame on
+an action shot. `MBLUR=6` blurs every frame (~7x render time).
+Brush lines: `const BRUSH_EP=1, BRUSH_LIGHT_EP=[-1,-1.2];` in `meta.js` makes `hose()` draw limb ink as a weighted brush stroke
+(`hoseBrush()`); `lit(svg,{...,ink:3.5})` weights the silhouette on the shadow side. Both opt-in; old episodes render unchanged.
 

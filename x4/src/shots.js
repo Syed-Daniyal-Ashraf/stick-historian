@@ -112,7 +112,7 @@ function sh3a(pu,u,t){ const bw=240, x0=110, FY=1000, DX=760, fin3=i=>x0+bw/2+i*
     const WIND=full({...READY,lean:-8,tilt:4,hF:[40,-165],hB:[30,-150],fF:[10,0],fB:[-30,0],expr:'determined'});
     const big=B.i===1, SHOVE=full({...READY,lean:big?26:12,tilt:big?-6:-2,hF:big?[118,-178]:[100,-160],hB:big?[106,-152]:[88,-140],fF:[44,0],fB:[-34,0],expr:big?'shock':'smug'});
     const GRAB=full({...READY,lean:6,hF:hf,hB:[hf[0]-10,hf[1]+24]}); P=act(u,B.land-.04,P,GRAB,{ant:0}); P=act(u,B.wind,P,WIND,{ant:.06}); P=act(u,B.shove,P,SHOVE,{ant:0}); P=act(u,B.slam+.02,P,READY,{ant:0}); });
-  g+=lit(toon('sailor2',X,Y,s,-1,P,t,5),{lx:-1,ly:-1.2,w:5,a:.85});
+  g+=lit(toon('sailor2',X,Y,s,-1,P,t,5),{lx:-1,ly:-1.2,w:5,a:.85,ink:3.5});
   const cc={...c,y:c.y-kick};
   return fin(cam(cc,g),t,{grade:['#ffb060',.12]}); }
 function sh3b(pu,u,t){ const bw=290, bh=240, FY=930, close=spring(pu-.25,.32,2.2), gap=lerp(22,0,close), pulse=seg(pu,1.0,1.5,E.lin);
@@ -124,7 +124,7 @@ function sh3b(pu,u,t){ const bw=290, bh=240, FY=930, close=spring(pu-.25,.32,2.2
   if(pulse>0){ const al=Math.sin(Math.PI*pulse)*.95, x0=540-W/2, y0=FY-2*bh-gap-6; g+=`<rect x="${N(x0-10)}" y="${N(y0-10)}" width="${N(W+20)}" height="${N(2*bh+gap+16)}" rx="14" fill="none" stroke="${MARI}" stroke-width="${N(10+8*pulse)}" opacity="${N(al*100)/100}"/>`; }
   const A=full({lean:-2,hF:[50,-150],hB:[-8,-118],expr:'neutral',look:[4,-2]}), B=full({lean:-7,tilt:-6,hF:[70,-252],hB:[44,-246],handF:'open',handB:'open',expr:'awe',look:[5,-5],fF:[8,0],fB:[-22,0]});
   const hop=Math.max(0,Math.sin(Math.PI*seg(pu,.95,1.2,E.lin)))*10;
-  g+=lit(toon('sailor2',130,FY+30-hop,1.1,1,act(u,.92,A,B),t,5),{lx:-.3,ly:-1,w:4,a:.8});
+  g+=lit(toon('sailor2',130,FY+30-hop,1.1,1,act(u,.92,A,B),t,5),{lx:-.3,ly:-1,w:4,a:.8,ink:3.5});
   return fin(`<g transform="translate(540 ${FY}) scale(${N(z*1000)/1000}) translate(-540 ${-FY})">${g}</g>`,t,{grade:['#ffb060',.1]}); }
 function sh3c(pu,u,t){ const c={x:540+10*pu,y:960,z:1+.035*pu}; decks(c,t,NOON,{mastX:1010});
   const mA=seg(pu,.5,2.55,E.lin), gone=seg(pu,2.5,2.9,E.io), look=seg(pu,2.9,3.2,E.io);
@@ -133,13 +133,13 @@ function sh3c(pu,u,t){ const c={x:540+10*pu,y:960,z:1+.035*pu}; decks(c,t,NOON,{
   let g=`<ellipse cx="260" cy="1134" rx="110" ry="15" fill="#000" opacity=".28"/>`;
   g+=`<ellipse cx="${N(340+60)}" cy="1128" rx="${N(10+120*mA)}" ry="${N(4+14*mA)}" fill="#8fd0ea" opacity="${N(.8*sat(mA*6)*100)/100}" stroke="${INK}" stroke-width="3"/>`;
   const B2=full({...B,lean:-15,tilt:-13,hF:[64,-296],hB:[-46,-286],handB:'open',fF:[34,0],fB:[-40,0]});
-  g+=lit(toon('sailor',250,GYD,1.55,1,act(u,2.6,A,B2,{antAmt:.2}),t,3),{lx:-1,ly:-1.3,w:5,a:.75,rim:'#fff4d6'});   // x4: shocked recoil with overlapping arms
+  g+=lit(toon('sailor',250,GYD,1.55,1,act(u,2.6,A,B2,{antAmt:.2}),t,3),{lx:-1,ly:-1.3,w:5,a:.75,rim:'#fff4d6',ink:3.5});   // x4: shocked recoil with overlapping arms
   g+=`<ellipse cx="760" cy="1136" rx="230" ry="22" fill="#000" opacity=".28"/>`;
   // Stage D: the smug sailor SITS on top of the big block (he used to stand inside it). Seat = middle of the block's top face, follows the slight melt.
   { const m=seg(pu,0,3.3,E.lin)*.08, f=1-.62*m, H=300*f, W=360*f, seatX=740+W*.26*.5, seatY=1128-H-H*.26*.55*.5, s=1.4;
     const SIT={hy:52,fF:[70,0],fB:[52,0],hF:[50,-124],hB:[40,-118],handF:'fist',handB:'fist',expr:'smug'};
     g+=iceCube(740,1128,360,300,{melt:m,hot:.5,a:.9});
-    g+=lit(toon('sailor2',seatX,seatY+70*s,s,-1,act(u,2.75,full({...SIT,lean:-3+Math.sin(pu*3.2)*2.5,tilt:-4+Math.sin(pu*2.4)*3,look:[4,0]}),full({...SIT,lean:-12,tilt:-12,hF:[56,-134],look:[6,-2]})),t,6),{lx:-1,ly:-1.3,w:5,a:.75,rim:'#fff4d6'})+coldMist(740,830,340,t,5,.3); }
+    g+=lit(toon('sailor2',seatX,seatY+70*s,s,-1,act(u,2.75,full({...SIT,lean:-3+Math.sin(pu*3.2)*2.5,tilt:-4+Math.sin(pu*2.4)*3,look:[4,0]}),full({...SIT,lean:-12,tilt:-12,hF:[56,-134],look:[6,-2]})),t,6),{lx:-1,ly:-1.3,w:5,a:.75,rim:'#fff4d6',ink:3.5})+coldMist(740,830,340,t,5,.3); }
   return fin(cam(c,g),t); }
 
 /* ---------- 4 STEP TWO: bury it in bark and hay ---------- */
