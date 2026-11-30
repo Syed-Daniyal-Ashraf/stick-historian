@@ -28,5 +28,5 @@ idea was taken (Remotion, the tutorial's plugin and ElevenLabs were rejected: du
   over the limb, or end on a flat map (same coastlines, equirectangular) for the full route.
 - Not tested: a full-film export with 3D (only the opening), other 3D props (ship, ice block), any GPU other than llvmpipe.
 
-**Decision needed (Farrukh):** keep the 3D globe for future map shots, keep the painted one, or try the flat-map ending. `ic` itself is
-finished and unchanged.
+**Decision (Farrukh, 2026-11-30): keep the 3D globe for future map shots.** `ic` itself stays as published (painted globe).
+For a route whose ends are more than ~150 deg apart, plan the payoff frame (pull back/tilt, or a flat-map ending) in Stage A.

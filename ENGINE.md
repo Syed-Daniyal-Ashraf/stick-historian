@@ -148,7 +148,7 @@ still transcribes as Calcutta) or the music. Run after `mix.sh`; `--voice` right
 First result (ic, 2026-11-30): voice 15/15; the mix adds an "In" before "Step one" (10.87 s), from the bed (voice + ducked
 music), not foley alone; most likely the first pizz note of the new section 0.1 s before the word.
 
-## 3D globe (experiment, engine/toon/16_globe3d.js, 2026-11-30)
+## 3D globe (engine/toon/16_globe3d.js; adopted 2026-11-30 for all future map shots)
 Opt-in: `"vendor": ["three","ne110"]` in `episode.json` makes `engine/make.sh` prepend `engine/vendor/three.min.js` (three.js r159, MIT)
 and `engine/vendor/ne110_land.js` (Natural Earth 1:110m land, public domain). `globe3d(ctx,{cx,cy,r,lon,lat})` inside `paint()` draws
 the sphere (lon/lat = the point facing the viewer); `globe3dAt(o,lon,lat)` returns `[x,y,front]` for SVG labels and markers. Without the
