@@ -26,6 +26,7 @@ SCRIPT=[
  (7,'N',"Near the end of his life, John wrote his brother a letter, to make *peace.*",.98,.0),
  (7,'N',"His secretary reportedly thought it was too *humbling,* and held it back.",.98,.05),
  (8,'N',"Will only heard it years *after* John had died.",.92,.3),
+ (8,'N',"Two brothers. One name. One letter, too *late.*",.9,.55),
 ]
 def words(line):
   out=[]; hl=False

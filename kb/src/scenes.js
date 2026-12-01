@@ -1194,9 +1194,9 @@ function sh6d(pu,u,t){ const c={x:540,y:960,z:1}; lit0({lx:-1,ly:-1.2});
 function sh7(t){ const u=t-S(7), P=part(7,u); return [sh7a,sh7b,sh7c][P.i](P.pu,u,t); }
 function sh7a(pu,u,t){ const c={x:540,y:960,z:1+.12*pu}; lit0({lx:1,ly:-1,rim:'#ffd89a'});
   paint(ctx=>paintRoom(ctx,t,{key:'night',wall:'#7a6a50',stripe:'#6a5a42',wains:'#3a2a1e',floor:'#2a1e16',lamp:[270,640,600],warm:.8,dark:.35}));
-  let g=`<rect x="80" y="880" width="900" height="30" rx="6" ${st('#7a4a28',6)}/><rect x="110" y="910" width="840" height="290" ${st('#5a3a1e',6)}/>`+lampSvg(250,880,t,1.3)+letterPaper(420,880,-4,.6,{lines:5});
+  let g=`<rect x="80" y="880" width="900" height="30" rx="6" ${st('#7a4a28',6)}/><rect x="110" y="910" width="840" height="290" ${st('#5a3a1e',6)}/>`+lampSvg(250,880,t,1.3)+letterPaper(520,880,-4,.6,{lines:5});
   const sc=Math.sin(pu*9)*6;
-  g+=toonC('jh',640,1010,1.15,-1,full({hy:46,fF:[88,0],fB:[64,0],lean:6,tilt:6,hF:[-70+sc,-110],hB:[-50,-100],handF:'hold',holdF:{svg:PENCIL,rot:110},expr:'tired',cos:{grey:1},look:[-6,6]}),t,1);
+  g+=toonC('jh',640,1010,1.15,-1,full({hy:46,fF:[88,0],fB:[64,0],lean:6,tilt:6,hF:[88+sc,-108+Math.abs(sc)*.5],hB:[60,-100],handF:'hold',holdF:{svg:PENCIL,rot:110},expr:'tired',cos:{grey:1},look:[-6,6]}),t,1);
   return fin(cam(c,g),t,{grade:['#ffcf8a',.14]}); }
 function sh7b(pu,u,t){ const c={x:540+14*pu,y:960,z:1+.07*pu}; lit0({lx:-1,ly:-1.2});
   paint(ctx=>paintRoom(ctx,t,{key:'office2',wall:'#c8b690',stripe:'#b8a47c',wains:'#5a3a24',floor:'#4a3220',win:[640,300,260,340,'#cfe2ea','#fff0c8']}));
@@ -1211,22 +1211,39 @@ function sh7c(pu,u,t){ const c={x:540,y:960,z:1}; lit0({lx:-1,ly:-1.2});
   g+=toonC('sec',360,1010,1.15,1,full({lean:4,hF:[80,-150],hB:[40,-130],expr:'neutral',look:[8,0]}),t,3)+impact(620,780,seg(pu,.95,1.15,E.lin),.5);
   return fin(cam(c,g),t,{grade:['#ffe6b0',.08]}); }
 
-/* ---------- 8 AFTER ---------- */
-function sh8(t){ const u=t-S(8), P=part(8,u); return [sh8a,sh8b][P.i](P.pu,u,t); }
+/* ---------- 8 AFTER: 8a Will reads, 8b the portrait and its ribbon, 8d the letter, 8e the last hold (3 s, slow pull-back) ---------- */
+function sh8(t){ const u=t-S(8), P=part(8,u); return [sh8a,sh8b,sh8d,sh8e][P.i](P.pu,u,t); }
+const QUIET=(ctx,t,o)=>paintRoom(ctx,t,{key:'quiet',wall:'#8a8a84',stripe:'#7a7a74',wains:'#3a3430',floor:'#2a2420',win:[620,300,260,340,'#9aa8c0','#c8d0e8'],dark:.15,...(o||{})});
 function sh8a(pu,u,t){ const c={x:540,y:960,z:1+.12*pu}; lit0({lx:-1,ly:-1,rim:'#c8d0e8'});
-  paint(ctx=>paintRoom(ctx,t,{key:'quiet',wall:'#8a8a84',stripe:'#7a7a74',wains:'#3a3430',floor:'#2a2420',win:[620,300,260,340,'#9aa8c0','#c8d0e8'],dark:.15}));
-  let g=toonC('will',540,1010,1.2,1,full({lean:4,tilt:4,hF:[60,-150],hB:[44,-140],handF:'hold',holdF:{svg:letterPaper(0,0,0,.4,{lines:5}),rot:-5},expr:'sad',cos:{grey:.8},look:[4,6]}),t,2);
+  paint(ctx=>QUIET(ctx,t));
+  let g=toonC('will',540,1010,1.55,1,full({lean:4,tilt:4,hF:[60,-150],hB:[44,-140],handF:'hold',holdF:{svg:letterPaper(0,0,0,.4,{lines:5}),rot:-5},expr:'sad',cos:{grey:.8},look:[4,6]}),t,2);
   return fin(cam(c,g),t,{grade:['#9aa8c0',.12]}); }
-function sh8b(pu,u,t){ const c={x:540,y:960,z:1+.12*pu}; lit0({lx:-1,ly:-1,rim:'#c8d0e8'});
-  paint(ctx=>paintRoom(ctx,t,{key:'quiet',wall:'#8a8a84',stripe:'#7a7a74',wains:'#3a3430',floor:'#2a2420',win:[620,300,260,340,'#9aa8c0','#c8d0e8'],dark:.15}));
-  let g=portrait(300,640,1.2,{ribbon:seg(pu,.2,.8,E.o)});
-  g+=toonC('will',720,1010,1.2,-1,full({lean:2,hF:[44,-130],hB:[-8,-116],expr:'sad',cos:{grey:.8},look:[-8,-3]}),t,2);
+function sh8b(pu,u,t){ const c={x:540,y:960,z:1+.1*pu}; lit0({lx:-1,ly:-1,rim:'#c8d0e8'});
+  paint(ctx=>QUIET(ctx,t));
+  let g=portrait(540,640,1.9,{ribbon:seg(pu,.25,.9,E.o)});
   return fin(cam(c,g),t,{grade:['#9aa8c0',.12]}); }
+function sh8c(pu,u,t){ const c={x:540-10*pu,y:960,z:1.1-.04*pu}; lit0({lx:-1,ly:-1,rim:'#c8d0e8'});
+  paint(ctx=>QUIET(ctx,t));
+  let g=portrait(300,640,1.2,{ribbon:1});
+  g+=toonC('will',720,1010,1.2,-1,full({lean:2,hF:[44,-130],hB:[-8,-116],expr:'sad',cos:{grey:.8},look:[-8,-3+Math.sin(pu*2)*2],tilt:Math.sin(pu*1.6)*3}),t,2);
+  return fin(cam(c,g),t,{grade:['#9aa8c0',.12]}); }
+function sh8d(pu,u,t){ const c={x:540,y:960,z:1+.05*pu}; lit0({lx:-1,ly:-1,rim:'#c8d0e8'});
+  paint(ctx=>QUIET(ctx,t));
+  let g=polish(letterPaper(540+Math.sin(pu*2.4)*6,620,Math.sin(pu*1.8)*2.5,1.7,{lines:7}),'prop');
+  return fin(cam(c,g),t,{grade:['#9aa8c0',.12]}); }
+/* 8e: the last hold. Will sits at the desk, the letter lies under his hand, the portrait with its ribbon on the wall; slow pull-back, the window light dims once */
+function sh8e(pu,u,t){ const c={x:540,y:960,z:1.12-.12*seg(pu,0,3.2,E.io)}; lit0({lx:-1,ly:-1,rim:'#c8d0e8'});
+  const dim=seg(pu,.4,3.2,E.io);
+  paint(ctx=>QUIET(ctx,t,{dark:.15+dim*.3}));
+  let g=portrait(250,560,1.05,{ribbon:1})+`<rect x="330" y="900" width="720" height="30" rx="6" ${st('#5a3a1e',6)}/><rect x="360" y="930" width="660" height="270" ${st('#3a2412',6)}/>`+polish(letterPaper(640,896,-6,.55,{lines:5}),'prop');
+  const bow=seg(pu,.3,2.6,E.io);
+  g+=toonC('will',820,1010,1.15,-1,full({hy:46,fF:[88,0],fB:[64,0],lean:4+bow*8,tilt:bow*10,hF:[56,-100],hB:[44,-96],handF:'flat',expr:'sad',cos:{grey:.8},look:[-6,4+bow*4]}),t,2);
+  return fin(cam(c,g),t,{grade:['#9aa8c0',.12+dim*.04]}); }
 
 const CUT_EP={1:[['sued',-.1],['loser',-.1]], 2:[['little',-.25],['jogging',-.3],['bicycle',0],['cardio',-.1]],
  3:[['rollers',-.1],['patent',-.1]], 4:[['sugar',.3],['horrified',-.05],['nineteen',-.1],['signed',-.1]],
  5:[['brother',-.12],['supreme',-.1]], 6:[['john',-.1],['bottom',-.1],['three',-.13]],
- 7:[['peace',-.12],['held',-.1]], 8:[['died',-.1]]};
+ 7:[['peace',-.12],['held',-.1]], 8:[['died',-.1],['name',-.3],['too',-.15]]};
 const HOLD_OK_EP=[];
 const SEQ=[1,2,3,4,5,6,7,8].map(n=>({from:n,r:[sh1,sh2,sh3,sh4,sh5,sh6,sh7,sh8][n-1],out:'cut'}));
 SEQ.forEach((q,i)=>{ q.start=S(q.from); q.end=i+1<SEQ.length?S(SEQ[i+1].from):TOTAL; });

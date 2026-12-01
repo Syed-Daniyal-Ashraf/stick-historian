@@ -180,3 +180,11 @@ Gates: verify PASS (longest cut gap 3.34 s), draft motion PASS (one 1.2 s still 
 Ears: `hear.py` FAIL on one line, voice track and final mix alike: "Will only heard it years after John had died" is heard as "hurt" (homophone, listen to it). The only other DIFF (the word "patent" heard as "pat" in the mix) was fixed by turning the stamp thunk down; the voice track was always clean.
 Listening list for Farrukh: (1) the last line, "heard" and the stress on "after"; (2) "Kellogg's" in shot 5 and "Kellogg" in the hook; (3) "nineteen-oh-six" and "eighteen ninety-four"; (4) "three-quarters of an inch" twice (about 6 s and 46 s); (5) the gavel gap in the music at 40.3 s; (6) the slam under "The patent named only John" at 23.6 s; (7) that the music thins for 7-8 and stops at about 57.6 s.
 Not checked: audio by ear; the reviewer could not open the NPR page and could not retrieve the exact decision date. Pose details left as is: the magnifier hand and the letter in 8a do not visibly grip. System Chrome was used (Playwright's Chromium is blocked). Models for hear.py, TTS and pocketsphinx were installed with scripts/setup.sh's own sources (GitHub releases, PyPI).
+
+## 14. Ending rework (2026-12-01, after Farrukh's feedback)
+- Feedback: 7a (about 50 s) had the pencil hand behind John's back while the paper was in front. Fixed: hand targets and paper position now on the same side (toonC, dir=-1).
+- Feedback: endings feel rushed. Cause: music stopped (57.56 s) before the last word ended, no closing beat, 1.2 s tail, flat final fact.
+- Fix: new closing line "Two brothers. One name. One letter, too late." (no new facts; "too late" is covered by the Bentley note). TAIL[8]=2.1. Shot 8 is 4 sub-shots (died / name / too), last hold about 3.2 s with slow pull-back and one light dim. Music runs to the end, final chord on "late", 2.2 s fade.
+- Total now 64.6 s (over the 45-60 s target, a deliberate trade for the ending). Gates: verify PASS, motion PASS, -14.0 LUFS.
+- hear.py DIFFs for the listening list: "heard" -> "hurt" at 56.1 s, "sued" -> "suit" at 36.4 s. Also listen to the closing line delivery and the music resolve.
+- Other episodes (lb, mo, yo, tn, ic) have the same pattern (tails 1.3-2.5 s, no resolve). Not changed yet; each needs its own closing line.

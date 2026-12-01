@@ -96,8 +96,8 @@ BED=np.zeros((n,2),np.float32); bed=lambda x,t0,g=1,pan=0: put(BED,x,t0,g,pan)
 # cut times: must match CUT_EP in src/shots.js
 cut=lambda sh,w,off: W(sh,w)+off
 # bright = playful pizz+harp (1-4, 6), tense = court (5), hush = strings/piano only (7-8), out = silence. Gavel gate in 6a.
-kend=S[8]+1.6
-SECT=[(0,'bright',0),(S[5],'tense',-1),(S[6]+.55,'bright',-2),(S[7],'hush',-6),(kend,'out',-99)]
+kend=TOTAL
+SECT=[(0,'bright',0),(S[5],'tense',-1),(S[6]+.55,'bright',-2),(S[7],'hush',-6)]   # hush carries to the end, then the last chord and a fade
 SECT=[(beat(t)*Q,m,l) for t,m,l in SECT]
 def mode_at(t):
     cur=SECT[0]
@@ -150,6 +150,10 @@ for si,(t0,m,lv) in enumerate(SECT):
 fl=int(SR*.06); ker=np.ones(fl,np.float32)/fl; gain=np.convolve(gain,ker,'same')
 BED*=gain[:,None]; MUS+=BED
 print('sections (start, mode, target dB, measured before, gain applied):'); [print(' ',r_) for r_ in report]
+# the ending: a resolving major chord on 'late', ringing out; music fades to nothing over the last 2.2 s
+tl=W(8,'late')+.1; r0,k0=PROG_MAJ[0]
+for m in chord_notes(r0+12,k0): mus(HARP.note(m),tl,.3)
+mus(GLOCK.note(r0+48),tl+.05,.22); mus(PNO.note(r0-12,3.5),tl,.34)
 # stingers + gavel gate
 gate(S[6]+.26,S[6]+.62)
 mus(TIMP[1],S[1]+.02,.4); mus(TIMP[0],S[6]+.27,.7); mus(CRASH,S[6]+.27,.25)
@@ -196,13 +200,14 @@ tr=cut(6,'three',-.13); fx(rpg('metalClick'),tr+.4,.6); fx(chip(3),tr+.42,.4)
 scratch(S[7]+.4,2.4,.1); fx(rpg('cloth2'),cut(7,'peace',-.12)+.6,.3)
 td=cut(7,'held',-.1); fx(rpg('metalLatch'),td+.35,.5); thunk(td+1.05,.4)
 # 8: quiet room, paper rustle
-room(S[8],kend,.03,150,900); fx(rpg('cloth3'),S[8]+.3,.3)
+room(S[8],TOTAL-.4,.03,150,900); fx(rpg('cloth3'),S[8]+.3,.3)
 # ------------------------------------------------------------------ write
 from numpy.fft import rfft, irfft
 ir=(rng.normal(0,1,int(SR*.7))*np.exp(-np.arange(int(SR*.7))/SR*7)).astype(np.float32); ir[0]=0; ir/=np.abs(ir).sum()/2.2
 def conv(x,h): m=len(x)+len(h)-1; nf=1<<(m-1).bit_length(); return irfft(rfft(x,nf)*rfft(h,nf),nf)[:len(x)]
 for c in range(2): MUS[:,c]=MUS[:,c]*.88+conv(MUS[:,c],ir)*.22
 MUS=MUS[:int(TOTAL*SR)]; FX=FX[:int(TOTAL*SR)]
+nfade=int(2.2*SR); MUS[-nfade:]*=np.linspace(1,0,nfade,dtype=np.float32)[:,None]
 MUS/=np.abs(MUS).max()*1.05; FX/=np.abs(FX).max()*1.4
 sf.write('vo/music_raw.wav',MUS,SR); os.makedirs('out',exist_ok=True); sf.write("out/fx_real.wav",FX,SR)
 print('ok total',TOTAL)
