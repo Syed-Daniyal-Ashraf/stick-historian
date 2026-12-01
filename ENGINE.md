@@ -17,7 +17,7 @@ Update this file in the same change as any engine change. Rules and history are 
 | Final | `node engine/tools/export.js EP && bash engine/tools/mix.sh EP` | `<file>.mp4` in the root, 1080x1920, 30 fps, -14 LUFS; `EP/out/render_time.json` |
 | Cover | `node engine/tools/cover.js EP` | `<file>-Cover-4K.png` (frame at `COVER_T`) |
 | Regression | `node engine/compare.js old.html new.html` | pixel-compares 24 frames of two builds |
-| Still | `node engine/tools/still.js EP t out.png` | one clean 1080x1920 frame (no labels), e.g. a guide for a plate |
+| Still | `node engine/tools/still.js EP t out.png` | one clean 1080x1920 frame (no labels), e.g. a guide for a plate. `GUIDE=name` makes an episode that defines `GUIDES[name]` and wraps `SEQ` with `GREQ()` (kb/src/shots.js) draw that flat-colour plate guide instead of the film |
 | Plate | `python3 engine/tools/gouache.py guide.png EP/plates/NAME.jpg [--regions 9] [--flow auto\|0.2] [--sizes 28,13,6]` | gouache repaint of the guide; embedded by `make.sh`, drawn with `PNT.plate(ctx,'NAME')` |
 | Synth SFX | `python3 engine/tools/synth_sfx.py list` / `one NAME out.wav '{"seed":2}'` | the ~215 code-made effects; in `sound.py` use `S(name,**opts)` (below) |
 
