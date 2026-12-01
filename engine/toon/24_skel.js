@@ -67,6 +67,8 @@ const SKEL=(()=>{
       J.sh[s]=base; const [el,wr]=twoBone(base,add(base,mul(mv(Rs,tgt),st)),mv(Rs,out(g(pose,'e'+s))),la*st,lf*st); J.el[s]=el; J.wr[s]=wr; J.grip[s]=g(pose,'g'+s);
       const lt=(b.hipz-b.kneez)*H*b.leg, ls=(b.kneez-b.ankz)*H*b.leg, hip=add(pel,mv(Rp,[sg*b.hw*H,0,-.02*H])); J.hip[s]=hip;
       const [kn,an]=twoBone(hip,mul(out(g(pose,'f'+s)),H),out(g(pose,'k'+s)),lt,ls); J.kn[s]=kn; J.an[s]=an; }
+    const hh=H/b.heads; J.head=add(J.headb,mv(Rh,[0,.012*H,(1-hh/H/2-b.headz)*H])); J.Rp=Rp; J.toe={};
+    for(const [s,sg] of [['L',-1],['R',1]]){ const tt=g(pose,'t'+s), Rt=mm(Rz(-sg*tt[0]*D2R),Rx(tt[1]*D2R)); J.toe[s]=add(J.an[s],mv(Rt,[0,.16,-.03])); }
     J.H=H; J.ank0=b.ankz*H; return J; }
   /* ---- side view -> toon rig fields */
   const HAND={fist:'fist',flat:'flat',hold:'hold',two:'point',splay:'open',claw:'open',relax:'open',soft:'open'};
@@ -133,6 +135,6 @@ const SKEL=(()=>{
   K('push_off',{lead:'root',root:[0,.05,.06],pel:[26,4,-10],wst:[-4,2,-8],cst:[-12,2,-14],nck:[-12,0,12],hed:[-14,0,10],cR:[8,2],cL:[4,2],hR:[.20,.52,.76],hL:[.36,-.60,-.20],eR:[.9,.2,-.2],eL:[.5,-1,.3],gL:'fist',gR:'fist',fR:[.05,-.34,.10],fL:[.06,.30,.42],kR:[.1,1,-.4],kL:[.2,1,.5],tR:[6,-58,44],tL:[6,-10,0]});
   K('guard_high',{lead:'root',root:[0,-.05,-.10],pel:[6,0,20],wst:[10,0,8],cst:[12,0,8],nck:[6,0,-20],hed:[0,0,-14],cL:[8,5],cR:[8,5],hL:[-.06,.46,.52],hR:[-.16,.40,.40],eL:[.8,.2,-1],eR:[.8,.2,-1],gL:'fist',gR:'fist',wL:[-60,0,0],wR:[-60,0,0],fL:[.13,-.15,.050],fR:[.10,.20,.043],kL:[.8,.7,0],kR:[.35,1,0],tL:[44,-8,0],tR:[10,0,0]});
   K('backfist',{lead:'root',root:[0,.06,-.14],pel:[16,-8,70],wst:[6,-6,26],cst:[6,-8,34],nck:[-4,4,-60],hed:[-4,4,-40],cR:[3,4],hR:[.50,.86,.08],hL:[.36,-.44,-.30],eR:[.6,-.6,-.4],eL:[.6,-1,.1],gR:'fist',gL:'fist',wR:[60,0,0],fL:[.16,.20,.043],fR:[.10,-.26,.06],kL:[.4,1,0],kR:[.4,1,0],tL:[20,0,0],tR:[34,-20,20]});
-  return {P,POSES,STAND,mirror,mix:mixPose,add:addPose,skel,toToon,cycle,walk,sprint,seq,idle,names:()=>Object.keys(POSES)};
+  return {P,POSES,STAND,BODY,mirror,mix:mixPose,add:addPose,skel,toToon,mm,mv,Rz,cycle,walk,sprint,seq,idle,names:()=>Object.keys(POSES)};
 })();
 function skelToon(pose,extra){ return SKEL.toToon(pose,extra); }

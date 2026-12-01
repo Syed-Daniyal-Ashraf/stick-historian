@@ -90,6 +90,19 @@ mo, lb, yo and tn render pixel-identical (compare.js, 24 frames each, 2026-11-23
 ## Ported from don-film (2026-12-01, Stage B; github.com/ChetasLua/don-film, author's permission, THIRD_PARTY.md)
 All opt-in: nothing changes for an episode that doesn't call them (mo and x4 render pixel-identical, compare.js 24/24, 2026-12-01). Test reel: `x5/`.
 
+**40_stick.js: the STICK RIG (DECIDED 2026-12-01, Farrukh: new episodes use this, not the toon rig).** Ink stick figures drawn straight from the
+24_skel.js skeleton: brush-tapered limbs that keep their length, a solid ink head (default proportion `heads:5.2`) with a face that acts, no line boil.
+`stick(pose,{x,y,s,dir,expr,look,blink,hat,acc,ink,paper,w,halo,heads,z})` -> SVG; pose = any SKEL pose (`SKEL.walk(u)`, `SKEL.seq(...)`, a library name).
+- `x,y` ground point under the pelvis; `s` px per metre (240 = ~420 px tall incl. head); `z` lift in metres (jumps).
+- `dir` 'right' 'left' 'front' 'back' 'qr' 'ql' or any yaw (radians): the figure is 3-D, so turns, three-quarter and back views all work; parts are drawn far to near.
+- `expr` neutral happy shock angry sad smug tired determined scream (eyes, brows and mouth in paper colour on the ink head); `look [x,y]`, `blink 0..1`.
+  Features show by their own surface normal, so a profile keeps its near eye, brow and mouth.
+- `hat` campaign top bowler boater crown cap (or `{kind,col,band}`); `acc` {tie, bowtie, skirt, scarf: colours; glasses:1, bun:1; beard, mus: colours}.
+- `halo:{col,a,r}` back-light rim (SVG filter) so a dark figure reads on a dark painted plate; `w` line weight multiplier.
+- Planted feet: `x = x0 + dirSign*STICK.walkX(u)*s` with `SKEL.walk(u)`, `STICK.runX(u)*s` with `SKEL.sprint(u)` (strides measured: walk 1.07 m, run 2.49 m).
+  Real sprint speed crosses the frame in under a second at s=240: use ~1.2-1.4 strides/s for a readable run.
+- Use `finish(g,t,{boil:0,...})` in stick shots: line boil makes the figures shimmer. Test reel: `x6/` (x6/brief.md).
+
 **24_skel.js: 3-D skeleton driving the toon rig.** `skelToon(pose,extra)` -> a `full()` pose for `toon()` (lean, tilt, hx, hy, hF, hB, fF, fB,
 handF, handB; `extra` adds expr, look, cos...). `pose` = a library name or a skeleton pose:
 - Library (`SKEL.names()`): stand contra pockets headhands guard guard_high punch_wind punch_hit punch_follow uppercut backfist palm kick_wind kick

@@ -11,6 +11,8 @@ The owner is Farrukh. Be direct and concise. Do the work instead of asking quest
 - **No spending:** vidIQ voiceover credits, paid stock, paid APIs. Only free, licence-clean assets: CC0 or OFL, recorded in `episode.json` → `foot`.
 - **Never publish or post** to his accounts. Deliver the MP4, the 4K cover and a caption with a sources comment.
 - **Hook:** the first frame must show the premise (e.g. "I AM ALIVE" sign + DEAD stamp). Get to the best material before ~20 s; his average watch time is ~19–21 s. Target 45–60 s.
+- **Stick figures (2026-12-01):** Farrukh wants ink stick characters like the Roy Sullivan teaser (`stick()` in engine/toon/40_stick.js), not the big-headed
+  toon rig, which he said looks like a puppet on strings. Keep faces expressive on the stick head (expressive faces came with lb's first shares).
 - **Look and motion matter most:** "bland" animation was his biggest complaint. Every shot needs a gag, a reveal or a camera move. Avoid repeated walking, static talking heads and PowerPoint-style text slides.
 
 ## Layout
@@ -27,6 +29,7 @@ engine/toon/              THE SHARED TOON KIT, used by every toon episode. Fix t
   30_world.js             shared props and sets (desk, paper, bigArm, strut, burst, dust, web, Indian village/office sets)
   24_skel.js              3-D skeleton + ~40 action poses + sprint/walk cycles driving toon() via skelToon() (ported from don-film, ENGINE.md)
   35_fx.js                drawn lightning, flash, ink burst, smoke/dust billows (FX.*) (ported from don-film)
+  40_stick.js             THE STICK RIG: ink stick figures from the 3-D skeleton, faces, hats, any view. DECIDED 2026-12-01: new episodes use stick(), not toon()
 engine/sfx/               ~215 sound effects made by code, no samples (Node); Python bridge engine/tools/synth_sfx.py (ported from don-film)
 engine/tools/gouache.py   painted plates: gouache repaint of a guide picture -> EP/plates/*.jpg, drawn with PNT.plate()
 engine/tools/             export.js, shots.js, verify.js, motion.js, align.py, cover.js, mix.sh. All take the episode folder as first argument.
@@ -39,12 +42,13 @@ tn/   The Day of Two Noons (1883) - FORMAT TEST ep. 1, FINISHED (Stage D 2026-11
 ic/   Ice to Calcutta (1833) - FORMAT TEST ep. 2, rich painted look. FINISHED (Stage D 2026-11-23): final MP4 + cover + caption, waiting on
       Farrukh's listening check (ic/brief.md section 12). Line 9 replaced after the fact review (the "ten days" line misread the source)
 kb/   The Kellogg Brothers (1894-1943) - first episode in the POLISHED LOOK. Stage A done 2026-11-30: narration locked (58.85 s, aligned,
-      hear.py PASS), storyboard and sources in kb/brief.md; next: Stage C build (kb/brief.md section 11)
+      hear.py PASS), storyboard and sources in kb/brief.md; next: Stage C build (kb/brief.md section 11) with the STICK RIG (40_stick.js), not toon()
 x3/   Stage B experiment (2026-11-30): ic's opening with a three.js 3D globe (engine/toon/16_globe3d.js, opt-in engine/vendor/). Not an episode. DECIDED 2026-11-30: use globe3d() for all future map/globe shots (x3/brief.md)
 x4/   Stage B benchmark (2026-11-30): ic shot 3 with the POLISHED LOOK: act() acting, POLISH_EP (brush ink, light, weighted lines, wall shadows),
       painted depth, MBLUR=auto motion blur. Not an episode; the reference for new episodes' look (x4/brief.md)
 x5/   Stage B test (2026-12-01): the don-film port (skeleton poses, lightning, ink burst, smoke, gouache plate). Not an episode; verify.js
       fails its subtitle and cadence checks by design (no captions, no CUT_EP); paint determinism passes across two browsers (x5/brief.md)
+x6/   Stage B test (2026-12-01): the STICK RIG (40_stick.js): the Roy Sullivan teaser's opening rebuilt, faces, punches, turns, planted walk/run (x6/brief.md)
 px/ r2/ rc/               older stick-rig episodes with their own tool copies. Leave as they are.
 ```
 An episode folder holds only what is its own: `episode.json` (title, `out` html name, `file` mp4 name), `src/meta.js`
