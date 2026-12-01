@@ -1,6 +1,6 @@
 # kb: The Kellogg Brothers (1894-1943) - production brief
 
-Stage A done 2026-11-30 (Opus 5.5). Next: **Stage C build** (section 11 handoff). First episode built in the POLISHED LOOK
+Stage A done 2026-11-30 (Opus 5.5). **Stage C done 2026-12-01 (Sonnet 5.5, results in section 12).** Next: **Stage D review and finish** (section 12 handoff). First episode built in the POLISHED LOOK
 (`x4/brief.md`): `POLISH_EP=1`, `act()` acting, `MBLUR=auto` motion blur.
 
 ## 0. Share line
@@ -163,3 +163,31 @@ structure and sub-shot plan (section 5), cast and continuity (3, 7), sources (8)
 defs.html, sfx.js, cover.js) and kb/vo/sound.py, bed.py. Build on engine commit (see git log, after 2026-11-30 Stage A commit).
 Done = verify.js PASS, motion.js PASS on the draft, contact sheets checked with SAFE=1, brief updated, committed and pushed.
 Do not final-export (Stage D does, with MBLUR=auto).
+
+## 12. Stage C results (2026-12-01, Sonnet 5.5) and Stage D handoff
+**Built** (branch `kb-build`, on top of `don-port` = PR #2; PR #2 is NOT merged: no approval from Farrukh was found in the PR, so main is untouched):
+- `kb/src/props.js`: costumes (`jh`, `wk`, `sec`, `shop`, `pt1`, `pt2`; `judge` is in shots.js), six plate guides (`GUIDES`), `bgPlate()`, and the props: letters/rope, bicycle,
+  notebook, rollers + flakes, dough tray, clock, patent, our own generic cereal box (no real logo, rooster or lettering), ruler, magnifier, gavel, letter, cane, portrait.
+- `kb/plates/*.jpg`: street, san, kitchen, office, court, study (gouache.py, `--regions 9 --flow auto`, seeds 1-6; guides via `GUIDE=name node engine/tools/still.js kb 0 g.png`).
+- `kb/src/shots.js`: 27 sub-shots (`sh1a`..`sh8`). Pose use: `skelToon` + `SKEL.sprint` (Will running, 2c/2d), `SKEL.walk` (John leaving, 3a), `SKEL.seq` + `stagger`/`palm` (John's recoil, 4b),
+  `SKEL.toToon('sit')` (7a, 8), `act()` for the rest. FX.*: smoke/dust only (skids, bench flop). Sub-shots: shot 2 has 5 parts (an extra 2b "Will ran everything else"), shot 6 has 4
+  (6b box slides in, 6c push to the tiny line + ruler on "taller", 6d John with the magnifier), shot 7 has 3 (7a writing, 7b reads/folds, 7c the drawer).
+- `kb/vo/sound.py`, `bed.py`: score on one 104 BPM grid (bright pizz/harp, tense court section, gavel hit + 0.55 s stop, bright again, hush from shot 7, out at 61.5% of shot 8);
+  foley from Kenney/VSCO; synth only where the recordings lack it (`poof`, `ink_slam`, `brush`, `page`, `paper_hush`).
+- `engine/tools/still.js`: new `GUIDE=name` option (documented in ENGINE.md). `kb/vo/voice.wav` was made from the locked `voice.mp3` with ffmpeg (gitignored); `timeline.py` was NOT re-run, so `timing.json` is untouched.
+
+**Gates:** `verify.js` PASS (determinism, reach worst 5.1 u, subtitles, captions, paint determinism, cadence max gap 3.28 s). Draft (540 px, 15 fps) exported; `motion.js` PASS with WARNs:
+still 51.2-52.2 s (secretary reads the letter, 1.0 s), pop 18.60 s (the "1894" tag pops in on purpose). No final export, no cover, no `hear.py` yet (Stage D).
+
+**Fix list / look at in Stage D**
+1. Nothing was listened to. Check the foley timing by ear: bicycle bell at the end of shot 2, gavel + score stop at ~40.7 s, ruler clack at "taller", the drawer thunk in shot 7.
+2. Facts and text: the independent review pass has NOT been run (CLAUDE.md quality gate). Check text-on-screen collisions: tags "BROTHER vs BROTHER", "KELLOGG FOOD CO." (tag and tiny box line both), "JOHN'S BOX" (6b; could read as a claim, rename or drop), "NONE GENUINE WITHOUT THIS SIGNATURE" on Will's box (4d, from the brief).
+3. The street plate (shot 1) and the court/study plates leave a large, mostly plain lower third; consider floor detail or a darker vignette. Characters in 5b/5c are small; the judge is the weakest silhouette.
+4. 6d: the magnifier lens text barely changes size; the "slightly less tiny" gag may need a bigger lens (`lensR`).
+5. Facial acting was only checked on contact sheets (SAFE=1), not on a dense 0.1 s strip at every pose change.
+6. The MERGE_EP number-word tokens passed the captions check ("1894", "1906", "1920" read as one caption), but verify the "nineteen-oh-six" caption by eye.
+
+**Stage D handoff (paste into a new chat):** Repo Syed-Daniyal-Ashraf/stick-historian, branch `kb-build` (PR targets `don-port`), episode `kb`. Stage D: review and finish. Model: Opus 5.5, medium.
+Read CLAUDE.md, ENGINE.md, this brief (sections 5-12). Locked: narration, timing, shot structure, sources. Do: contact sheets with SAFE=1, dense strips at pose changes, the independent fact/text review
+(fresh agent with frames + script), fix list above, then `node engine/tools/export.js kb` with `MBLUR=auto`, `bash engine/tools/mix.sh kb`, `python3 engine/tools/hear.py kb`, `node engine/tools/cover.js kb`,
+caption + pinned comment from section 9. Do not post anything. Say what you could not check (audio).

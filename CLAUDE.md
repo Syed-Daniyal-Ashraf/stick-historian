@@ -38,8 +38,8 @@ yo/   Pedro Flores and the word "yo-yo" (2026-11) - FINISHED (Stage D): final MP
 tn/   The Day of Two Noons (1883) - FORMAT TEST ep. 1, FINISHED (Stage D 2026-11-13): final MP4 + cover + caption, waiting on Farrukh's listening check (tn/brief.md section 13)
 ic/   Ice to Calcutta (1833) - FORMAT TEST ep. 2, rich painted look. FINISHED (Stage D 2026-11-23): final MP4 + cover + caption, waiting on
       Farrukh's listening check (ic/brief.md section 12). Line 9 replaced after the fact review (the "ten days" line misread the source)
-kb/   The Kellogg Brothers (1894-1943) - first episode in the POLISHED LOOK. Stage A done 2026-11-30: narration locked (58.85 s, aligned,
-      hear.py PASS), storyboard and sources in kb/brief.md; next: Stage C build (kb/brief.md section 11)
+kb/   The Kellogg Brothers (1894-1943) - first episode in the POLISHED LOOK. Stage C done 2026-12-01 (branch kb-build, on top of don-port): 27 sub-shots,
+      6 gouache plates, sound.py/bed.py; verify.js PASS, draft motion.js PASS. Next: Stage D review (kb/brief.md section 12)
 x3/   Stage B experiment (2026-11-30): ic's opening with a three.js 3D globe (engine/toon/16_globe3d.js, opt-in engine/vendor/). Not an episode. DECIDED 2026-11-30: use globe3d() for all future map/globe shots (x3/brief.md)
 x4/   Stage B benchmark (2026-11-30): ic shot 3 with the POLISHED LOOK: act() acting, POLISH_EP (brush ink, light, weighted lines, wall shadows),
       painted depth, MBLUR=auto motion blur. Not an episode; the reference for new episodes' look (x4/brief.md)
