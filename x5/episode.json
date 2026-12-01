@@ -1,0 +1,8 @@
+{
+ "title": "TEST: don-film port showcase (skeleton poses, synth sound, lightning, ink, smoke, gouache plates)",
+ "sub": "THE STICK HISTORIAN",
+ "aria": "Engine test reel: the toon rig driven by a 3D skeleton pose library, with lightning, ink and smoke effects and a painted plate",
+ "foot": "Engine test, not an episode. Skeleton poses, effects and gouache plates ported from github.com/ChetasLua/don-film with the author's permission. Narration track borrowed from x4 only so the page builds.",
+ "out": "x5-don-port-test",
+ "file": "TEST-don-port"
+}

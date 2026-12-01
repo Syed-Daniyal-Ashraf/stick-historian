@@ -150,3 +150,20 @@ const PNT={
   grain(ctx,a=.06,t=0){ const p=pat(ctx,'grain'); p.setTransform(new DOMMatrix([2,0,0,2,(Math.floor(t*10)*137)%256,(Math.floor(t*10)*71)%256]));
     ctx.save(); ctx.globalCompositeOperation='overlay'; ctx.globalAlpha=a; ctx.fillStyle=p; ctx.fillRect(-20,-20,1120,1960); ctx.restore(); }
 };
+/* ---------- Painted plates (2026-12-01): gouache JPEGs from engine/tools/gouache.py, kept in EP/plates/<name>.jpg.
+   build_episode.py embeds them as PLATE_SRC; they decode before any tool screenshots (they join window.__fontsReady).
+   PNT.plate(ctx,'dusk')                      fills the frame (screen space, cover-fit)
+   PNT.plate(ctx,'dusk',{c,par:.3})           same, sliding against the camera c (par 0 = fixed sky, 1 = moves with the world)
+   camCtx(ctx,c); PNT.plate(ctx,'dusk',{x,y,w,h})   a plate placed in world units, moving exactly with the SVG world
+   {alpha, zoom} as usual. A plate that has not decoded yet (only possible in the live preview) is skipped. */
+const PLATES={};
+if(typeof PLATE_SRC!=='undefined'){ for(const k of Object.keys(PLATE_SRC)){ const im=new Image(); im.src=PLATE_SRC[k]; PLATES[k]=im; }
+  window.__fontsReady=Promise.all([window.__fontsReady,...Object.values(PLATES).map(im=>im.decode().catch(()=>{}))]); }
+PNT.plate=(ctx,name,{x=null,y=null,w=null,h=null,alpha=1,c=null,par=.3,zoom=1}={})=>{ const im=PLATES[name];
+  if(!im){ throw new Error('no plate '+name+' (EP/plates/'+name+'.jpg)'); } if(!im.complete||!im.naturalWidth) return;
+  ctx.save(); ctx.globalAlpha=alpha;
+  if(x!==null){ ctx.drawImage(im,x,y,w??im.naturalWidth,h??im.naturalHeight); }
+  else { const k=Math.max(1080/im.naturalWidth,1920/im.naturalHeight)*zoom, ww=im.naturalWidth*k, hh=im.naturalHeight*k;
+    const dx=c?-(c.x-540)*par*(c.z||1):0, dy=c?-((c.y??960)-960)*par*(c.z||1):0;
+    ctx.drawImage(im,540-ww/2+dx,960-hh/2+dy,ww,hh); }
+  ctx.restore(); };

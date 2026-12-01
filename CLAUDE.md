@@ -25,6 +25,10 @@ engine/toon/              THE SHARED TOON KIT, used by every toon episode. Fix t
   15_paint.js             painted layer: seeded noise, textures, PNT painters for the canvas under the SVG (ENGINE.md "Painted layer")
   20_rig.js               toon() rig, costumes TC, expressions EX, poses TP, full()/tween() pose blending, shoes, idle life
   30_world.js             shared props and sets (desk, paper, bigArm, strut, burst, dust, web, Indian village/office sets)
+  24_skel.js              3-D skeleton + ~40 action poses + sprint/walk cycles driving toon() via skelToon() (ported from don-film, ENGINE.md)
+  35_fx.js                drawn lightning, flash, ink burst, smoke/dust billows (FX.*) (ported from don-film)
+engine/sfx/               ~215 sound effects made by code, no samples (Node); Python bridge engine/tools/synth_sfx.py (ported from don-film)
+engine/tools/gouache.py   painted plates: gouache repaint of a guide picture -> EP/plates/*.jpg, drawn with PNT.plate()
 engine/tools/             export.js, shots.js, verify.js, motion.js, align.py, cover.js, mix.sh. All take the episode folder as first argument.
 build/fonts.css           embedded fonts (Anton, Fell, Fraktur, Baloo 2, Kalam, Rozha One)
 assets/                   fonts (OFL), tts model, CC0 sample libraries (created by scripts/setup.sh)
@@ -39,6 +43,8 @@ kb/   The Kellogg Brothers (1894-1943) - first episode in the POLISHED LOOK. Sta
 x3/   Stage B experiment (2026-11-30): ic's opening with a three.js 3D globe (engine/toon/16_globe3d.js, opt-in engine/vendor/). Not an episode. DECIDED 2026-11-30: use globe3d() for all future map/globe shots (x3/brief.md)
 x4/   Stage B benchmark (2026-11-30): ic shot 3 with the POLISHED LOOK: act() acting, POLISH_EP (brush ink, light, weighted lines, wall shadows),
       painted depth, MBLUR=auto motion blur. Not an episode; the reference for new episodes' look (x4/brief.md)
+x5/   Stage B test (2026-12-01): the don-film port (skeleton poses, lightning, ink burst, smoke, gouache plate). Not an episode; verify.js
+      fails its subtitle and cadence checks by design (no captions, no CUT_EP); paint determinism passes across two browsers (x5/brief.md)
 px/ r2/ rc/               older stick-rig episodes with their own tool copies. Leave as they are.
 ```
 An episode folder holds only what is its own: `episode.json` (title, `out` html name, `file` mp4 name), `src/meta.js`
@@ -97,6 +103,9 @@ Do not redeclare `world`, `capsEl` or `SUB_MAXW` in episode code; the template o
   Full-screen light changes (day/night time-lapses, flashes) must stay under 3 swings a second and change smoothly (WCAG 2.3.1).
 - `tween()` blends numbers and arrays; text fields (expr, hand shape) switch halfway. Always wrap poses in `full()`.
 - Chromium: set `CHROMIUM_PATH` only if you need a specific browser.
+- Code ported from github.com/ChetasLua/don-film (2026-12-01: 24_skel.js, 35_fx.js, engine/sfx/, gouache_paint.py) is used with the author's
+  permission; keep THIRD_PARTY.md up to date. Its One Piece characters, singing voice and synth band were deliberately not ported.
+- gouache.py and synth_sfx.py need `numba` + `opencv-python-headless` (requirements.txt) and Node; plates are committed JPEGs, sfx renders are a cache.
 
 ## Results so far (for strategy)
 This is the single results log. Don't keep a second copy anywhere else (including in Claude's own skills) — update it here so it can't drift out of sync with itself.

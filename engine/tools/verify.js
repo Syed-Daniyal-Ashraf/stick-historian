@@ -10,7 +10,8 @@ const {episode,open,SAFE}=require('./common'); const fs=require('fs'); const pat
 /* hash of the finished frame at t: painted canvas pixels + world SVG + captions (FNV-1a) */
 const HASH=ts=>{ const W=window.film,w=document.getElementById('world'),c=document.getElementById('caps'),cv=document.getElementById('paint');
   const fnv=(h,v)=>Math.imul(h^v,16777619)>>>0; let painted=0;
-  return {hashes:ts.map(t=>{ W.renderAt(t); let h=2166136261; if(cv.width){ painted++; const d=new Uint32Array(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data.buffer); for(let i=0;i<d.length;i++) h=fnv(h,d[i]); }
+  return {hashes:ts.map(t=>{ W.renderAt(t); let h=2166136261; if(cv.width){ const d=new Uint32Array(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data.buffer); let any=0; for(let i=0;i<d.length;i++) any|=d[i];
+      if(any){ painted++; for(let i=0;i<d.length;i++) h=fnv(h,d[i]); } }   /* a cleared canvas hashes like an unallocated one (fresh page vs. a page that painted earlier) */
     const s=w.innerHTML+c.innerHTML; for(let i=0;i<s.length;i++) h=fnv(h,s.charCodeAt(i)); return h.toString(16).padStart(8,'0'); }),painted}; };
 (async()=>{ const ep=episode(process.argv[2]); const {b,p,errs}=await open(ep.html); const out={};
   out.determinism=await p.evaluate(()=>{ const W=window.film,w=document.getElementById('world'),c=document.getElementById('caps');
