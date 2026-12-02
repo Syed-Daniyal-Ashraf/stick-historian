@@ -35,11 +35,21 @@ function smock(pose,o,{col=PAL.smock}={}){
     +`<path d="M${N(top[0]-w*.45)} ${N(top[1]+s*.01)}L${N(top[0])} ${N(top[1]+s*.12)}L${N(top[0]+w*.45)} ${N(top[1]+s*.01)}" stroke="${INKC}" stroke-width="${N(Math.max(2.5,s*.01))}" fill="none" stroke-linejoin="round"/>`;
 }
 
-/* ---- the little painting: OUR OWN stylised stick-lady, not a copy of the real picture. k = scale (1 = 159 x 231 at the wall) */
+/* ---- the real painting (2026-12-02, Farrukh): Leonardo's Mona Lisa is public domain, and so is a faithful photo of it (US; EU DSM directive art. 14).
+   ml/plates/monalisa.jpg is embedded by build_episode.py as PLATE_SRC.monalisa; it goes ONCE into the page's <defs> as #mlArt and every panel
+   <use>s it, so frames stay small, and its load joins window.__fontsReady so no tool screenshots it half-decoded. Without the file: the drawn stick-lady. */
+const ML_ART=(()=>{ if(typeof PLATE_SRC==='undefined'||!PLATE_SRC.monalisa||typeof document==='undefined') return false;
+  const NS='http://www.w3.org/2000/svg', host=document.querySelector('#sv defs'); if(!host) return false;
+  const im=document.createElementNS(NS,'image'); im.setAttribute('id','mlArt'); im.setAttribute('width','159'); im.setAttribute('height','231');
+  im.setAttribute('preserveAspectRatio','xMidYMid slice');
+  const ok=new Promise(r=>{ im.addEventListener('load',r); im.addEventListener('error',r); }); im.setAttribute('href',PLATE_SRC.monalisa); host.appendChild(im);
+  window.__fontsReady=Promise.all([window.__fontsReady,ok]); return true; })();
+/* ---- the little painting. k = scale (1 = 159 x 231 at the wall, the real panel's 77 x 53 cm proportion) */
 function panel(x,y,k=1,{frame=true}={}){
   const W=159*k, H=231*k;
   let g=`<g transform="translate(${N(x)} ${N(y)})">`;
   if(frame) g+=rr(-W/2-7*k,-H/2-7*k,W+14*k,H+14*k,'#4a2f18',{r:5*k,sw:Math.max(3,4*k)});
+  if(ML_ART) return g+`<use href="#mlArt" transform="translate(${N(-W/2)} ${N(-H/2)}) scale(${N(k*1000)/1000})"/>`+rr(-W/2,-H/2,W,H,'none',{r:2*k,sw:Math.max(2,3*k)})+`</g>`;
   g+=rr(-W/2,-H/2,W,H,'#8a7a46',{r:3*k,sw:0});
   g+=`<path d="M${N(-W/2)} ${N(H*.05)}Q${N(-W*.15)} ${N(-H*.04)} 0 ${N(H*.02)}T${N(W/2)} ${N(-H*.02)}L${N(W/2)} ${N(H*.5)}L${N(-W/2)} ${N(H*.5)}Z" fill="#6b6a3a" opacity=".8"/>`;
   g+=`<path d="M${N(-W*.5)} ${N(H*.5)}L${N(-W*.38)} ${N(H*.14)}Q0 ${N(H*.06)} ${N(W*.38)} ${N(H*.14)}L${N(W*.5)} ${N(H*.5)}Z" fill="#2c2418" stroke="${INKC}" stroke-width="${N(3*k)}"/>`;   // dress

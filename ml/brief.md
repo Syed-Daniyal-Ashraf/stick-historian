@@ -15,7 +15,9 @@ Audience: USA, India, Philippines. The painting is known everywhere; the story i
 - New shot every 2-3 s (`CUT_EP`), no still over 2 s except the end hold (8c).
 - Look: POLISHED LOOK as in `x4/brief.md` (`POLISH_EP=1`, `act()`, `MBLUR=auto` at final) but with `stick()` figures. Hook frame must read without sound.
 - History only. No receipts segment, no mascot beat, no sources on screen. One narrator (Kokoro `af_heart`).
-- **IP:** the Mona Lisa is public domain, but we do not trace it. The painting is our own small stylised panel: a stick-lady with a faint smile in a plain dark frame.
+- **The painting (changed in Stage D, 2026-12-02, Farrukh's call):** the REAL Mona Lisa, from a photo he supplied (`ml/plates/monalisa.jpg`, 540 px).
+  The painting is public domain and so is a faithful photo of it (US; EU DSM directive art. 14); credited in `episode.json` -> `foot`.
+  The Stage A rule "do not trace it" was caution, not a licence problem. Without the file, `panel()` falls back to the drawn stick-lady.
   No real museum signage or logos; the Louvre is a plain period building with a text label.
 
 ## 2. Narration (locked; `vo/gen.py`; `[TAG]` = dry tag, a joke reacting to a fact; dramatisation, not a claim)
@@ -193,3 +195,8 @@ Sources: Smithsonian Magazine ("Stolen: How the Mona Lisa Became the World's Mos
 Accounts differ on some details: whether he hid in the Louvre overnight or walked in that morning; whether he carried the panel under his smock (many accounts say so; he left the frame and glass in the stairwell); whether he acted alone (three men were reportedly seen; he said he was alone); whether he still worked at the Louvre (he had installed glass cases there, through a contractor);
 who first assumed the photographers had it; Apollinaire was jailed about a week over statuettes stolen by a former secretary, and Picasso was questioned, both cleared; Peruggia was questioned with other Louvre workers (Sept or Nov 1911); the date of his letter and arrest (Dec 11 or 12, 1913); time served (about seven months; some say eight); and his motive (patriotism, or a reward).
 "100,000+ in 2 days" is the crowd when she was rehung in January 1914 (Smithsonian; History.com says at least 120,000). The theft is widely credited with making her a household name; art lovers already admired her.
+
+**h. The real painting (2026-12-02, after delivery, Farrukh asked):** every `panel()` now shows the real Mona Lisa: the photo is embedded once
+(`ml/plates/` -> `PLATE_SRC.monalisa` -> one `<image id="mlArt">` in the page defs, waited on with the fonts) and each panel `<use>`s it, so frames
+stay small. Why it is better: viewers recognise it at once at phone size, so the hook, the rehang and the closing close-up land harder; the stick-lady
+read only as "a portrait". Gates rerun: `verify.js` PASS (paint and SVG identical across 2 browsers), draft `motion.js` PASS (same 2 WARNs), final re-exported.
