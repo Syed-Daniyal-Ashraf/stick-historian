@@ -46,7 +46,9 @@ mo and tn pass, yo fails on two holds of 2.1 and 2.5 s.
 `align.py` aligns each narrated line on its own (pocketsphinx, offline) and replaces the estimated word times; line starts
 (`v0`) are kept, so shot lengths and the score don't move. Words it can't place keep the estimate shifted by their nearest
 measured neighbour, and each word gets `src` `m` (measured) or `e`. Re-running it re-measures from `timing_est.json`,
-so it's repeatable; running `timeline.py` again starts a fresh estimate. On yo the estimate was off by a median 82 ms,
+so it's repeatable; running `timeline.py` again starts a fresh estimate.
+Known failure (ml, 2026-12-02): after a word it can't place (foreign names), the NEXT measured words can land far too early ("who" 0.7 s
+before the comma pause), so a caption card flashes for 0.04 s. Check `verify.js` `under025` for names; ml fixes it per word in `ml/vo/fix_align.py` (read off the pauses). On yo the estimate was off by a median 82 ms,
 up to 334 ms; against silence-gap onsets the measured times were within a median 3 ms (estimate 4 ms) and a mean 14 ms
 (estimate 35 ms). English only.
 It also does not judge whether a cut changes the picture: put frames 0.1 s before and after every cut on a contact sheet.

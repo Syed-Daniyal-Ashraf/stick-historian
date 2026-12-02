@@ -2,7 +2,7 @@
    Picture sits in y 290-1040, big captions below (letters y 1050-1175). Narrated shots are split by CUT_EP (end of file) into sub-shots
    (part(n,u) -> {i,pu}); each sub-shot is its own function (pu = seconds into the sub-shot, u = into the shot, t = absolute).
    Poses never snap: SKEL.seq / SKEL.mix / continuous maths. Timings: ml/vo/timing.json. Brief: ml/brief.md section 5. */
-const COVER_T=.2;
+const COVER_T=1.6;     // Stage D: the shocked visitor, the empty spot and the MONA LISA plate, all readable at grid size (no caption on the cover)
 const fin=(g,t,o)=>finish(g,t,{boil:0,paper:.16,vig:.7,...(o||{})});
 const id=SKEL.idle, SC=345, PS=SC*PERU_S;
 /* solve a hand target on screen (tx,ty) for a prop held in the hand: returns the pose with hR/hL set (out fixed) */
@@ -59,31 +59,35 @@ function sh2a(pu,u,t){ const s=PS, z=1.12, ux=1.5*E.io(sat(pu/2.4)), x=wx(80,ux,
   const gl=seg(pu,1.75,2.1,E.lin)*(1-seg(pu,2.1,2.5,E.lin));
   let g=gallery({patchOn:false,pegsOn:false})+pegs(540,690)+panel(540,690)
    +fshade(x,GY,s)+stick(id(pose,pu,.15,3),{...o,expr:gl>.3?'tired':'determined',look:[.8,0],...PERU});
-  g+=PANE([mid[0]+10,mid[1]+s*.1],s*.7,s*.72,gl);
+  g+=PANE([mid[0]+10,mid[1]+s*.34],s*.7,s*.72,gl);
   g=cam(c,g)+lab('VINCENZO PERUGGIA',540,345,sat((pu-.1)/.2),{size:46})+lab('ONCE WORKED AT THE LOUVRE',540,418,sat((pu-1.2)/.2),{size:34,bg:'#6a5a3c'});
   return fin(g,t); }
 const WK=[{cos:WORKER,sc:1.0},{cos:{hat:{kind:'cap',col:'#7a4a3a',band:'#2a1a14'}},sc:1.03},{cos:{hat:{kind:'cap',col:'#4a6a4a',band:'#1a2a1a'},acc:{mus:'#cfc8b8'}},sc:.98}];
 function wallDoorCal(pu,x=860){ let g=rr(x,520,190,490,'#a8774a',{r:6})+rr(x+18,548,154,190,'#8a5c34',{r:4,sw:3})+rr(x+18,758,154,220,'#8a5c34',{r:4,sw:3})+circ(x+16,800,8,PAL.gold,{sw:3});
   g+=`<g transform="translate(${x+95} 566) rotate(${N(wob(pu,.1,9,5,1.8))})"><path d="M0 0L0 -34" stroke="${INKC}" stroke-width="4"/>${tag('CLOSED',0,40,34,'#c8372d','#fff6e0',{rot:0,fam:AN,wt:400})}</g>`;
   return g; }
+const monthLeaf=(x,y,m,k=1)=>rr(x,y,150*k,170*k,'#fbf6e6',{r:6})+rr(x,y,150*k,46*k,'#3a3a44',{r:6})+ttl('MONTH',x+75*k,y+36*k,30*k,'#f6ecd2',{fam:AN,wt:400,sw:0,shadow:false})+ttl(String(m),x+75*k,y+150*k,96*k,'#1d1a20',{fam:AN,wt:400,sw:0,shadow:false});
 const calLeaf=(x,y,k=1)=>rr(x,y,150*k,170*k,'#fbf6e6',{r:6})+rr(x,y,150*k,46*k,PAL.red,{r:6})+ttl('MON',x+75*k,y+115*k,60*k,'#1d1a20',{fam:AN,wt:400,sw:0,shadow:false})+ttl('21 AUG',x+75*k,y+152*k,28*k,'#5a5040',{fam:AN,wt:400,sw:0,shadow:false});
 function sh2b(pu,u,t){ const z=lerp(1.45,1.0,seg(pu,1.4,3.0)), c={x:lerp(430,540,seg(pu,1.4,3.0)),y:GY-150/z,z}, s=SC, ps=PS;
   const up=SKEL.P('stand',{hR:[.28,.25,.95],hL:[.28,.25,.95],gR:'hold',gL:'hold'}), pose=SKEL.seq(pu,[[0,up,'io'],[.35,up,'io'],[1.05,ST]]), pk=seg(pu,.45,1.1,E.io);
   const go=seg(pu,1.4,3.4,E.io), ux=2.8*go;
-  let g=gallery({patchOn:false,pegsOn:false})+pegs(540,690)+panel(540,690)+wallDoorCal(pu)+calLeaf(130,560);
+  let g=gallery({patchOn:false,pegsOn:false})+pegs(540,690)+panel(540,690)+wallDoorCal(pu);
   WK.forEach((w,i)=>{ const x0=60-i*230, sw=s*w.sc; g+=smockFig(SKEL.walk(ux+i*.13),{x:wx(x0,ux,sw),y:GY+(i-1)*6,s:sw,dir:'right'},w.cos); });
   const cl=1-seg(pu,.1,.5), tx=pu>1.6?wx(330,2.8*seg(pu,1.9,3.4,E.io),ps):330, tp=pu>1.6?SKEL.walk(2.8*seg(pu,1.9,3.4,E.io)+.5):id(pose,pu,.15,3);
   g+=smockFig(tp,{x:tx,y:GY,s:ps,dir:pu>1.6?'right':'qr'},PERU,{k:pk,expr:pu<1.3?'smug':'neutral'});
   if(cl>0) g+=`<path d="M${N(tx-60)} ${N(GY-1.72*ps-10*cl)}Q${N(tx)} ${N(GY-1.72*ps-90*cl)} ${N(tx+62)} ${N(GY-1.72*ps-10*cl)}Z" fill="${PAL.smock}" stroke="${INKC}" stroke-width="5"/>`;
   g=cam(c,g);
+  const ck=E.back(sat((pu-1.45)/.25));     // Stage D: the date leaf is pinned in screen space (in the room, walking heads covered it on 'Monday')
+  if(ck>0) g+=`<g transform="translate(950 345) scale(${N(ck)}) rotate(4) translate(-950 -345)">${calLeaf(889,284,.82)}</g>`;
   return fin(g,t); }
 function sh2c(pu,u,t){ const s=SC, c=gc(540,1.0);
   const go=sat(pu/1.9), ux=1.7*go;
   let g=gallery({patchOn:false,pegsOn:false})+pegs(540,690)+panel(540,690);
-  [0,1,2,3].forEach(i=>{ const ps=i===3?PS:s*WK[i].sc; g+=smockFig(SKEL.walk(ux+i*.15),{x:wx(380-i*205,ux,ps),y:GY+8,s:ps,dir:'right'},i===3?PERU:WK[i].cos,{expr:'neutral'}); });
+  // Stage D: the four smocks walk BEHIND the guard's desk (they used to hide him and the plate)
+  [0,1,2,3].forEach(i=>{ const ps=i===3?PS:s*WK[i].sc; g+=smockFig(SKEL.walk(ux+i*.15),{x:wx(380-i*205,ux,ps),y:GY-40,s:ps,dir:'right'},i===3?PERU:WK[i].cos,{expr:'neutral'}); });
   const flip=wob(pu,.3,1,6,3), gp=SKEL.P('stand',{hR:[.2,.45,.3],hL:[.2,.45,.3],gR:'hold',gL:'hold'});
+  g+=figS(id(gp,pu,.25,7),{x:270,y:GY-120,s:s*.85,dir:'front',expr:'neutral',look:[0,.6],...GUARD});
   g+=rr(100,930,340,200,'#6a4a2a',{r:6})+rr(100,920,340,24,'#8a6a40',{r:4})+rr(150,884,240,40,'#1d1a20',{r:5})+ttl('SECURITY',270,918,32,'#f6ecd2',{fam:AN,wt:400,sw:0,shadow:false});
-  g+=figS(id(gp,pu,.25,7),{x:270,y:GY-120,s:s*.85,dir:'front',expr:'neutral',look:[0,.6],...GUARD}).replace(/^/,'');
   g+=`<g transform="translate(270 ${N(790+wob(pu,.3,6,5,2))}) scale(${N(1+flip*.12)} 1)"><rect x="-96" y="-80" width="192" height="150" fill="#f1ead8" stroke="${INKC}" stroke-width="5"/>${[0,1,2,3].map(i=>`<path d="M-70 ${-52+i*26}L70 ${-52+i*26}" stroke="#7a7466" stroke-width="${i?5:10}"/>`).join('')}</g>`;
   g=cam(c,g);
   return fin(g,t); }
@@ -103,13 +107,13 @@ function doorBG(open=0,{face=0}={}){ const x=-80, w=300; let g=rr(x-26,470,w+52,
   g+=circ(x+w-34,830,12,'#2a1a10',{stroke:'#2a1a10',sw:0})+circ(x+w-34,830,6,'#00000066',{sw:0});     // hole where the knob was
   return g; }
 function sh3(t){ const u=t-S(3), P=part(3,u); return [sh3a,sh3b,sh3c][P.i](P.pu,u,t); }
-function sh3a(pu,u,t){ const s=PS, z=1.3+.12*pu/2.7, c={x:470,y:700,z}, x0=380;
-  const pk=keys(pu,[[0,[540,690]],[.9,[540,690]],[1.3,[540,632]],[1.9,[470,690],E.io],[2.7,[400,800],E.io]]), k=PS/300;
+function sh3a(pu,u,t){ const s=PS, z=1.3+.12*pu/2.7, c={x:450,y:700,z}, x0=300;
+  const pk=keys(pu,[[0,[540,690]],[.9,[540,690]],[1.3,[540,632]],[1.9,[475,745],E.io],[2.7,[410,830],E.io]]), k=PS/300;
   const o={x:x0,y:GY,s,dir:'right'}, P0=pu<1.8?SKEL.mix(ST,ST,0):ST;
   let base=SKEL.P('stand',{gR:'flat',gL:'flat',fR:[.06,.12,.0],fL:[.06,-.14,.0],wst:[5,0,0]});
   base=aim(base,o,'R',pk[0]-72*k,pk[1]+36*k,{out:.1}); base=aim(base,o,'L',pk[0]-58*k,pk[1]+54*k,{out:.1});
   const pose=id(base,pu,.18,4), ex=pu<1.2?'determined':pu<2.0?'smug':'shock';
-  let g=gallery({patchOn:true,pegsOn:true})+fshade(x0,GY,s)+stick(pose,{...o,expr:ex,look:[.9,-.2],...PERU})+panel(pk[0],pk[1],k)
+  let g=gallery({patchOn:true,pegsOn:true})+smockFig(pose,o,PERU,{expr:ex,look:[.9,-.2]})+panel(pk[0],pk[1],k)
    +dropSweat(x0+60,GY-1.78*s,sat((pu-1.5)/.3));
   g=cam(c,g,640)+lab('FOUR PEGS',540,345,0,{});
   return fin(jolt(shakeV(pu,1.3,5,.25),g),t); }
@@ -120,8 +124,8 @@ function sh3b(pu,u,t){ const s=PS, go=seg(pu,0,2.0,E.lin), ux=2.5*go, x=Math.max
   let pose=at?aim({...pose0,hL:[.08,.3,-.4]},o,'R',door[0]-10,door[1]-4,{out:.1}):{...pose0,hR:[.12,.1,-.5],gR:'fist'};
   pose=id(pose,pu,.1,2);
   const jj=jts(pose,o), cx=jj.pj(jj.J.chest);
-  let g=stairBG()+doorBG()+fshade(x,y,s)+stick(pose,{...o,expr:at?'shock':'determined',look:[-.9,.1],...PERU})
-   +panel(cx[0]-s*.04,cx[1]+s*.2,PS/300*.9);
+  let g=stairBG()+doorBG()+smockFig(pose,o,PERU,{expr:at?'shock':'determined',look:[-.9,.1]})
+   +panel(cx[0]-s*.04,cx[1]+s*.2,PS/300*.9,{frame:false});
   if(at) g+=circ(jj.R[0]-2,jj.R[1]-2,9,PAL.gold,{sw:3});
   g=cam(c,g,720)+lab('LOCKED',540,345,sat((pu-2.0)/.2),{bg:'#c8372d'});
   return fin(jolt([rat*6,0],g),t); }
@@ -139,7 +143,7 @@ function sh3c(pu,u,t){ const s=SC, c=gc(540,1.05), open=seg(pu,1.55,2.15,E.io), 
   const wp=SKEL.walk(1.6*seg(pu,0,1.15,E.io)), idle=SKEL.seq(pu,[[1.15,ST,'io'],[1.5,SCR,'io'],[1.9,SKEL.P('stand',{hR:[.18,.32,.72],gR:'flat'})]]);
   const plumb=pu<1.15?wp:id(pu<1.3?SKEL.mix(wp,ST,sat((pu-1.15)/.15)):idle,pu,.15,9);
   g+=`<g>${figS(plumb,{x:px,y:GY,s:s*.95,dir:'right',expr:pu>.8?(pu<1.5?'tired':'smug'):'neutral',look:[.9,0],heads:4.8,...PLUMB})}</g>`;
-  if(out>0){ const ts=PS, tx=lerp(hx+130,hx+520,out), tp=SKEL.walk(1.2*out+.5); g+=figS({...tp,hL:[.08,.3,-.4]},{x:tx,y:GY,s:ts,dir:'right',expr:'smug',...PERU})+panel(tx-ts*.05,GY-ts*1.0,PS/300*.9); }
+  if(out>0){ const ts=PS, tx=lerp(hx+130,hx+520,out), tp=SKEL.walk(1.2*out+.5); g+=smockFig({...tp,hL:[.08,.3,-.4]},{x:tx,y:GY,s:ts,dir:'right'},PERU,{expr:'smug',look:[.9,0]})+panel(tx-ts*.05,GY-ts*1.0,PS/300*.9,{frame:false}); }
   g=cam(c,g)+lab('WORKED THERE',540,345,sat((pu-.9)/.2),{size:46,bg:'#3a5a8a'});
   return fin(g,t); }
 
@@ -159,7 +163,7 @@ function sh4b(pu,u,t){ const lu=pu+0, z=1.5, c={x:540,y:700,z}, s=SC;
   const pose=SKEL.seq(lu,[[0,SKEL.P('stand',{hR:[.2,.38,.55],gR:'splay'}),'io'],[1.0,SKEL.P('stand',{hR:[.2,.38,.78],gR:'splay'}),'io'],[2.0,SKEL.P('stand',{hR:[.2,.38,.55],gR:'splay'})]]);
   let g=gallery({patchOn:true,pegsOn:true})+fshade(300,GY,s)+stick(id(pose,lu,.15,3),{x:300,y:GY,s,dir:'right',expr:'tired',look:[.9,-.5],...BER});
   const pg=[[456,636],[624,636],[456,744],[624,744]]; pg.forEach(([px,py],i)=>{ g+=numPop(i+1,px+(i%2?44:-44),py-24,sat((lu-.15-i*.4)/.2)); });
-  g+=ttl('?',540,610,120,'#fff6e0',{k:sat((lu-1.8)/.2),fam:AN,wt:400,sw:.14});
+  g+=ttl('?',540,735,120,'#fff6e0',{k:sat((lu-1.8)/.2),fam:AN,wt:400,sw:.14});
   g=cam(c,g,720)+lab('FOUR PEGS',540,345,sat((lu-.1)/.2),{size:46});
   return fin(g,t); }
 const tripod=(x,y,k=1,rot=0)=>ln([x,y-130*k],[x-60*k,y],6*k,'#3a2a1a')+ln([x,y-130*k],[x+60*k,y],6*k,'#3a2a1a')+ln([x,y-130*k],[x,y],6*k,'#3a2a1a')
@@ -185,7 +189,8 @@ function sh5a(pu,u,t){ const s=SC, c=gc(540,1.0), ux=1.9*E.io(sat(pu/2.0)), xs=w
   g+=figS(SKEL.walk(ux+.1),{x:xs-210,y:GY+6,s,dir:'right',expr:'neutral',look:[.8,0],...COP});
   g+=figS(w,{x:xs,y:GY,s,dir:'right',expr:'tired',look:[.5,.2],...POET});
   g+=figS(SKEL.walk(ux+.2),{x:xs+210,y:GY+6,s,dir:'right',expr:'neutral',look:[.8,0],...COP});
-  g=cam(c,g)+lab('APOLLINAIRE',540,345,sat((pu-1.0)/.2),{size:46,bg:'#4a2a5a'});
+  g+=lab('APOLLINAIRE',xs,GY-1.95*s-50,sat((pu-1.0)/.2),{size:42,bg:'#4a2a5a'});
+  g=cam(c,g);
   return fin(g,t); }
 function sh5b(pu,u,t){ const s=SC, c=gc(540,1.0+.09*pu/1.4);
   const shake=SKEL.P('stand',{hR:[.3,.3,.6],gR:'claw'});
@@ -194,30 +199,31 @@ function sh5b(pu,u,t){ const s=SC, c=gc(540,1.0+.09*pu/1.4);
   g+=figS(id(SKEL.P('stand',{hR:[.3,.35,.15],gR:'hold'}),pu,.3,4),{x:640,y:GY,s,dir:'front',expr:'tired',look:[0,.4],...PICA});
   g+=rr(670,GY-260,64,90,'#c8956a',{r:30,sw:4})+circ(700,GY-240,6,'#2a5aa0',{sw:0})+circ(715,GY-216,6,'#c8372d',{sw:0});
   g+=figS(id(ST,pu,.3,9),{x:900,y:GY+6,s,dir:'ql',expr:'neutral',look:[-.6,0],...COP});
-  g=cam(c,g)+lab('PICASSO',540,345,sat(pu/.2),{size:46,bg:'#1d1d24'});
+  g+=lab('APOLLINAIRE',340,GY-1.95*s-50,1,{size:38,bg:'#4a2a5a'})+lab('PICASSO',640,GY-1.95*s-50,sat(pu/.2),{size:42,bg:'#1d1d24'});
+  g=cam(c,g);
   return fin(g,t); }
-function sh5c(pu,u,t){ const s=SC, pan=lerp(0,230,E.io(seg(pu,.5,1.6))), c={x:540+pan,y:GY-150,z:1.0}, ps=PS;
+function sh5c(pu,u,t){ const s=SC, pan=lerp(0,400,E.io(seg(pu,1.0,2.0))), c={x:540+pan,y:GY-150,z:1.0}, ps=PS;
   const shr=SKEL.seq(pu,[[0,ST,'io'],[.35,SHRUG,'io'],[1.3,ST,'io']]);
   const dp=pu<1.9?id(SKEL.P('stand',{hR:[.25,.35,.6],gR:'hold'}),pu,.2,3):SKEL.walk(1.5*seg(pu,1.9,2.5,E.lin));
   const dx=pu<1.9?280:280-STICK.walkX(1.5*seg(pu,1.9,2.5,E.lin))*s, tip=seg(pu,1.6,1.9)*(1-seg(pu,1.9,2.0));
-  const glow=sat((pu-.9)/.4);
-  let g=bgRect('#b9a98a')+FLOOR('#6e5a42')+rr(120,430,230,300,'#a9d4e6',{r:4,sw:6})+ln([235,430],[235,730],5,INKC)+ln([120,580],[350,580],5,INKC)
-   +rr(900,GY-90,70,90,'#5a4028',{r:2,sw:5})+rr(1120,GY-170,310,170,'#6a4a2a',{r:4,sw:6})+rr(1120,GY-190,310,26,'#8a6234',{r:3,sw:5})
-   +`<path d="M1124 ${GY-176}L1426 ${GY-176}" stroke="#f3c64a" stroke-width="7" opacity="${N(glow)}"/>`
-   +`<path d="M1124 ${GY-186}L1426 ${GY-186}" stroke="#ffe9a0" stroke-width="22" opacity="${N(glow*.35)}"/>`;
+  const glow=sat((pu-1.5)/.4);
+  let g=bgRect('#b9a98a')+FLOOR('#6e5a42')+rr(-60,430,230,300,'#a9d4e6',{r:4,sw:6})+ln([55,430],[55,730],5,INKC)+ln([-60,580],[170,580],5,INKC)
+   +rr(900,GY-90,70,90,'#5a4028',{r:2,sw:5})+(glow>0?panel(1275,GY-150-40*glow,.45,{frame:false}):'')+rr(1120,GY-170,310,170,'#6a4a2a',{r:4,sw:6})
+   +`<ellipse cx="1275" cy="${GY-178}" rx="170" ry="${N(10+26*glow)}" fill="#ffe9a0" opacity="${N(glow*.45)}"/>`+rr(1130,GY-182-14*glow,290,12+14*glow,'#f3c64a',{r:2,sw:3,op:glow>0?1:0})   // Stage D: the lid lifts on a gold gleam
+   +`<g transform="rotate(${N(-14*glow)} 1120 ${GY-183})">${rr(1120,GY-196-30*glow,310,26,'#8a6234',{r:3,sw:5})}</g>`;
   g+=figS(dp,{x:dx,y:GY,s,dir:pu<1.9?'qr':'left',expr:'neutral',look:[.7,0],...COP});
-  g+=figS(id(shr,pu,.2,5),{x:640,y:GY,s:ps,dir:'ql',expr:pu<.35?'neutral':'smug',look:[-.4,0],...PJ});
+  g+=figS(id(shr,pu,.2,5),{x:640,y:GY,s:ps,dir:'ql',expr:pu<.35?'neutral':'smug',look:[-.4,0],...PJ})+lab('PERUGGIA',640,GY-1.95*ps-40,sat((pu-.15)/.2)*(1-sat((pu-1.4)/.2)),{size:38,bg:'#6a5a3c'});
   g+=ttl('?',dx+30,GY-1.9*s-10,80,'#fff6e0',{k:sat((pu-.2)/.2)*(1-sat((pu-1.6)/.2)),fam:AN,wt:400,sw:.14});
-  g=cam(c,g)+lab('STILL IN HIS FLAT',540,345,sat((pu-.9)/.2),{size:46,bg:'#6a4a2a'});
+  g=cam(c,g)+lab('STILL IN HIS FLAT',540,345,sat((pu-1.5)/.2),{size:46,bg:'#6a4a2a'});
   return fin(g,t); }
-function queueWall(pu,u,t,k){ const c={x:lerp(380,700,k),y:GY-150,z:1.0}, s=SC*.9;
+function queueWall(pu,u,t,k){ const c={x:lerp(380,700,k),y:GY-150,z:1.0}, s=SC*.42;
   let g=gallery({patchOn:true,pegsOn:true});
-  for(let i=0;i<8;i++){ const x0=-120-i*230+1600*k*0+0, ux=2.0+ (u-6.06)*.95, xx=wx(x0,ux-0,s,'right')+ (u-6.06)*0; 
-    const xw=x0+STICK.walkX(ux)*s, near=Math.exp(-Math.pow((xw-540)/260,2));
-    const pose=SKEL.walk(ux+i*.11), small=i===3, ss=small?s*.55:s*(.92+(i%3)*.05);
-    g+=fshade(xw,GY+(i%2)*10,ss)+stick(pose,{x:xw,y:GY+(i%2)*10,s:ss,dir:'right',expr:near>.5?'shock':'neutral',look:[.5+.5*near,-.5*near],hat:i%3===0?'top':(i%3===1?{kind:'cap',col:'#6a5a3c'}:'bowler'),acc:i===5?{skirt:'#6a3a5a'}:i===2?{skirt:'#3a5a6a'}:{}});
+  for(let i=0;i<10;i++){ const x0=-60-i*125, ux=2.0+ (u-6.06)*.95, xx=wx(x0,ux-0,s,'right')+ (u-6.06)*0; 
+    const xw=x0+STICK.walkX(ux)*s*2.0, near=Math.exp(-Math.pow((xw-540)/260,2));
+    const pose=SKEL.walk(ux*2.0), small=i===3, ss=small?s*.62:s*(.92+(i%3)*.05);
+    g+=fshade(xw,GY+50+(i%2)*14,ss)+stick(pose,{x:xw,y:GY+50+(i%2)*14,s:ss,dir:'right',expr:near>.5?'shock':'neutral',look:[.5+.5*near,-.5*near],hat:i%3===0?'top':(i%3===1?{kind:'cap',col:'#6a5a3c'}:'bowler'),acc:i===5?{skirt:'#6a3a5a'}:i===2?{skirt:'#3a5a6a'}:{}});
     if(i===3&&false) g+='';
-    if(i===5){ g+=rr(xw+s*.18,GY-s*.82,52,38,'#f0e6c4',{r:3,sw:4}); } }
+    if(i===5){ g+=rr(xw+s*.2,GY+50-s*.95,30,22,'#f0e6c4',{r:2,sw:3}); } }
   return {c,g}; }
 function sh5d(pu,u,t){ const k=sat((u-6.06)/3.75), Q=queueWall(pu,u,t,k); let g=Q.g;
   g=cam(Q.c,g)+lab('REOPENED A WEEK LATER',540,345,sat((u-6.2)/.2),{size:40});
@@ -227,36 +233,37 @@ function sh5d(pu,u,t){ const k=sat((u-6.06)/3.75), Q=queueWall(pu,u,t,k); let g=
 const LAMP=(x,y,k=1)=>ln([x,y],[x,y-150*k],7*k,'#3a2a1a')+`<path d="M${N(x-32*k)} ${N(y-150*k)}L${N(x+32*k)} ${N(y-150*k)}L${N(x+20*k)} ${N(y-195*k)}L${N(x-20*k)} ${N(y-195*k)}Z" fill="#e8c46a" stroke="${INKC}" stroke-width="${N(4*k)}"/>`;
 const FLOOR=(c2)=>rr(-1400,GY-8,4000,1100,c2,{sw:0})+[0,1,2,3,4,5,6,7].map(i=>ln([-1400,GY+30+i*i*9+i*22],[2600,GY+30+i*i*9+i*22],3,'#00000030')).join('')+[-6,-4,-2,0,2,4,6].map(i=>ln([540+i*70,GY-8],[540+i*330,1900],3,'#00000025')).join('');
 const ROOMBG=(c1='#c9b48a',c2='#7a5a3a')=>bgRect(c1)+FLOOR(c2);
-function sh6(t){ const u=t-S(6), P=part(6,u); return [sh6a,sh6b,sh6c,sh6d][P.i](P.pu,u,t); }
+function sh6(t){ const u=t-S(6), P=part(6,u); return [sh6a,sh6b,(pu,u,t)=>sh6b(pu+2.0,u,t),sh6c,sh6d][P.i](P.pu,u,t); }
 function sh6a(pu,u,t){ const s=PS, c=gc(540,1.0+.08*pu/2.55), slide=E.io(seg(pu,.0,.8)), sx=lerp(0,1500,slide);
   const wr=SKEL.seq(pu,[[0,SKEL.P('stand',{hR:[.3,.5,.35],gR:'hold',hed:[14,0,0]}),'io'],[2.55,SKEL.P('stand',{hR:[.3,.5,.35],gR:'hold',hed:[14,0,0]})]]);
   let g=ROOMBG()+LAMP(1000,GY-170,1.1)+rr(160,GY-205,740,40,'#6a4a2a',{r:4,sw:6})+ln([220,GY-165],[220,GY],10,'#5a3a22')+ln([840,GY-165],[840,GY],10,'#5a3a22');
   const wob2=wob(pu,.8,3,22,6);
   g+=figS(id(wr,pu,.12,2),{x:520,y:GY-30,s,dir:'qr',expr:pu<1.6?'determined':'smug',look:[.3,.8],...PJ});
-  g+=rr(380,GY-232,320,34,'#fbf6e0',{r:2,sw:4});
+  g+=rr(620,GY-232,280,34,'#fbf6e0',{r:2,sw:4});
   const wrote=sat((pu-.9)/.7), cross=sat((pu-1.7)/.2), real=sat((pu-1.95)/.35);
-  g+=`<g transform="translate(540 ${GY-245})">`+ttl('VINCENZO',0,0,40*1,'#2a2a5a',{anchor:'middle',fam:AN,wt:400,sw:0,shadow:false,k:wrote>0?1:0})+`<path d="M-110 -14L${N(-110+220*cross)} -14" stroke="#c8372d" stroke-width="6"/></g>`;
-  g+=ttl('LEONARDO',540,GY-290,real>0?74*E.o(real)+12:0,'#2a2a5a',{fam:AN,wt:400,sw:0,shadow:false,k:real>0?1:0});
+  g+=`<g transform="translate(760 ${GY-245})">`+ttl('VINCENZO',0,0,40*1,'#2a2a5a',{anchor:'middle',fam:AN,wt:400,sw:0,shadow:false,k:wrote>0?1:0})+`<path d="M-110 -14L${N(-110+220*cross)} -14" stroke="#c8372d" stroke-width="6"/></g>`;
+  g+=ttl('LEONARDO',770,GY-292,real>0?74*E.o(real)+12:0,'#2a2a5a',{fam:AN,wt:400,sw:0,shadow:false,k:real>0?1:0});
   // calendar sliding away
   g+=`<g transform="translate(${N(sx*-1+0)} 0)">${rr(-1400,-300,4000,2800,'#00000000',{sw:0})}</g>`;
-  g=cam(c,g)+lab('2 YEARS LATER',540,345,sat((pu-.1)/.2)*(1-sat((pu-1.5)/.2)),{size:46});
-  g+=`<g transform="translate(${N(lerp(540,2200,slide))} 700) rotate(${N(slide*20)})">${calLeaf(-110,-200,1.4)}</g>`;
+  g=cam(c,g)+lab('2 YEARS LATER',540,345,sat((pu-.75)/.2)*(1-sat((pu-1.9)/.2)),{size:46});
+  g+=`<g transform="translate(${N(lerp(830,2200,slide))} 500) rotate(${N(slide*20)})">${calLeaf(-110,-200,1.4)}</g>`;   // Stage D: clear of his head
   return fin(g,t); }
 const CITIES=[[2.35,48.86],[11.25,43.77]];
-function sh6b(pu,u,t){ const view=E.io(seg(pu,0,2.0)), k=E.io(seg(pu,.2,1.7)), swap=E.io(seg(pu,2.0,2.6)), c={x:540,y:GY-150,z:1.0};
-  const G={cx:540,cy:690,r:360,lon:lerp(0,8,view),lat:lerp(40,44,view)};
-  paint(ctx=>{ const g=ctx.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0e1a3a'); g.addColorStop(1,'#1d3a6a'); ctx.fillStyle=g; ctx.fillRect(0,0,1080,1920); PNT.stars(ctx,{n:300,alpha:.9,y1:1900,t:0,seed:4}); globe3d(ctx,G); });
-  const A=globe3dAt(G,...CITIES[0]), B=globe3dAt(G,...CITIES[1]);
-  const mx=(A[0]+B[0])/2, my=(A[1]+B[1])/2-90, ex=(1-k)*(1-k)*A[0]+2*k*(1-k)*mx+k*k*B[0], ey=(1-k)*(1-k)*A[1]+2*k*(1-k)*my+k*k*B[1];
-  let g=circ(A[0],A[1],10,'#c8372d',{sw:3})+circ(B[0],B[1],10,'#2e8b4e',{sw:3})+`<path d="M${N(A[0])} ${N(A[1])}Q${N(mx)} ${N(my)} ${N(ex)} ${N(ey)}" stroke="#f6ecd2" stroke-width="5" stroke-dasharray="14 10" fill="none"/>`+envelope(ex,ey-6,.9,-12+k*24);
-  g+=lab('PARIS',A[0]-90,A[1]-24,sat((pu-.2)/.2),{size:34,bg:'#c8372d'})+lab('FLORENCE',B[0]+110,B[1]+44,sat((pu-1.5)/.2),{size:34,bg:'#2e8b4e'});
-  // dealer opens the letter
-  if(swap>0){ const s=SC, op=swap, ee=sat((pu-2.5)/.4);
-    const pose=SKEL.seq(pu,[[2.0,SKEL.P('stand',{hR:[.25,.4,.55],hL:[.25,.4,.55],gR:'hold',gL:'hold'}),'io'],[3.0,SKEL.P('stand',{hR:[.25,.4,.55],hL:[.25,.4,.55],gR:'hold',gL:'hold'})]]);
-    let r=`<g opacity="${N(op)}">`+ROOMBG('#cdb98f','#7a5a3a')+LAMP(980,GY-100,1.0)+rr(120,GY-180,300,180,'#6a4a2a',{r:4,sw:6})
-      +rr(700,330,220,160,'#e9d9b0',{r:2,sw:5})+figS(id(pose,pu,.15,3),{x:540,y:GY,s,dir:'front',expr:ee>.5?'shock':'neutral',look:[0,.5],hat:{kind:'bowler',col:'#3a3a44'},acc:{mus:'#2a2a2a',tie:'#7a2a2a'}})
-      +envelope(540-48,GY-s*.82,.8,-8)+lab('ALFREDO GERI',540,345,sat((pu-2.4)/.2),{size:46,bg:'#7a2a2a'});
-    r+=`</g>`; g+=r; }
+function sh6b(pu,u,t){ const view=E.io(seg(pu,0,2.0)), k=E.io(seg(pu,.2,1.7)), c={x:540,y:GY-150,z:1.0};
+  if(pu<2.0){ const G={cx:540,cy:690,r:360,lon:lerp(0,8,view),lat:lerp(40,44,view)};
+    paint(ctx=>{ const g=ctx.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0e1a3a'); g.addColorStop(1,'#1d3a6a'); ctx.fillStyle=g; ctx.fillRect(0,0,1080,1920); PNT.stars(ctx,{n:300,alpha:.9,y1:1900,t:0,seed:4}); globe3d(ctx,G); });
+    const A=globe3dAt(G,...CITIES[0]), B=globe3dAt(G,...CITIES[1]);
+    const mx=(A[0]+B[0])/2, my=(A[1]+B[1])/2-90, ex=(1-k)*(1-k)*A[0]+2*k*(1-k)*mx+k*k*B[0], ey=(1-k)*(1-k)*A[1]+2*k*(1-k)*my+k*k*B[1];
+    let g=circ(A[0],A[1],10,'#c8372d',{sw:3})+circ(B[0],B[1],10,'#2e8b4e',{sw:3})+`<path d="M${N(A[0])} ${N(A[1])}Q${N(mx)} ${N(my)} ${N(ex)} ${N(ey)}" stroke="#f6ecd2" stroke-width="5" stroke-dasharray="14 10" fill="none"/>`+envelope(ex,ey-6,.9,-12+k*24);
+    g+=lab('PARIS',A[0]-110,A[1]-30,sat((pu-.2)/.2),{size:44,bg:'#c8372d'})+lab('FLORENCE',B[0]+120,B[1]+60,sat((pu-1.5)/.2),{size:44,bg:'#2e8b4e'});
+    return fin(g,t); }
+  // dealer opens the letter (own sub-shot since Stage D)
+  const s=SC, ee=sat((pu-2.3)/.3);
+  const pose=SKEL.seq(pu,[[2.0,SKEL.P('stand',{hR:[.25,.4,.35],hL:[.25,.4,.35],gR:'hold',gL:'hold'}),'io'],[2.4,SKEL.P('stand',{hR:[.25,.4,.55],hL:[.25,.4,.55],gR:'hold',gL:'hold'}),'io'],[3.1,SKEL.P('stand',{hR:[.25,.4,.55],hL:[.25,.4,.55],gR:'hold',gL:'hold'})]]);
+  let g=ROOMBG('#cdb98f','#7a5a3a')+LAMP(980,GY-100,1.0)+rr(120,GY-180,300,180,'#6a4a2a',{r:4,sw:6})
+    +rr(700,330,220,160,'#e9d9b0',{r:2,sw:5})+figS(id(pose,pu,.15,3),{x:540,y:GY,s,dir:'front',expr:ee>.5?'shock':'neutral',look:[0,.5],hat:{kind:'bowler',col:'#3a3a44'},acc:{mus:'#2a2a2a',tie:'#7a2a2a'}})
+    +envelope(540-48,GY-s*.82,.8,-8);
+  g=cam(gc(540,1.0+.05*(pu-2.0)),g)+lab('ALFREDO GERI',540,345,sat((pu-2.15)/.2),{size:46,bg:'#7a2a2a'});
   return fin(g,t); }
 const UFFIZI=(x,y,k=1)=>{ let g=rr(x,y-520*k,640*k,520*k,'#d9c28c',{r:4,sw:6})+rr(x-30*k,y-560*k,700*k,60*k,'#b8a070',{r:4,sw:6});
   for(let i=0;i<6;i++) g+=rr(x+30*k+i*100*k,y-480*k,48*k,480*k,'#efe3c0',{r:6,sw:5}); g+=rr(x+240*k,y-300*k,160*k,300*k,'#4a3320',{r:6,sw:5})
@@ -276,7 +283,7 @@ function sh6d(pu,u,t){ const s=PS, c=gc(540,1.0), un=sat((pu-.05)/.6), burst=E.o
   g+=`<path d="M170 ${GY-176}L560 ${GY-176}L600 ${GY-120}L130 ${GY-120}Z" fill="#c8372d" stroke="${INKC}" stroke-width="6" stroke-linejoin="round" opacity="${N(1-un*.0)}"/>`;
   g+=panel(365,GY-290,.5);
   g+=figS(id(hold,pu,.12,4),{x:300,y:GY,s,dir:'front',expr:pu<.6?'smug':'shock',look:[0,0],...PJ});
-  const bx=lerp(1500,820,burst), bx2=lerp(1650,1000,burst);
+  const bx=lerp(1500,720,burst), bx2=lerp(1720,930,burst);
   g+=figS(SKEL.walk(burst*1.2),{x:bx,y:GY,s:SC,dir:'left',expr:'determined',look:[-.9,0],...COP})+figS(SKEL.walk(burst*1.2+.3),{x:bx2,y:GY+8,s:SC,dir:'left',expr:'determined',look:[-.9,0],...COP});
   g+=ttl('!',540,380,150,'#fff6e0',{k:sat((pu-.55)/.15),fam:AN,wt:400,sw:.14});
   g=cam(c,g)+lab('ARRESTED',540,345,sat((pu-.8)/.2),{size:46,bg:'#c8372d'});
@@ -290,7 +297,7 @@ function sh7a(pu,u,t){ const s=PS, c=gc(540,1.0), pat=SKEL.P('stand',{hR:[.18,.4
   let g=COURT()+flag(840,GY,1.6,pu);
   g+=figS(id(pose,pu,.12,2),{x:330,y:GY,s,dir:'qr',expr:pu<.5?'neutral':'determined',look:[.6,-.2],...PJ});
   if(cl>0){ const cx=640, cy=560; g+=`<g transform="translate(${cx} ${cy}) scale(${N(cl)}) translate(${-cx} ${-cy})">`+cloud(cx,cy,330,250)
-    +`<g clip-path="url(#nc)"><g transform="translate(${N(cx-60+pu*8)} ${cy+86})">${figS({...nap,hR:[.3,.3,.35],hL:[.3,.3,.35],gR:'hold',gL:'hold'},{x:0,y:0,s:120,dir:'right',expr:'smug',look:[.5,0],hat:{kind:'bowler',col:'#17131c'}})}${panel(40,-40,.22)}</g></g></g>`;
+    +`<g clip-path="url(#nc)"><g transform="translate(${N(cx-60+pu*8)} ${cy+86})">${(()=>{ const np={...nap,hR:[.3,.3,.35],hL:[.3,.3,.35],gR:'hold',gL:'hold'}, o={x:0,y:0,s:138,dir:'right'}, hd=jts(np,o).head; return figS(np,{...o,expr:'smug',look:[.5,0]})+bicorne(hd[0],hd[1]-16,.8,-6); })()}${panel(40,-40,.22)}</g></g></g>`;
     g=`<defs><clipPath id="nc"><ellipse cx="640" cy="562" rx="150" ry="108"/></clipPath></defs>`+g; }
   g=cam(c,g)+lab('NAPOLEON?',640,345,sat((pu-1.1)/.2),{size:46,bg:'#3a5a8a'});
   return fin(g,t); }
@@ -302,46 +309,46 @@ function sh7b(pu,u,t){ const c=gc(540,1.0), s=SC, sl=E.io(sat(pu/1.8)), ox=lerp(
   const lamp=sat((sl-.3)/.5); g+=`<g opacity="${N(1-lamp)}">${ln([140,GY-340],[140,GY-260],6,'#3a2a1a')+`<path d="M140 ${GY-380}Q124 ${GY-340} 140 ${GY-320}Q156 ${GY-340} 140 ${GY-380}Z" fill="#ffb02e" stroke="${INKC}" stroke-width="4"/>`}</g><g opacity="${N(lamp)}">${LAMP(140,GY-120,1.0)}</g>`;
   g+=panel(540,640,.62)+`<g transform="translate(640 560)"></g>`;
   g+=figS(id(er,pu,.12,5),{x:880,y:GY,s,dir:'ql',expr:k>.5?'tired':'neutral',look:[-.6,.1],hat:'top',acc:{beard:'#c8c0b0'}})
-   +(k>.2?`<path d="M${N(880-54)} ${N(GY-1.62*s-34)}Q${N(880-24)} ${N(GY-1.62*s-52*k)} ${N(880+6)} ${N(GY-1.62*s-30)}" stroke="${INKC}" stroke-width="6" fill="none"/>`:'');
-  g+=cloud(180,520,260,200,1-sat((pu-2.0)/.3));
+   +lab('JUDGE',880,GY-1.95*s-70,sat((pu-.3)/.2),{size:38,bg:'#3a3a44'})+(k>.2?`<path d="M${N(880-54)} ${N(GY-1.62*s-34)}Q${N(880-24)} ${N(GY-1.62*s-52*k)} ${N(880+6)} ${N(GY-1.62*s-30)}" stroke="${INKC}" stroke-width="6" fill="none"/>`:'');
+  g+=cloud(180,520,260,200,1-sat((pu-2.0)/.3))+(pu<2.1?bicorne(185,515,1.3,-8):'');
   g=cam(c,g)+stampMark(220,560,['WRONG'],'#c8372d',sat((pu-2.0)/.25),-14,80);
   return fin(g,t); }
 
 /* ---------- 8 PAYOFF ---------- */
 function sh8(t){ const u=t-S(8), P=part(8,u); return [sh8a,sh8b,sh8c,sh8c,sh8d][P.i](P.pu,u,t); }
 function sh8a(pu,u,t){ const s=PS, c=gc(540,1.0), n=7, go=E.io(seg(pu,.95,1.85));
-  let g=ROOMBG('#cdb88c','#7a5a3a')+rr(700,GY-560,200,560,'#a8774a',{r:6})+rr(718,GY-530,164,230,'#8a5c34',{r:4,sw:3});
-  for(let i=0;i<n;i++){ const k=seg(pu,.1+i*.11,.1+i*.11+.35,E.i), x=300+i*0, rot=-20-18*i*k; if(k>=1) continue;
-    g+=`<g transform="translate(${N(240+k*-900)} ${N(520+k*-360)}) rotate(${N(k*-60)})" opacity="${N(1-k*.4)}">${calLeaf(-75,-85,1.0)}</g>`; }
+  let g=ROOMBG('#a9a08a','#5e5648')+rr(420,360,200,170,'#8fb3c9',{r:3,sw:6})+[0,1,2,3].map(i=>ln([450+i*47,360],[450+i*47,530],9,'#2a2630')).join('')+rr(700,GY-560,200,560,'#6a6458',{r:6})+rr(718,GY-530,164,230,'#55504a',{r:4,sw:3});
+  for(let i=n-1;i>=0;i--){ const k=seg(pu,.1+i*.11,.1+i*.11+.35,E.i); if(k>=1) continue;      // top leaf (month 1) tears first
+    g+=`<g transform="translate(${N(240+k*-900)} ${N(520+k*-360)}) rotate(${N(k*-60)})" opacity="${N(1-k*.4)}">${monthLeaf(-75,-85,i+1)}</g>`; }
   g+=ttl('7 MONTHS',250,820,64,'#fff6e0',{k:sat((pu-.8)/.2),fam:AN,wt:400,sw:.14});
   const wx0=wx(760,2.4*go,s,'right');
   g+=figS(SKEL.walk(2.4*go),{x:wx0,y:GY,s,dir:'right',expr:'smug',look:[.9,0],...PJ});
   g=cam(c,g);
   return fin(g,t); }
 function crowdFlags(pu,u,t){ const c=gc(540,1.0), s=SC; let g=bgRect('#bfd5e0')+FLOOR('#9a8860');
-  [[90,'#2e8b4e'],[230,'#2e8b4e'],[860,'#c8372d'],[1000,'#2e8b4e']].forEach(([x,col],i)=>{ g+=figS(id(i%2?CHEER:HANDSUP,pu,.35,i+3),{x,y:GY+(i%2)*10,s:s*(.92+(i%2)*.06),dir:'front',expr:'smug',look:[0,-.3],hat:i%2?'cap':'bowler',acc:i===1?{skirt:'#6a3a5a'}:{}})+flag(x+30,GY-1.5*s,1.0,pu+i*.6); });
+  [[70,'#2e8b4e'],[200,'#2e8b4e'],[880,'#c8372d'],[1010,'#2e8b4e']].forEach(([x,col],i)=>{ const back=(i===0||i===3); g+=figS(id(i%2?CHEER:HANDSUP,pu,.35,i+3),{x,y:GY+(i%2)*10-(back?46:0),s:s*(.92+(i%2)*.06)*(back?.86:1),dir:'front',expr:'smug',look:[0,-.3],hat:i%2?'cap':'bowler',acc:i===1?{skirt:'#6a3a5a'}:{}})+flag(x+30,GY-1.5*s,1.0,pu+i*.6); });
   return {c,g}; }
 function sh8b(pu,u,t){ const C=crowdFlags(pu,u,t), s=PS, lift=E.o(sat(pu/.5)), bob=Math.sin(pu*6)*8*lift;
   let g=C.g+fshade(540,GY,s);
-  [[350,0],[540,1],[730,2]].forEach(([x,i])=>{ g+=stick(id(HANDSUP,pu,.3,i+10),{x,y:GY+(i%2)*8,s:SC*.9,dir:'front',expr:'smug',look:[0,-.3],hat:'bowler'}); });
-  g+=stick(id(CHEER,pu,.2,2),{x:540,y:GY-lift*(SC*.62)+bob,s,dir:'front',expr:'smug',look:[0,0],...PJ});
+  [[300,0],[540,1],[780,2]].forEach(([x,i])=>{ g+=stick(id(HANDSUP,pu,.3,i+10),{x,y:GY+(i%2)*8,s:SC*.9,dir:'front',expr:'smug',look:[0,-.3],hat:'bowler'}); });
+  g+=stick(id(CHEER,pu,.2,2),{x:540,y:GY-lift*(SC*.5)+bob,s,dir:'front',expr:'smug',look:[0,0],...PJ});
   const cake=sat((pu-1.1)/.3);
-  g+=cake>0?`<g transform="translate(870 ${N(GY-1.2*SC)}) scale(${N(cake)})">${rr(-46,0,92,48,'#f4d8e0',{r:6,sw:5})+rr(-34,-24,68,28,'#fff6e8',{r:6,sw:5})+ln([0,-24],[0,-48],5,INKC)+`<path d="M0 -70Q-9 -56 0 -48Q9 -56 0 -70Z" fill="#ffb02e" stroke="${INKC}" stroke-width="3"/>`}</g>`:'';
+  g+=cake>0?`<g transform="translate(880 ${N(GY-1.25*SC)}) scale(${N(cake*1.6)})">${rr(-46,0,92,48,'#f4d8e0',{r:6,sw:5})+rr(-34,-24,68,28,'#fff6e8',{r:6,sw:5})+ln([0,-24],[0,-48],5,INKC)+`<path d="M0 -70Q-9 -56 0 -48Q9 -56 0 -70Z" fill="#ffb02e" stroke="${INKC}" stroke-width="3"/>`}</g>`:'';
   g=cam(C.c,g);
   return fin(g,t); }
-function sh8c(pu,u,t){ const lu=u-3.85, c={x:540,y:GY-150,z:1.0}, s=SC*.9, drop=E.o(seg(lu,.15,.55)), hangWob=wob(lu,.55,5,18,5);
+function sh8c(pu,u,t){ const lu=u-3.85, c=gc(540,1.0+.1*E.io(sat(lu/3.8))), s=SC*.42, drop=E.o(seg(lu,.15,.55)), hangWob=wob(lu,.55,5,18,5);
   let g=gallery({patchOn:true,pegsOn:true});
   g+=panel(540,lerp(300,690,drop)+hangWob,1.0);
-  for(let i=0;i<9;i++){ const ux=1.6+lu*.6-i*.0, xw=-80-i*190+STICK.walkX(ux)*s, ss=s*(.9-.05*(i%3)); g+=fshade(xw,GY+(i%2)*8,ss)+stick(SKEL.walk(ux+i*.12),{x:xw,y:GY+(i%2)*8,s:ss,dir:'right',expr:'shock',look:[.6,-.4],hat:i%2?{kind:'cap',col:'#6a5a3c'}:'top',acc:{}}); }
+  for(let i=0;i<9;i++){ const ui=1.0+lu*1.0+i*.12, xw=-40-i*118+STICK.walkX(ui)*s, ss=s*(.94+.06*(i%3)); g+=fshade(xw,GY+50+(i%2)*14,ss)+stick(SKEL.walk(ui),{x:xw,y:GY+50+(i%2)*14,s:ss,dir:'right',expr:'shock',look:[.6,-.4],hat:i%2?{kind:'cap',col:'#6a5a3c'}:'top',acc:{}}); }
   [[0,.6],[1,1.2],[2,1.8],[3,2.4]].forEach(([i,tt])=>{ const f=(lu-tt)%1.1; if(lu>tt&&f<.3) g+=FLASHY(180+i*220+((i*53)%90),420+((i*71)%60),sat(1-f/.3)*.6); });
-  g=cam(c,g)+lab('100,000+ IN TWO DAYS',540,345,sat((u-6.4)/.25),{size:40});
+  g=cam(c,g)+lab('1914: 100,000+ IN 2 DAYS',540,350,sat((u-6.4)/.25),{size:44});
   return fin(g,t); }
-function sh8d(pu,u,t){ const k=sat(pu/1.0), z=1.0+.1*k, c={x:540,y:690,z};
+function sh8d(pu,u,t){ const k=E.io(sat(pu/1.0)), z=1.62+.12*k, c={x:540,y:720,z};
   let g=gallery({patchOn:true,pegsOn:true})+panel(540,690,1.0);
   g=cam(c,g,720);
   return fin(g,t); }
 
-const CUT_EP={1:[2.0],2:[2.75,4.45,6.15],3:[2.78,5.48],4:[2.91,4.9],5:[2.16,3.56,6.06,7.9],6:[2.55,5.65,7.25],7:[2.82],8:[1.85,3.85,5.75,7.65]};
+const CUT_EP={1:[2.0],2:[2.75,4.45,6.15],3:[2.78,5.48],4:[2.91,4.9],5:[2.16,3.56,6.06,7.9],6:[2.55,4.55,5.65,7.25],7:[2.82],8:[1.85,3.85,5.75,7.65]};
 const CUT_HOLD_EP=[];
 const HOLD_OK_EP=[];
 const SEQ=[1,2,3,4,5,6,7,8].map(n=>({from:n,r:[sh1,sh2,sh3,sh4,sh5,sh6,sh7,sh8][n-1],out:'cut'}));

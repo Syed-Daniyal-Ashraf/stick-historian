@@ -87,7 +87,7 @@ fx('knock', 21.1, -14); fx('camera_push', 22.8, -20)                            
 fx('glint', 24.0, -15); fx('knock', 25.05, -14); fx('cloth', 25.3, -16)            # 4b camera, shrug
 for i in range(5): fx('step_wood', 26.8 + i * .4, -17, seed=i)                    # 5a
 fx('sniff', 29.3, -16); fx('gulp', 29.95, -18)                                     # 5b
-fx('door_creak', 31.6, -17); fx('glint', 31.9, -16); fx('knock', 33.0, -11)        # 5c trunk, door shut
+fx('door_creak', 31.6, -17); fx('glint', 31.9, -16); fx('knock', 32.45, -11)       # 5c trunk lid, door shut off screen (Stage D: was 33.0, inside 5d)
 fx('crowd', 32.9, -20)
 for i in range(10): fx('step_wood', 33.0 + i * .36, -22, pan=(i % 3 - 1) * .3, seed=i)    # 5d queue
 fx('brush', 37.5, -17); fx('brush', 38.1, -15, seed=2); fx('brush', 38.7, -16, seed=3)    # 6a pen, crossing out

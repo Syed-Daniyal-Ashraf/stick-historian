@@ -57,6 +57,8 @@ function pegs(cx,cy,k=1){ let g=''; for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],
 /* the pale rectangle where the painting used to hang (cleaner, unfaded wall) */
 const patch=(cx,cy,k=1)=>rr(cx-95*k,cy-132*k,190*k,264*k,'#fffaea',{r:3,sw:0,op:1})+rr(cx-95*k,cy-132*k,190*k,264*k,'none',{r:3,stroke:'#bfa468',sw:Math.max(3,4*k),op:.85});
 
+/* a small brass name plate (our own design, no museum lettering or logo) */
+const plaque=(x,y,txt='MONA LISA')=>rr(x-150,y-30,300,62,'#e2c069',{r:6,stroke:PAL.goldD,sw:5})+ttl(txt,x,y+18,48,'#2a1c10',{fam:AN,wt:400,sw:0,shadow:false,ls:2});
 /* ---- gallery (the Salon Carre): wall, dado, parquet, framed pictures. patch=true leaves the empty spot at (540,690). */
 function frameArt(cx,cy,w,h,kind){
   let g=rr(cx-w/2-16,cy-h/2-16,w+32,h+32,PAL.gold,{r:4,stroke:PAL.goldD,sw:5})+rr(cx-w/2-3,cy-h/2-3,w+6,h+6,'#6b4a1c',{r:2,sw:0});
@@ -86,6 +88,7 @@ function gallery({patchOn=true,pegsOn=true,dx=0}={}){
   for(const [x,y,w,h,k] of ART) g+=frameArt(x,y,w,h,k);
   if(patchOn) g+=patch(540,690);
   if(pegsOn) g+=pegs(540,690);
+  g+=plaque(540,856);     // Stage D: the name plate under the spot, so the hook reads without sound (an empty patch alone is just a pale rectangle)
   return g;
 }
 /* wall clock: hours = time of day (0..24) */

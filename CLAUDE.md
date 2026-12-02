@@ -49,6 +49,8 @@ x4/   Stage B benchmark (2026-11-30): ic shot 3 with the POLISHED LOOK: act() ac
 x5/   Stage B test (2026-12-01): the don-film port (skeleton poses, lightning, ink burst, smoke, gouache plate). Not an episode; verify.js
       fails its subtitle and cadence checks by design (no captions, no CUT_EP); paint determinism passes across two browsers (x5/brief.md)
 x6/   Stage B test (2026-12-01): the STICK RIG (40_stick.js): the Roy Sullivan teaser's opening rebuilt, faces, punches, turns, planted walk/run (x6/brief.md)
+ml/   The Theft of the Mona Lisa (1911) - first full episode on the STICK RIG. FINISHED (Stage D 2026-12-02): final MP4 + cover + caption, waiting on
+      Farrukh's listening check (ml/brief.md section 14). Run ml/vo/fix_align.py after align.py (it fixes words align.py misplaces after names)
 px/ r2/ rc/               older stick-rig episodes with their own tool copies. Leave as they are.
 ```
 An episode folder holds only what is its own: `episode.json` (title, `out` html name, `file` mp4 name), `src/meta.js`
