@@ -24,7 +24,7 @@ Update this file in the same change as any engine change. Rules and history are 
 Environment: `TTS_DIR`, `ASSETS_DIR` (default `assets/`), `CHROMIUM_PATH`, `WORKERS` (export browsers, default 2), `FPS`, `W`.
 
 `verify.js` checks: (1) determinism, any frame renders the same whatever was drawn before; (2) reach, no hand or foot
-target more than 6 units beyond the limb; (3) subtitles inside x 65-1015 / y 270-1250 and every narrated word covered;
+target more than 6 units beyond the limb (toon() figures only; stick() figures are counted as `stickFigures` but their reach is NOT checked, so use contact sheets); (3) subtitles inside x 65-1015 / y 270-1250 and every narrated word covered;
 (4) `captions` (big mode only): FAIL on a chunk that breaks the rules (`ruleBreaks`) or can't fit at 104 px (`tooWide`), WARN `under025`;
 (5) `cadence`: the gaps between `film.CUTS`. Enforced only when the episode declares `CUT_EP`: FAIL on a gap over 3.4 s (4.5 s in
 `CUT_HOLD_EP` shots), WARN `gapsOver3` / `gapsUnder1`. Without `CUT_EP` it is printed for information. Also prints `renderMs` (building the frame's SVG; the paint pass is `paint.paintMs`).

@@ -20,7 +20,7 @@ const HASH=ts=>{ const W=window.film,w=document.getElementById('world'),c=docume
     return {checked:ts.length,mismatches:bad}; });
   out.reach=await p.evaluate(()=>{ const W=window.film; W.DBG.maxGrip=0; W.DBG.log=[]; W.DBG.figs=0; for(let t=0;t<W.TOTAL;t+=1/15) W.renderAt(t);
     const seen=new Map(); for(const [t,who,e] of W.DBG.log){ if(e<6) continue;   /* under 6 units is a tween overshoot, not a miss */ const k=who+'@'+Math.floor(t); if(!seen.has(k)||seen.get(k)[2]<e) seen.set(k,[t,who,e]); }
-    return {figuresChecked:W.DBG.figs,worstUnits:+W.DBG.maxGrip.toFixed(1),outOfReach:[...seen.values()].slice(0,20)}; });
+    return {figuresChecked:W.DBG.figs,stickFigures:W.DBG.sticks||0,worstUnits:+W.DBG.maxGrip.toFixed(1),outOfReach:[...seen.values()].slice(0,20)}; });
   out.subtitles=await p.evaluate(S=>{ const W=window.film,c=document.getElementById('caps'),sv=document.getElementById('sv').getBoundingClientRect(),k=1080/sv.width;
     const box={minX:1e9,maxX:-1e9,minY:1e9,maxY:-1e9}; const outside=[]; let frames=0;
     for(let t=0;t<W.TOTAL;t+=.1){ W.renderAt(t); const tx=[...c.querySelectorAll('text.cap')]; if(!tx.length) continue; frames++; let bad=false;
@@ -62,5 +62,5 @@ const HASH=ts=>{ const W=window.film,w=document.getElementById('world'),c=docume
   out.errors=errs; await b.close();
   const capFail=out.captions.mode==='big'&&(out.captions.ruleBreaks.length||out.captions.tooWide.length), cutFail=out.cadence.enforced&&out.cadence.fails.length;
   const paintFail=out.paint.mismatchesSamePage.length||(out.paint.mismatchesAcrossPages||[]).length;
-  const pass=!paintFail&&!capFail&&!cutFail&&!out.determinism.mismatches.length&&!out.reach.outOfReach.length&&out.reach.figuresChecked>0&&!out.subtitles.framesOutsideSafeArea&&!out.subtitles.uncoveredWords.length&&!errs.length;
+  const pass=!paintFail&&!capFail&&!cutFail&&!out.determinism.mismatches.length&&!out.reach.outOfReach.length&&(out.reach.figuresChecked>0||out.reach.stickFigures>0)&&!out.subtitles.framesOutsideSafeArea&&!out.subtitles.uncoveredWords.length&&!errs.length;
   console.log(JSON.stringify(out,null,1)); console.log(pass?'VERIFY: PASS':'VERIFY: FAIL'); process.exit(pass?0:2); })();

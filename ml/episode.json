@@ -1,6 +1,9 @@
 {
-  "title": "The Theft of the Mona Lisa (1911)",
+  "title": "Someone Stole the Mona Lisa and Nobody Noticed for a Day",
+  "sub": "THE STICK HISTORIAN",
+  "aria": "Animated short about Vincenzo Peruggia, who stole the Mona Lisa from the Louvre in 1911, was let out by a plumber who thought he worked there, hid it for two years, and was caught when he tried to sell it in Florence",
+  "foot": "Narration: AI voice (Kokoro, af_heart). Stick rig (engine/toon/40_stick.js). Fonts: Anton, Baloo 2, Kalam (OFL). Music and foley: made by code (numpy + engine/sfx), no samples.",
+  "vendor": ["three", "ne110"],
   "out": "ml",
-  "file": "The-Mona-Lisa-Theft",
-  "foot": ["Kokoro TTS voice af_heart (Apache-2.0)", "Fonts: Anton, Baloo 2, Kalam (OFL)"]
+  "file": "The-Mona-Lisa-Theft"
 }

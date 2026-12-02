@@ -125,4 +125,4 @@ const STICK=(()=>{
   const st={walk:1.07,run:2.49};
   return {draw,EXS,HATS,YAW,ribbon,stride:st,walkX:u=>u*st.walk,runX:u=>u*st.run};
 })();
-function stick(pose,o){ return STICK.draw(pose,o); }
+function stick(pose,o){ DBG.sticks=(DBG.sticks||0)+1; return STICK.draw(pose,o); }
