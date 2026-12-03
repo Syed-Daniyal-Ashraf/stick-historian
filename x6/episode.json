@@ -1,0 +1,8 @@
+{
+ "title": "TEST: stick rig (ink stick figures from the 3D skeleton)",
+ "sub": "THE STICK HISTORIAN",
+ "aria": "Engine test reel: ink stick figures drawn from a 3D skeleton, with faces, hats, planted walks and runs, lightning and a painted plate",
+ "foot": "Engine test, not an episode. Stick rig built on the skeleton ported from github.com/ChetasLua/don-film (author's permission). Narration track borrowed from x4 only so the page builds.",
+ "out": "x6-stick-rig-test",
+ "file": "TEST-stick-rig"
+}

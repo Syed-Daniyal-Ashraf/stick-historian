@@ -5,9 +5,14 @@ import pathlib,json,base64,sys
 E=pathlib.Path(__file__).parent; ep=pathlib.Path(sys.argv[1]).resolve()
 cfg=json.loads((ep/'episode.json').read_text())
 src=lambda f:(ep/'src'/f).read_text().rstrip('\n')
+def plates():
+    """EP/plates/*.jpg (gouache plates from engine/tools/gouache.py) -> const PLATE_SRC={name:dataURI}; nothing when there are none"""
+    fs=sorted((ep/'plates').glob('*.jpg')) if (ep/'plates').is_dir() else []
+    if not fs: return ''
+    return 'const PLATE_SRC={'+','.join(json.dumps(f.stem)+":'data:image/jpeg;base64,"+base64.b64encode(f.read_bytes()).decode()+"'" for f in fs)+'};\n'
 s=(E/'template.html').read_text()
 fill={'TITLE':cfg['title'],'SUB':cfg['sub'],'ARIA':cfg['aria'],'FOOT':cfg['foot'],'DEFS':src('defs.html'),'META':src('meta.js'),'COS':src('cos.js'),
-      'LIB':(E/'lib.js').read_text().rstrip('\n'),'SCENES':src('scenes.js'),'SFX':src('sfx.js'),'COVER':src('cover.js')}
+      'LIB':(E/'lib.js').read_text().rstrip('\n'),'SCENES':plates()+src('scenes.js'),'SFX':src('sfx.js'),'COVER':src('cover.js')}
 for k,v in fill.items(): s=s.replace('{{'+k+'}}',v)
 assert '{{' not in s.split('<script>')[0] and '{{LIB}}' not in s, 'unfilled placeholder'
 (ep/'app.html').write_text(s)

@@ -1,0 +1,12 @@
+{
+  "title": "Someone Stole the Mona Lisa and Nobody Noticed for a Day",
+  "sub": "THE STICK HISTORIAN",
+  "aria": "Animated short about Vincenzo Peruggia, who stole the Mona Lisa from the Louvre in 1911, was let out by a plumber who thought he worked there, hid it for two years, and was caught when he tried to sell it in Florence",
+  "foot": "Narration: AI voice (Kokoro, af_heart). Stick rig (engine/toon/40_stick.js). Fonts: Anton, Baloo 2, Kalam (OFL). Music and foley: made by code (numpy + engine/sfx), no samples. Painting: Leonardo da Vinci, Mona Lisa (c. 1503-1519), public domain; faithful photo of it supplied by Farrukh (ml/plates/monalisa.jpg; public domain as a reproduction of 2-D public-domain art).",
+  "vendor": [
+    "three",
+    "ne110"
+  ],
+  "out": "ml",
+  "file": "The-Mona-Lisa-Theft"
+}

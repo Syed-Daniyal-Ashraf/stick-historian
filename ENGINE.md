@@ -17,16 +17,19 @@ Update this file in the same change as any engine change. Rules and history are 
 | Final | `node engine/tools/export.js EP && bash engine/tools/mix.sh EP` | `<file>.mp4` in the root, 1080x1920, 30 fps, -14 LUFS; `EP/out/render_time.json` |
 | Cover | `node engine/tools/cover.js EP` | `<file>-Cover-4K.png` (frame at `COVER_T`) |
 | Regression | `node engine/compare.js old.html new.html` | pixel-compares 24 frames of two builds |
+| Still | `node engine/tools/still.js EP t out.png` | one clean 1080x1920 frame (no labels), e.g. a guide for a plate |
+| Plate | `python3 engine/tools/gouache.py guide.png EP/plates/NAME.jpg [--regions 9] [--flow auto\|0.2] [--sizes 28,13,6]` | gouache repaint of the guide; embedded by `make.sh`, drawn with `PNT.plate(ctx,'NAME')` |
+| Synth SFX | `python3 engine/tools/synth_sfx.py list` / `one NAME out.wav '{"seed":2}'` | the ~215 code-made effects; in `sound.py` use `S(name,**opts)` (below) |
 
 Environment: `TTS_DIR`, `ASSETS_DIR` (default `assets/`), `CHROMIUM_PATH`, `WORKERS` (export browsers, default 2), `FPS`, `W`.
 
 `verify.js` checks: (1) determinism, any frame renders the same whatever was drawn before; (2) reach, no hand or foot
-target more than 6 units beyond the limb; (3) subtitles inside x 65-1015 / y 270-1250 and every narrated word covered;
+target more than 6 units beyond the limb (toon() figures only; stick() figures are counted as `stickFigures` but their reach is NOT checked, so use contact sheets); (3) subtitles inside x 65-1015 / y 270-1250 and every narrated word covered;
 (4) `captions` (big mode only): FAIL on a chunk that breaks the rules (`ruleBreaks`) or can't fit at 104 px (`tooWide`), WARN `under025`;
 (5) `cadence`: the gaps between `film.CUTS`. Enforced only when the episode declares `CUT_EP`: FAIL on a gap over 3.4 s (4.5 s in
 `CUT_HOLD_EP` shots), WARN `gapsOver3` / `gapsUnder1`. Without `CUT_EP` it is printed for information. Also prints `renderMs` (building the frame's SVG; the paint pass is `paint.paintMs`).
 (6) **paint**: 60 frames hashed (canvas pixels + SVG markup, FNV-1a) must match in a scrambled order on the same page and on a
-second, freshly started browser (the export uses parallel browsers); hashes go to `EP/out/paint_hashes.json` and the next run
+second, freshly started browser (the export uses parallel browsers; a cleared canvas hashes like an unallocated one, 2026-12-01); hashes go to `EP/out/paint_hashes.json` and the next run
 reports `changedSinceLastRun` (not a failure). Episodes that paint also get `paintMs {median,p95}` (paint pass alone, 120 frames)
 and `bakeMs` (texture baking). Episodes that don't paint skip the canvas part at no cost.
 It does not check labels, faces or props against the safe area: look at a `SAFE=1` sheet for those.
@@ -43,7 +46,9 @@ mo and tn pass, yo fails on two holds of 2.1 and 2.5 s.
 `align.py` aligns each narrated line on its own (pocketsphinx, offline) and replaces the estimated word times; line starts
 (`v0`) are kept, so shot lengths and the score don't move. Words it can't place keep the estimate shifted by their nearest
 measured neighbour, and each word gets `src` `m` (measured) or `e`. Re-running it re-measures from `timing_est.json`,
-so it's repeatable; running `timeline.py` again starts a fresh estimate. On yo the estimate was off by a median 82 ms,
+so it's repeatable; running `timeline.py` again starts a fresh estimate.
+Known failure (ml, 2026-12-02): after a word it can't place (foreign names), the NEXT measured words can land far too early ("who" 0.7 s
+before the comma pause), so a caption card flashes for 0.04 s. Check `verify.js` `under025` for names; ml fixes it per word in `ml/vo/fix_align.py` (read off the pauses). On yo the estimate was off by a median 82 ms,
 up to 334 ms; against silence-gap onsets the measured times were within a median 3 ms (estimate 4 ms) and a mean 14 ms
 (estimate 35 ms). English only.
 It also does not judge whether a cut changes the picture: put frames 0.1 s before and after every cut on a contact sheet.
@@ -83,6 +88,63 @@ mo, lb, yo and tn render pixel-identical (compare.js, 24 frames each, 2026-11-23
   deck ~7, sky ~4.5, wood ~4.5 (3 rects), clouds ~2, glow ~1 ms. Export of a 20 s run of the shot: 0.73 s/frame/worker against yo's
   0.491 (1.49x, budget 1.5x). Frame capture is about the same as yo (median 388 vs 377 ms); the extra time is x264 encoding the
   textured picture at `-preset slow -crf 14`. If a full painted episode goes over budget, try `-preset medium` for it before cutting painters.
+
+## Ported from don-film (2026-12-01, Stage B; github.com/ChetasLua/don-film, author's permission, THIRD_PARTY.md)
+All opt-in: nothing changes for an episode that doesn't call them (mo and x4 render pixel-identical, compare.js 24/24, 2026-12-01). Test reel: `x5/`.
+
+**40_stick.js: the STICK RIG (DECIDED 2026-12-01, Farrukh: new episodes use this, not the toon rig).** Ink stick figures drawn straight from the
+24_skel.js skeleton: brush-tapered limbs that keep their length, a solid ink head (default proportion `heads:5.2`) with a face that acts, no line boil.
+`stick(pose,{x,y,s,dir,expr,look,blink,hat,acc,ink,paper,w,halo,heads,z})` -> SVG; pose = any SKEL pose (`SKEL.walk(u)`, `SKEL.seq(...)`, a library name).
+- `x,y` ground point under the pelvis; `s` px per metre (240 = ~420 px tall incl. head); `z` lift in metres (jumps).
+- `dir` 'right' 'left' 'front' 'back' 'qr' 'ql' or any yaw (radians): the figure is 3-D, so turns, three-quarter and back views all work; parts are drawn far to near.
+- `expr` neutral happy shock angry sad smug tired determined scream (eyes, brows and mouth in paper colour on the ink head); `look [x,y]`, `blink 0..1`.
+  Features show by their own surface normal, so a profile keeps its near eye, brow and mouth.
+- `hat` campaign top bowler boater crown cap (or `{kind,col,band}`); `acc` {tie, bowtie, skirt, scarf: colours; glasses:1, bun:1; beard, mus: colours}.
+- `halo:{col,a,r}` back-light rim (SVG filter) so a dark figure reads on a dark painted plate; `w` line weight multiplier.
+- Planted feet: `x = x0 + dirSign*STICK.walkX(u)*s` with `SKEL.walk(u)`, `STICK.runX(u)*s` with `SKEL.sprint(u)` (strides measured: walk 1.07 m, run 2.49 m).
+  Real sprint speed crosses the frame in under a second at s=240: use ~1.2-1.4 strides/s for a readable run.
+- Use `finish(g,t,{boil:0,...})` in stick shots: line boil makes the figures shimmer. Test reel: `x6/` (x6/brief.md).
+
+**24_skel.js: 3-D skeleton driving the toon rig.** `skelToon(pose,extra)` -> a `full()` pose for `toon()` (lean, tilt, hx, hy, hF, hB, fF, fB,
+handF, handB; `extra` adds expr, look, cos...). `pose` = a library name or a skeleton pose:
+- Library (`SKEL.names()`): stand contra pockets headhands guard guard_high punch_wind punch_hit punch_follow uppercut backfist palm kick_wind kick
+  dive_punch block_back duck lunge_low leap land slide kneel knees sit stagger thrown cast float hammer_up clap hulk vault push_off, run_* walk_*.
+- `SKEL.sprint(u)` / `SKEL.walk(u)`: cycles, u in strides (1 = two steps); sprint has a real flight phase. Move x yourself (about 620 units/s at u*1.55 for scale 1).
+- `SKEL.seq(u,[[t,pose,ease],...])`: held / eased keys; ease is how a key is LEFT: `hold lin io out snap in`. `SKEL.idle(pose,t,amt,seed)`: breath and weight.
+- `SKEL.P('kneel',{hed:[30,0,0]})` variant; `SKEL.mix(a,b,k)`, `SKEL.add(p,{root:[0,0,.05]})`, `SKEL.mirror(p)`.
+- Pose fields (degrees / metres / fractions of height): `root` pelvis offset (right, fwd, up), `pel wst cst nck hed` (pitch fwd+, roll, yaw),
+  `hL hR` hand target from the shoulder in arm lengths (out, fwd, up), `fL fR` ankle (out, fwd, up), `eL eR kL kR` elbow / knee poles, `gL gR` grip.
+- The rig is seen from its right side when it faces +x, so the skeleton's RIGHT limbs become the rig's front (F) limbs. Limb lengths are rescaled to
+  the rig's (arms x205, legs x140 units per metre); feet never go below the ground line. Wrap with `act()`/`tween()` as usual; reach is checked by verify.js.
+- One view only (the rig's three-quarter side); yaw in the skeleton changes the reach, not the drawing.
+
+**35_fx.js: drawn effects (SVG).** `FX.strike(x,y,age,{seed,w,from})` lightning to a point (grows in 2 frames, burns ~0.28 s, breaks into shards);
+`FX.flash(age,{a})` the sky lighting up, ONE per strike, strikes >= 0.4 s apart (WCAG rule in CLAUDE.md); `FX.bolt(p0,p1,{t,frag,kids,rim,core})`
+the drawing; `FX.inkBurst(x,y,r,t,{seed,col})` thrown ink, r ~1550 at t ~.7 covers the frame (transition); `FX.smoke(x,y,age,size,{seed,life,rise,drift,pal})`
+one drawn billow, `pal` = `FX.SMOKE | FX.DUST | FX.LIGHT`; `FX.puff(x,y,r,seed,rot)` one scalloped lobe (points). Cost: a strike ~1 ms, a billow ~1 ms.
+
+**Painted plates.** `engine/tools/gouache.py` repaints a guide picture with real gouache strokes (numba brush, ~4 s per 1080x1920, ~20 s the first
+time while numba compiles). Workflow: draw the background in flat colours (a GUIDE() shot, see x5/src/shots.js), `still.js` it, run gouache.py into
+`EP/plates/NAME.jpg` (commit the JPEG), rebuild. `build_episode.py` embeds every `EP/plates/*.jpg` as `PLATE_SRC`; plates decode before any tool
+screenshots (they join `window.__fontsReady`). Draw with `paint(ctx=>PNT.plate(ctx,'NAME',{c,par:.35}))` (screen space, cover-fit, parallax against
+camera c) or `camCtx(ctx,c); PNT.plate(ctx,'NAME',{x,y,w,h})` (world units). `--regions N` keeps strokes inside N colour regions so ridgelines and
+roofs stay crisp; `--flow 0.2` lays strokes at one angle (skies), `auto` follows the picture. ~235 KB per plate in the page.
+
+**Synth sound effects (engine/sfx/, Node, no samples).** ~215 effects made by code: weather (`thunder` `bolt` `rain` `wind` `gust`), sea and ship,
+fire (`whoomp` `ember` `fizzle`), crowds (`crowd` `crowd_cheer` `tavern` `babble`), foley (`step_*` `door_creak` `page` `book_shut` `cloth` `knock`),
+cartoon (`boing` `slide_down` `slide_up` `poof` `boop` `eye_pop` `jaw` `steam` `ting` `gulp` `squeak` `twinkle` `slap`), paper and ink (`brush`
+`brush_dot` `ink_slam` `paper_rip` `card` `paper_hush`). `synth_sfx.py list` prints all with a one-line description; some names are don-film's own
+(`don`, `rubber_*`, `hat_*`, `roar_dragon`) and are just sounds. In `vo/sound.py`:
+```python
+import sys; sys.path.insert(0, '../engine/tools'); from synth_sfx import S, prefetch
+x, sync = S('bolt', seed=2); fx(x, W(3, 'struck') - sync, .5)      # mono 48 kHz; `sync` puts the hit on the word
+```
+Options: `seed` (variation), `size`, `v` (variant: e.g. thunder 0 far / 1 near, rain 0 sea / 1 wood / 2 heavy), `dur` (beds); `stereo=True` for (n,2).
+Each effect is levelled to about -18 LUFS (loudest 100 ms), peak <= -1.5 dBFS. Renders are cached in `assets/sfx_cache/` (gitignored); `prefetch([...])`
+renders a whole cue list in one Node run (~0.1-0.5 s per effect).
+Use them to FILL GAPS, not to replace recordings: CLAUDE.md's results log credits lb's first shares partly to "real CC0 audio replaced
+synthesized sound". Kenney / VSCO recordings stay first choice; reach for a synth effect where they have nothing (thunder, lightning, rain,
+wind, sea, fire, crowds, cartoon accents, ink and paper) and listen to it in the mix before keeping it. Not listened to by Claude.
 
 ## Toon kit (engine/toon)
 **15_paint.js**: see "Painted layer" above.

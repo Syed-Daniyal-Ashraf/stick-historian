@@ -10,7 +10,8 @@ const {episode,open,SAFE}=require('./common'); const fs=require('fs'); const pat
 /* hash of the finished frame at t: painted canvas pixels + world SVG + captions (FNV-1a) */
 const HASH=ts=>{ const W=window.film,w=document.getElementById('world'),c=document.getElementById('caps'),cv=document.getElementById('paint');
   const fnv=(h,v)=>Math.imul(h^v,16777619)>>>0; let painted=0;
-  return {hashes:ts.map(t=>{ W.renderAt(t); let h=2166136261; if(cv.width){ painted++; const d=new Uint32Array(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data.buffer); for(let i=0;i<d.length;i++) h=fnv(h,d[i]); }
+  return {hashes:ts.map(t=>{ W.renderAt(t); let h=2166136261; if(cv.width){ const d=new Uint32Array(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data.buffer); let any=0; for(let i=0;i<d.length;i++) any|=d[i];
+      if(any){ painted++; for(let i=0;i<d.length;i++) h=fnv(h,d[i]); } }   /* a cleared canvas hashes like an unallocated one (fresh page vs. a page that painted earlier) */
     const s=w.innerHTML+c.innerHTML; for(let i=0;i<s.length;i++) h=fnv(h,s.charCodeAt(i)); return h.toString(16).padStart(8,'0'); }),painted}; };
 (async()=>{ const ep=episode(process.argv[2]); const {b,p,errs}=await open(ep.html); const out={};
   out.determinism=await p.evaluate(()=>{ const W=window.film,w=document.getElementById('world'),c=document.getElementById('caps');
@@ -19,7 +20,7 @@ const HASH=ts=>{ const W=window.film,w=document.getElementById('world'),c=docume
     return {checked:ts.length,mismatches:bad}; });
   out.reach=await p.evaluate(()=>{ const W=window.film; W.DBG.maxGrip=0; W.DBG.log=[]; W.DBG.figs=0; for(let t=0;t<W.TOTAL;t+=1/15) W.renderAt(t);
     const seen=new Map(); for(const [t,who,e] of W.DBG.log){ if(e<6) continue;   /* under 6 units is a tween overshoot, not a miss */ const k=who+'@'+Math.floor(t); if(!seen.has(k)||seen.get(k)[2]<e) seen.set(k,[t,who,e]); }
-    return {figuresChecked:W.DBG.figs,worstUnits:+W.DBG.maxGrip.toFixed(1),outOfReach:[...seen.values()].slice(0,20)}; });
+    return {figuresChecked:W.DBG.figs,stickFigures:W.DBG.sticks||0,worstUnits:+W.DBG.maxGrip.toFixed(1),outOfReach:[...seen.values()].slice(0,20)}; });
   out.subtitles=await p.evaluate(S=>{ const W=window.film,c=document.getElementById('caps'),sv=document.getElementById('sv').getBoundingClientRect(),k=1080/sv.width;
     const box={minX:1e9,maxX:-1e9,minY:1e9,maxY:-1e9}; const outside=[]; let frames=0;
     for(let t=0;t<W.TOTAL;t+=.1){ W.renderAt(t); const tx=[...c.querySelectorAll('text.cap')]; if(!tx.length) continue; frames++; let bad=false;
@@ -61,5 +62,5 @@ const HASH=ts=>{ const W=window.film,w=document.getElementById('world'),c=docume
   out.errors=errs; await b.close();
   const capFail=out.captions.mode==='big'&&(out.captions.ruleBreaks.length||out.captions.tooWide.length), cutFail=out.cadence.enforced&&out.cadence.fails.length;
   const paintFail=out.paint.mismatchesSamePage.length||(out.paint.mismatchesAcrossPages||[]).length;
-  const pass=!paintFail&&!capFail&&!cutFail&&!out.determinism.mismatches.length&&!out.reach.outOfReach.length&&out.reach.figuresChecked>0&&!out.subtitles.framesOutsideSafeArea&&!out.subtitles.uncoveredWords.length&&!errs.length;
+  const pass=!paintFail&&!capFail&&!cutFail&&!out.determinism.mismatches.length&&!out.reach.outOfReach.length&&(out.reach.figuresChecked>0||out.reach.stickFigures>0)&&!out.subtitles.framesOutsideSafeArea&&!out.subtitles.uncoveredWords.length&&!errs.length;
   console.log(JSON.stringify(out,null,1)); console.log(pass?'VERIFY: PASS':'VERIFY: FAIL'); process.exit(pass?0:2); })();
