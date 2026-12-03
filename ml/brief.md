@@ -200,3 +200,22 @@ who first assumed the photographers had it; Apollinaire was jailed about a week 
 (`ml/plates/` -> `PLATE_SRC.monalisa` -> one `<image id="mlArt">` in the page defs, waited on with the fonts) and each panel `<use>`s it, so frames
 stay small. Why it is better: viewers recognise it at once at phone size, so the hook, the rehang and the closing close-up land harder; the stick-lady
 read only as "a portrait". Gates rerun: `verify.js` PASS (paint and SVG identical across 2 browsers), draft `motion.js` PASS (same 2 WARNs), final re-exported.
+
+**i. Two platform versions (2026-12-03, Farrukh's call):** YouTube Shorts gets the REAL painting, Instagram gets the drawn stick-lady (the version before 14h).
+Same code, sound, captions and cover; `bash ml/variants.sh [youtube|instagram|both]` renders `The-Mona-Lisa-Theft-YouTube.mp4` / `-Instagram.mp4`
+(the Instagram run builds without `ml/plates/monalisa.jpg` and puts it back afterwards). One project, not two repositories: a second repo would copy the whole
+engine and drift. Note for the results log: the two posts can't tell us which painting works better, because the platform and audience differ too.
+Instagram caption + pinned comment: 14g (unchanged).
+**YouTube title:** Someone Stole the Mona Lisa and Nobody Noticed for a Day #Shorts
+**YouTube description:**
+The Mona Lisa was stolen by a man in a white smock, and nobody noticed for over a day. He only got out because a plumber thought he worked there. Which part is hardest to believe?
+
+Sources:
+Smithsonian Magazine, "Stolen: How the Mona Lisa Became the World's Most Famous Painting": https://www.smithsonianmag.com/arts-culture/stolen-how-the-mona-lisa-became-the-worlds-most-famous-painting-16406234/
+History.com, "The Heist That Made the Mona Lisa Famous": https://www.history.com/articles/the-heist-that-made-the-mona-lisa-famous
+
+Accounts differ on some details: whether he hid overnight or walked in that morning; whether he carried the panel under his smock (many accounts say so; he left the frame and glass in the stairwell); whether he acted alone; whether he still worked at the Louvre (he had installed glass cases there, through a contractor); Apollinaire was jailed about a week over statuettes stolen by a former secretary, and Picasso was questioned, both cleared; the arrest date (Dec 11 or 12, 1913); time served (about seven months; some say eight); and his motive (patriotism, or a reward). "100,000+ in 2 days" is the crowd when she was rehung in January 1914 (History.com says at least 120,000).
+
+Painting: Leonardo da Vinci, Mona Lisa, public domain. Animation, narration (AI voice) and music made in code by The Stick Historian.
+
+#history #monalisa #louvre #arthistory #shorts
