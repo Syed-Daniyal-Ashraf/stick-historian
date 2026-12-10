@@ -2,7 +2,7 @@
   "title": "Play-Doh Started Out as Wallpaper Cleaner",
   "sub": "THE STICK HISTORIAN",
   "aria": "Animated short about Play-Doh, which began as Kutol's wallpaper cleaner for coal soot and became a toy after nursery school teacher Kay Zufall used it with her class and named it",
-  "foot": "Narration: AI voice (Kokoro, af_heart). Stick rig (engine/toon/40_stick.js). Fonts: Anton, Baloo 2, Kalam (OFL). Music and foley: to be decided in Stage C (code-made or CC0 only).",
+  "foot": "Narration: AI voice (Kokoro, af_heart). Stick rig (engine/toon/40_stick.js). Fonts: Anton, Baloo 2, Kalam (OFL). Music and foley: made by code (numpy + engine/sfx synthesis), no samples.",
   "out": "pd",
   "file": "Play-Doh-Wallpaper-Cleaner"
 }
