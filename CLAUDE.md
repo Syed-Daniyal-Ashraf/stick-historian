@@ -51,6 +51,8 @@ x5/   Stage B test (2026-12-01): the don-film port (skeleton poses, lightning, i
 x6/   Stage B test (2026-12-01): the STICK RIG (40_stick.js): the Roy Sullivan teaser's opening rebuilt, faces, punches, turns, planted walk/run (x6/brief.md)
 ml/   The Theft of the Mona Lisa (1911) - first full episode on the STICK RIG. FINISHED (Stage D 2026-12-02): final MP4 + cover + caption, waiting on
       Farrukh's listening check (ml/brief.md section 14). Run ml/vo/fix_align.py after align.py (it fixes words align.py misplaces after names)
+pd/   Play-Doh started out as wallpaper cleaner (Kutol, Kay Zufall; 1933-2018). Stage A done 2026-12-10: narration locked (53.33 s, aligned 136/136,
+      BPM 108), storyboard, sources and fact review in pd/brief.md; next: Stage C build (pd/brief.md section 11), stick rig, ml's look
 px/ r2/ rc/               older stick-rig episodes with their own tool copies. Leave as they are.
 ```
 An episode folder holds only what is its own: `episode.json` (title, `out` html name, `file` mp4 name), `src/meta.js`
