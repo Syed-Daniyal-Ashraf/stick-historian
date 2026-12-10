@@ -1,7 +1,7 @@
 # pd: Play-Doh Started Out as Wallpaper Cleaner (1933-2018) - production brief
 
-Stage A done 2026-12-10 (Opus 5.5, high effort): research, narration, voice (measured), storyboard, sources. Next: Stage C build (section 11).
-Nothing built yet in `src/`; only `vo/gen.py`, `vo/timeline.py`, `vo/timing.json` (aligned), `vo/voice.mp3` and `episode.json` exist.
+Stage A done 2026-12-10 (Opus 5.5, high effort): research, narration, voice (measured), storyboard, sources. Stage C done 2026-12-10 (section 13).
+**Stage D done 2026-12-10 (section 14): final MP4, 4K cover and caption delivered; waiting on Farrukh's listening check (14e). Nothing published.**
 
 ## 0. Share line
 **Play-Doh started out as a cleaner for scrubbing coal soot off wallpaper, and it only became a toy because a nursery school teacher used it for her class's holiday decorations, then talked the family out of calling it "Rainbow Modeling Compound".**
@@ -218,3 +218,51 @@ Stage D runs the review again on the finished frames (CLAUDE.md quality gate).
 **Not done / not checkable here:** Stage D review pass with a fresh agent, `hear.py` on the mix, the final MP4 and the 4K cover, any listening. The Reels safe-area numbers were checked by `verify.js` only (subtitle inside x 65-1015 / y 270-1250), and by eye on the SAFE=1 sheets for labels and faces.
 **Environment notes:** `scripts/setup.sh` stops at `npx playwright install chromium` here (the download host is blocked, HTTP 403), so I set `CHROMIUM_PATH=/usr/bin/google-chrome` and ran its VSCO and Kenney steps by hand. The Kokoro model (`assets/tts`, not needed, the voice is locked) and the Whisper model (`assets/asr`, needed for `hear.py`) were NOT installed; Stage D may have to fetch Whisper some other way or report that `hear.py` could not run. `package-lock.json` (made by `npm install`) was not committed.
 **Listen for (Farrukh), unchanged from section 6:** "Zufall" (ZOO-fall), "McVicker", "Kroger", the beat of silence before "Catchy.", and that the music never fights the voice.
+
+## 14. Stage D results (2026-12-10, Opus 5.5; review, fixes, final export. Nothing published)
+**a. Picture fixes (`src/shots.js`, `src/props.js`; voice, wording, shot starts and `CUT_EP` untouched).** Root cause of most of the "floating" props: `aim()` stops short when a
+target is out of reach and `verify.js` does not check stick reach, but props were drawn at the TARGET. New `heldAt(pose,o,sd,r,k)` in `props.js` draws a held prop at the solved
+hand (pushed along the forearm). A scratch check (wraps `aim()` in a debug build, renders every 0.05 s, lists target-vs-hand misses) went from 9 runs up to 232 px to 1 run (below).
+In three-quarter view (`qr`) the horizontal reach is only ~70% of the arm, and a figure turned to the camera cannot move its hand sideways (`aim()` holds `out` fixed): stand figures close.
+1. 1a hook: ball in the hand, the clean stripe ends at the ball; the tin is bigger (k 1.45 -> 2.0, label ~31 px) on a bigger stool; stove pushed right so it doesn't touch the tin. 1b: she stands
+   closer, every point of the sweep is reachable, she holds the ball at chest height to look at it, turns only part-way to camera; ball in the hand (Stage C fix-list 1).
+2. 2a CINCINNATI tag left of the chimney. 2b the ledger is drawn behind the desk (it covered "CASES"). 2c shelf sign raised off Cleo's head.
+3. 3c wipes start at y 470 (430 was out of reach); ball in the hand. 4a ball held at chest, lowered to the hip (the level arm at head height read as a long nose). 4b the line opens at its peak, so it falls on "plummeted"; board lowered clear of the tag.
+4. 5a "ABC" moved down the board (the tag covered it). 5b Kay reads with the paper at chest height (it covered her face); cloud moved inside the right margin, icons bigger.
+   5c closer (z 1.3 -> 1.38), the table raised so the kids' hands reach the dough, two kids hop on "loved", tree inside the frame (fix-list 5). 5e a head-width between Kay and Joe; she offers the star at chest height; tags higher.
+5. 6a Noah clear of the vat pipe, tin stops inside the frame, the peeled label 1.9x and it flies up over the belt. **6b rebuilt (fix-list 2):** a blank can (the review caught a PLAY-DOH can on screen
+   before the name was suggested); Joe unrolls the long "KUTOL'S RAINBOW / MODELING COMPOUND" banner from a roll in his hand to the can, it wraps the can twice and the rest spills off the desk and
+   out of the frame across the floor; Noah's proud face turns to shock; slow push (removes a 1.5 s still). 6d Bob's hand writes on the paper; Kay's hand is on the can, rips the long label off toward herself and slaps on PLAY-DOH; no loose paper balls on the floor.
+6. 7a 1956 tag clear of the pyramid. 7b push in on the TV (host and dough read), tag beside the TV. 7c no green can (red, yellow, blue only, per the sources). 7d no cash (unsourced): the buyer slides back
+   a contract that gets signed; the boardroom "1965" sign is gone; "$3,000,000" sits between the heads under the tag (fix-list 4).
+7. 8a tower moved right, tag left of it (fix-list 5), kid larger, sky clouds without thought-bubble dots. 8b/8c the can is held below the nose, face visible; the (R) stamp lands beside the kid.
+   8d the kid stands at the shelf, carries the ball in the hand and sets it beside a bigger tin; framing pushed in (fix-list 3). Living room: stray ledge and red cushion removed (fix-list 6).
+**b. Sound:** "Kay" (34.55 s) was masked in the mix (hear.py on the mix dropped it; clear on the voice track): the music came back on the 34.44 beat and a pen scratch sat at 34.6. The "Catchy." silence now runs 33.5-34.95
+(music back on the 35.0 beat), the scratches start at 35.05. Nothing else in the score changed. Section levels (music before ducking) as in section 13.
+**c. Gates (final build):** `verify.js pd` PASS (determinism 60/60, captions WARN only: short cards "her" 0.09 s at 27.41, "Their" 0.12, "It had" 0.18 and a few 0.21-0.24: the engine chunker limit from ml 14f;
+cadence 28 cuts, longest gap 2.87 s). Draft + `motion.js pd` PASS (median motion 18.1; WARN stills, all held on purpose: thought cloud 22.3-23.9, Joe in the doorway 28.3-29.4, $ reveal 44.5-45.5; WARN pop 2.73 s
+= the ball lifting fast from the end of the 1b sweep, continuous on a 0.033 s strip). Remaining reach miss: 1b 3.15-3.3 s (turning to camera, up to 92 px from the target); the ball is drawn at the hand, so nothing floats.
+`hear.py`: Whisper small.en installed from GitHub releases this time (setup.sh's curl works here). Voice track: the same 4 DIFFs as Stage A ("Play-Doh started" -> "Playdough start", "Kay Zufall" -> "Keizufal", "McVicker" -> "McVicar",
+"three million dollars" written "$3 million"). Final mix: 3 DIFFs (Zufall, McVicker, $3 million); no word masked, no extra word.
+**d. Independent review (fresh Sonnet agent, SAFE=1 sheets of every sub-shot + script + on-screen text, no conclusions, own searches; report in the session, summary below):** every narrated line SUPPORTED or SUPPORTED WITH CAVEAT, none wrong.
+Acted on: the PLAY-DOH can in 6b before the name; the green can; the cash; every frame item (hook tin, floating balls, faces behind props, text collisions, margin crops, small TV host, 4b timing, 5c, 5e, 6a, 6d dots, 2a, 2c, 7a, 8a, 8c).
+Not acted on, deliberately: "drop the housewife's bun, it implies a woman made the cleaner" (she is the customer using it, in an apron, in 1a/3c/4a; Noah, in a lab coat, makes it in 2c/3/6);
+"open with a Play-Doh can next to the tin" (the hook stays as briefed in section 5: soot wall, clean stripe, WALLPAPER CLEANER tin, BEFORE IT WAS PLAY-DOH tag; the tin was enlarged instead and the frame reads in greyscale);
+"give the top-down arms cuffs" and "drop the FLOUR/SALT labels" (the labels pop on the spoken words, as briefed); caption sizes varying (the engine shrinks long chunks to fit).
+Caveats carried into the pinned comment: 15,000 cases and $3 million come from secondary sources; 3 billion cans is Hasbro's figure via Fortune (2016); 1954 vs 1955; children's TV promotion was from 1957.
+**e. Final:** `Play-Doh-Wallpaper-Cleaner.mp4` (1080x1920, 30 fps, 53.33 s, 23.0 MB, MBLUR=auto (2.1 renders per frame), -14.0 LUFS integrated, peak -2.9 dBFS; render 0.39 s/frame/worker, 5.2 min on 2 workers;
+per shot -13.7 to -14.1 LUFS) and `Play-Doh-Wallpaper-Cleaner-Cover-4K.png` (2160x3840, t=1.2 s; checked in greyscale). Both in the project root (gitignored, like every final).
+**f. Listening list for Farrukh (Claude cannot hear):** (1) "Kay Zufall" at 20.5 s: ZOO-fall, and "Kay" clearly separate (heard "Keizufal"). (2) "McVicker" at 28.3 s (heard "McVicar"). (3) "Kroger" at 6.9 s.
+(4) "Play-Doh started" at 0.2 s: the -ed should be audible (heard "start" on the voice track; fine on the mix). (5) "three million dollars" at 43.3-44.5 s: "dollars" said fully. (6) the silence before and after "Catchy." (33.5-34.95 s)
+and that "Kay and her husband" (34.55 s) is clear now that the music returns at 35.0. (7) the music never fighting the voice, especially the brass under "Rainbow Modeling Compound" (31.9-33.5 s) and the jingle in shot 7 (loudest section, -26.2 LUFS before ducking).
+**g. For a later Stage B (engine, not this episode):** `verify.js` should check stick reach the way the scratch check did (wrap `aim()`, compare target and solved hand), and `aim()` should solve `out` as well for front views.
+**h. Caption (final):**
+Play-Doh started out as a cleaner for scrubbing coal soot off wallpaper. A nursery school teacher found a new use for it, and saved it from being called Rainbow Modeling Compound. 🎨 What did you make with it first?
+#history #playdoh #toys #animation #didyouknow
+**Pinned comment (final):**
+Sources: The Strong National Museum of Play ("The History of Play-Doh: Good Clean Fun"), Smithsonian Magazine ("The Accidental Invention of Play-Doh", 2019), Fortune (Feb 2016, 3 billion cans), Hasbro's press release on the scent trademark (May 2018),
+Tim Walsh, Timeless Toys (2005), and Wikipedia's Play-Doh citations (NJ.com 2014, Ohio History Central).
+Accounts differ on some details: whether Kay Zufall found it in 1954 or 1955; whether Kroger asked Kutol for a cleaner or Cleo McVicker offered one; who founded Rainbow Crafts (Joe McVicker, his uncle Noah, and Bill Rhodenbaugh are all named);
+and whether she read about Christmas ornaments or holiday decorations in general. The 15,000-case Kroger order and the $3 million price come from secondary sources (Today I Found Out, Walsh). The sale was Rainbow Crafts to General Mills in 1965.
+The children's TV promotion (Captain Kangaroo, Ding Dong School, Romper Room) began in 1957. The scent trademark was registered on 15 May 2018. Play-Doh is a Hasbro trademark; this video is not affiliated with Hasbro.
+

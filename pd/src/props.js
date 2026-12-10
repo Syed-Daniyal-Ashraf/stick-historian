@@ -44,13 +44,16 @@ function aim(base,o,sd,tx,ty,{out=.12,it=8}={}){ const key='h'+sd; let f=.5,u=.3
     const ex=tx-a[0], ey=ty-a[1], det=A*D-B*C; if(Math.abs(det)<1e-3) break;
     f+=clamp((D*ex-B*ey)/det,-.4,.4); u+=clamp((-C*ex+A*ey)/det,-.4,.4); }
   return {...base,[key]:[out,f,u]}; }
+/* where a held prop sits: the solved hand (not the aim target), pushed k*r along the forearm so the hand grips its edge (Stage D: props were drawn at unreachable targets) */
+function heldAt(pose,o,sd='R',r=0,k=.55){ const j=jts(pose,o), w=j.pj(j.J.wr[sd]), e=j.pj(j.J.el[sd]), h=sd==='R'?j.R:j.L, L=Math.hypot(w[0]-e[0],w[1]-e[1])||1;
+  return [h[0]+(w[0]-e[0])/L*r*k, h[1]+(w[1]-e[1])/L*r*k]; }
 const wx=(x0,ux,s,dir='right')=>x0+(dir==='left'?-1:1)*STICK.walkX(ux)*s;     // planted-foot walk: strides ux
 const dropSweat=(x,y,k)=>k<=0?'':`<path d="M${N(x)} ${N(y-18*k)}Q${N(x+11*k)} ${N(y+4*k)} ${N(x)} ${N(y+10*k)}Q${N(x-11*k)} ${N(y+4*k)} ${N(x)} ${N(y-18*k)}Z" fill="#8fd0f0" stroke="${INKC}" stroke-width="3"/>`;
 const STAR=(x,y,r,fill=PAL.dough,rot=0,sw=4)=>{ let d=''; for(let i=0;i<10;i++){ const a=rot+i*Math.PI/5-Math.PI/2, rr2=i%2?r*.45:r; d+=(i?'L':'M')+N(x+Math.cos(a)*rr2)+' '+N(y+Math.sin(a)*rr2); }
   return `<path d="${d}Z" fill="${fill}" stroke="${INKC}" stroke-width="${sw}" stroke-linejoin="round"/>`; };
 const BELL=(x,y,r,fill=PAL.dough)=>`<path d="M${N(x-r)} ${N(y+r*.7)}Q${N(x-r)} ${N(y-r)} ${N(x)} ${N(y-r)}Q${N(x+r)} ${N(y-r)} ${N(x+r)} ${N(y+r*.7)}Z" fill="${fill}" stroke="${INKC}" stroke-width="4" stroke-linejoin="round"/>`+circ(x,y+r*.85,r*.2,INKC,{sw:0});
-const cloud=(x,y,w,h,k=1)=>{ if(k<=0) return ''; const c=(dx,dy,r)=>`<ellipse cx="${N(x+dx*w)}" cy="${N(y+dy*h)}" rx="${N(r*w*k)}" ry="${N(r*h*k*1.05)}"/>`;
-  return `<g fill="#fffdf4" stroke="${INKC}" stroke-width="5">${c(-.3,.05,.34)}${c(.1,-.18,.38)}${c(.34,.1,.3)}${c(0,.15,.4)}</g><g fill="#fffdf4" stroke="${INKC}" stroke-width="4"><circle cx="${N(x-w*.42)}" cy="${N(y+h*.6)}" r="${N(12*k)}"/><circle cx="${N(x-w*.5)}" cy="${N(y+h*.8)}" r="${N(7*k)}"/></g>`; };
+const cloud=(x,y,w,h,k=1,tail=true)=>{ if(k<=0) return ''; const c=(dx,dy,r)=>`<ellipse cx="${N(x+dx*w)}" cy="${N(y+dy*h)}" rx="${N(r*w*k)}" ry="${N(r*h*k*1.05)}"/>`;
+  return `<g fill="#fffdf4" stroke="${INKC}" stroke-width="5">${c(-.3,.05,.34)}${c(.1,-.18,.38)}${c(.34,.1,.3)}${c(0,.15,.4)}</g>`+(tail?`<g fill="#fffdf4" stroke="${INKC}" stroke-width="4"><circle cx="${N(x-w*.42)}" cy="${N(y+h*.6)}" r="${N(12*k)}"/><circle cx="${N(x-w*.5)}" cy="${N(y+h*.8)}" r="${N(7*k)}"/></g>`:''); };
 
 /* ---- the dough ball. soot 0..1 = how much of the lower side is black (the side that touched the wall); rot turns the black side */
 function ball(x,y,r,{soot=0,rot=0,sw=4}={}){
@@ -150,7 +153,7 @@ function classroom(t,{tree=0}={}){ let g=wallBG('#bcd0b4','#9a7a52');
   g+=rr(60,330,300,300,'url(#gSnowSky)',{r:4,sw:7})+ln([210,330],[210,630],6)+ln([60,480],[360,480],6)+rr(48,628,324,20,'#8a6a40',{r:3,sw:5});
   for(let i=0;i<34;i++){ const sx=70+((i*83)%285), sy=330+((t*70+i*97)%300), r=3+(i%3); g+=circ(sx+Math.sin(t*2+i)*8,sy,r,'#ffffff',{sw:0}); }
   g+=rr(450,300,560,300,'#2f4a3a',{r:5,sw:9})+rr(450,596,560,18,'#8a6a40',{r:3,sw:4});
-  g+=`<path d="M490 380Q540 350 590 390T700 380M490 470Q560 440 640 480" fill="none" stroke="#e8efe6" stroke-width="5" stroke-linecap="round" opacity=".6"/>`+AT('ABC',830,400,70,'#e8efe6',{op:.8})+STAR(900,500,34,'#e8efe6',0,3);
+  g+=`<path d="M490 380Q540 350 590 390T700 380M490 470Q560 440 640 480" fill="none" stroke="#e8efe6" stroke-width="5" stroke-linecap="round" opacity=".6"/>`+AT('ABC',830,480,70,'#e8efe6',{op:.8})+STAR(940,545,30,'#e8efe6',0,3);
   if(tree>0) g+=xmasTree(1000,WALLY+34,1,tree);
   return g; }
 function xmasTree(x,y,k=1,orn=0){ let g=rr(x-14*k,y-50*k,28*k,50*k,'#6a4a2a',{sw:4});
@@ -174,13 +177,13 @@ function tvSet(x,y,k=1,{scr='#cfd8cf'}={}){ const w=420*k,h=360*k; let g=rr(x-w/
    +ln([x-w*.4,y],[x-w*.42,y+34*k],12*k,'#5a3a1e')+ln([x+w*.4,y],[x+w*.42,y+34*k],12*k,'#5a3a1e');
   return g; }
 function boardroom(){ let g=wallBG('#c8b690','#6a4630');
-  g+=rr(120,330,260,200,'#cfe8f0',{r:4,sw:7})+ln([250,330],[250,530],5)+rr(700,320,320,230,'#f7f1de',{r:4,sw:6})+AT('1965',860,470,100,'#c8372d');
+  g+=rr(120,330,260,200,'#cfe8f0',{r:4,sw:7})+ln([250,330],[250,530],5);
   g+=rr(-60,800,1200,310,'#5e3b1f',{r:10,sw:6})+rr(-80,772,1240,40,'#8a5a30',{r:8,sw:6});
   return g; }
 function livingModern(){ let g=wallBG('#cfd9d2','#a89b86',{floorY:WALLY});
-  g+=rr(60,380,230,180,'#cfe8f0',{r:4,sw:6})+ln([175,380],[175,560],5)+rr(700,500,300,32,'#e9e2d0',{r:3,sw:5})+rr(700,532,300,12,'#00000018',{sw:0});
+  g+=rr(60,380,230,180,'#cfe8f0',{r:4,sw:6})+ln([175,380],[175,560],5);
   g+=rr(330,420,140,180,'#e8c46a',{r:4,sw:6})+rr(348,440,104,140,'#7fb7d6',{sw:3})+circ(400,500,26,'#f6ecd2',{sw:3});
-  g+=rr(-100,800,420,210,'#5a7f8a',{r:26,sw:6})+rr(-100,760,150,250,'#4a6a74',{r:22,sw:6})+rr(1010,960,220,70,'#b45a4a',{r:10,sw:5});
+  g+=rr(-100,800,420,210,'#5a7f8a',{r:26,sw:6})+rr(-100,760,150,250,'#4a6a74',{r:22,sw:6});
   return g; }
 const shelfBoard=(x,y,w)=>rr(x,y,w,24,'#8a6a44',{r:3,sw:5})+rr(x+8,y+24,18,40,'#6a4a2a',{sw:0})+rr(x+w-26,y+24,18,40,'#6a4a2a',{sw:0});
 

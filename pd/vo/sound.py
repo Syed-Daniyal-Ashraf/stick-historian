@@ -54,7 +54,7 @@ def sleigh(d=.22):
 n2f = lambda n: 440 * 2 ** ((n - 69) / 12)
 MAJ = [(48, 55, 64), (53, 60, 69), (55, 62, 67), (48, 55, 64)]             # per bar: bass root, fifth, a chord tone to sing on (C F G C)
 def shot_of(t): return max(i for i in range(NSH) if ST[i] <= t + 1e-6) + 1
-SIL = [(8.6, 9.40), (33.5, 34.40)]                                         # "any" and "Catchy.": the music drops out completely
+SIL = [(8.6, 9.40), (33.5, 34.95)]                                         # "any" and "Catchy.": the music drops out completely (Stage D: back on the 35.0 beat, after "Kay", which the 34.44 beat masked)
 silent = lambda t: any(a <= t < b for a, b in SIL)
 nb = int(TOTAL / B) + 1
 LEAD = [[0, 4, 7, 4], [5, 9, 7, 4], [7, 11, 9, 7], [4, 7, 4, 0]]            # clarinet phrase offsets from the chord tone, per bar
@@ -124,7 +124,7 @@ fx('knock', 27.45, -12); fx('knock', 27.65, -13, seed=2)                        
 fx('servo', 29.5, -26, dur=2.5); fx('paper_rip', 30.1, -14)                                 # 6a belt, label peel
 fx('cloth', 32.0, -16); fx('cloth', 32.6, -17, seed=2); fx('ting', W['compound'] + .1, -17)   # 6b ribbon
 fx('twinkle', 33.65, -18)                                                                   # 6c the star
-for i, t in enumerate([34.6, 35.0, 35.4]): fx('brush', t, -17, seed=i)                      # 6d pen scratching
+for i, t in enumerate([35.05, 35.45]): fx('brush', t, -17, seed=i)                         # 6d pen scratching (after "Kay", Stage D)
 fx('paper_rip', 35.95, -9); fx('ink_slam', 36.2, -9)                                        # the label rips, PLAY-DOH slams on
 fx('ting', 38.0, -17); fx('knock', 38.95, -18)                                              # 7a can, 7b TV
 for i in range(9): fx('page', 41.0 + i * .14, -22, pan=(i % 3 - 1) * .2, seed=i)           # 7c the calendar leaves
